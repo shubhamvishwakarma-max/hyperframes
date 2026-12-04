@@ -1,0 +1,53 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="win" id="s3-win"><div class="topbar"><div class="logo"><svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 13 L9 20 L22 4" stroke="#1f9d57" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17 L17 20 L31 4" stroke="#1f9d57" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>DoubleTick</div><div class="sp"></div><span class="tl"><b>What's New</b></span><span class="tl">Support</span><div class="avatar">NS</div></div><div class="rail"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="main" id="s3-main">
+<div class="ph"><span class="back">&#8592;</span><h2>Skyline Homes – Enquiry to Possession</h2><span class="badge g">Active</span>
+<span class="badge b" id="s3-testbadge">Test mode</span><div class="sp"></div>
+<div class="toggle">Active <span class="tg"></span></div><span class="btn">Edit lifecycle</span></div>
+<div class="banner" id="s3-banner"><span id="s3-livetxt" data-layout-allow-overlap style="position:absolute;left:22px;top:21px;opacity:0;color:#155a35">This lifecycle is <b>live</b> &#8212; stages are locked in, and every customer move is tracked.</span><span id="s3-bantxt" data-layout-allow-overlap>This lifecycle is in <b>test mode</b> &#8212; stages can still be edited while you get the shape right. Customer moves are recorded either way.</span>
+<div class="sp"></div><span class="btn pri" id="s3-golive">Go live</span></div>
+<div class="tabs"><span class="t on" id="s3-tmap">Stage map</span><span class="t" id="s3-tfun">Funnel</span>
+<div class="sp"></div><span class="chip">Last 30 days &#9662;</span><span class="chip">All channels &#9662;</span><span class="chip">All tags &#9662;</span></div>
+<div id="s3-vp" style="position:absolute;left:32px;right:32px;top:250px;height:530px;overflow:hidden" data-layout-allow-overflow>
+  <div style="position:absolute;left:0;top:24px;width:440px">
+    <div style="font-size:22px;font-weight:700">Customer journey by stage</div>
+    <div style="font-size:16px;color:var(--ink-3);margin-top:8px;line-height:1.45">Cards are stages; arrows are the moves DoubleTick observed.</div>
+    <div style="display:flex;gap:14px;margin-top:20px">
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px"><div style="font-size:30px;font-weight:800">18</div><div style="font-size:14px;color:var(--ink-3)">customers in the lifecycle</div></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px"><div style="font-size:30px;font-weight:800">0</div><div style="font-size:14px;color:var(--ink-3)">stalled in a stage</div></div>
+    </div>
+  </div>
+  <div id="s3-mapcol" style="position:absolute;left:0;top:0;width:1588px;height:1600px"><div class="scard s3-card" id="s3-card0" style="left:614px;top:30px;border-color:var(--c1);background:var(--b1)"><div class="nm">New Enquiry</div><div class="ct" style="color:var(--c1)">3<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div><div class="arrow" style="left:793px;top:170px;height:80px"></div><div class="pill s3-pill" id="s3-pill0" style="left:812px;top:195px">15 moved on &#183; 83%</div><div class="scard s3-card" id="s3-card1" style="left:614px;top:250px;border-color:var(--c2);background:var(--b2)"><div class="nm">Site Visit Scheduled</div><div class="ct" style="color:var(--c2)">3<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span style="color:var(--dt-green);font-weight:700">On</span></div></div><div class="arrow" style="left:793px;top:390px;height:80px"></div><div class="pill s3-pill" id="s3-pill1" style="left:812px;top:415px">12 moved on &#183; 80%</div><div class="scard s3-card" id="s3-card2" style="left:614px;top:470px;border-color:var(--c3);background:var(--b3)"><div class="nm">Site Visit Done</div><div class="ct" style="color:var(--c3)">3<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div><div class="arrow" style="left:793px;top:610px;height:80px"></div><div class="pill s3-pill" id="s3-pill2" style="left:812px;top:635px">9 moved on &#183; 75%</div><div class="scard s3-card" id="s3-card3" style="left:614px;top:690px;border-color:var(--c4);background:var(--b4)"><div class="nm">Negotiation</div><div class="ct" style="color:var(--c4)">2<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div><div class="arrow" style="left:793px;top:830px;height:80px"></div><div class="pill s3-pill" id="s3-pill3" style="left:812px;top:855px">7 moved on &#183; 78%</div><div class="scard s3-card" id="s3-card4" style="left:614px;top:910px;border-color:var(--c5);background:var(--b5)"><div class="nm">Token Paid</div><div class="ct" style="color:var(--c5)">2<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div><div class="arrow" style="left:793px;top:1050px;height:80px"></div><div class="pill s3-pill" id="s3-pill4" style="left:812px;top:1075px">5 moved on &#183; 71%</div><div class="scard s3-card" id="s3-card5" style="left:614px;top:1130px;border-color:var(--c6);background:var(--b6)"><div class="nm">Agreement Signed</div><div class="ct" style="color:var(--c6)">1<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div><div class="arrow" style="left:793px;top:1270px;height:80px"></div><div class="pill s3-pill" id="s3-pill5" style="left:812px;top:1295px">4 moved on &#183; 80%</div><div class="scard s3-card" id="s3-card6" style="left:614px;top:1350px;border-color:var(--c7);background:var(--b7)"><div class="nm">Possession Handed Over</div><div class="ct" style="color:var(--c7)">4<small>in this stage</small></div><div class="ft"><span>&#9889; Automation</span><span>Off</span></div></div></div>
+</div>
+<div id="s3-strip" style="position:absolute;left:32px;right:32px;bottom:22px;height:96px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 20px">
+  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.05em"><span>WHERE EVERYONE IS TODAY</span><span>18 CUSTOMERS TRACKED</span></div>
+  <div style="display:flex;gap:14px;margin-top:10px"><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c1)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">New Enquiry</div><div style="font-size:15px;font-weight:700;margin-top:2px">3 &#183; 17%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c2)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Site Visit Scheduled</div><div style="font-size:15px;font-weight:700;margin-top:2px">3 &#183; 17%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c3)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Site Visit Done</div><div style="font-size:15px;font-weight:700;margin-top:2px">3 &#183; 17%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c4)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Negotiation</div><div style="font-size:15px;font-weight:700;margin-top:2px">2 &#183; 11%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c5)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Token Paid</div><div style="font-size:15px;font-weight:700;margin-top:2px">2 &#183; 11%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c6)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Agreement Signed</div><div style="font-size:15px;font-weight:700;margin-top:2px">1 &#183; 6%</div></div><div style="flex:1"><div style="height:7px;border-radius:4px;background:var(--c7)"></div><div style="font-size:14px;color:var(--ink-2);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Possession Handed Over</div><div style="font-size:15px;font-weight:700;margin-top:2px">4 &#183; 22%</div></div></div>
+</div></div></div>
+    <div class="callout" id="s3-c1" style="left:1240px;top:430px">Each card is a stage &#183; <em>who's in it now</em></div>
+    <div class="callout" id="s3-c2" style="left:1240px;top:510px">Arrows count the moves &#183; <em>who moved on</em></div>
+    <div class="callout" id="s3-c3" style="left:1100px;top:806px">Biggest drop-off: <em>Token Paid &#8594; Agreement Signed (71%)</em></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-main", {opacity: 0.4}, {opacity: 1, duration: 0.3, ease: "none"}, 0);
+      tl.fromTo(".s3-card", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power3.out"}, 0.1);
+      tl.fromTo("#s3-mapcol", {y: 0}, {y: -880, duration: 5.6, ease: "power1.inOut"}, 1.0);
+      tl.fromTo("#s3-c1", {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: 0.4, ease: "power3.out"}, 2.0);
+      tl.fromTo(".s3-card .ct", {scale: 1}, {scale: 1.14, transformOrigin: "0% 50%", duration: 0.25, yoyo: true, repeat: 1, ease: "power1.inOut"}, 2.1);
+      tl.fromTo("#s3-c2", {opacity: 0, x: -16}, {opacity: 1, x: 0, duration: 0.4, ease: "power3.out"}, 4.3);
+      tl.fromTo(".s3-pill", {borderColor: "#cfd8d3", color: "#4a5650"}, {borderColor: "#1f9d57", color: "#157a42", duration: 0.3, stagger: 0.12, ease: "power1.out"}, 4.4);
+      tl.fromTo("#s3-pill4", {backgroundColor: "#ffffff"}, {backgroundColor: "#fdecec", borderColor: "#d24444", color: "#b02f2f", duration: 0.3, ease: "power2.out"}, 6.0);
+      tl.fromTo("#s3-c3", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}, 6.0);
+      tl.fromTo("#s3-strip", {borderColor: "#e4e9e6"}, {borderColor: "#1f9d57", duration: 0.4}, 6.0);
+
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

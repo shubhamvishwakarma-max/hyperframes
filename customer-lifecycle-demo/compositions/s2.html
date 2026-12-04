@@ -1,0 +1,44 @@
+<template>
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #s2-root-tbl {}
+    .tbl tr td { height: 66px; padding-top: 8px; padding-bottom: 8px; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="win" id="s2-win"><div class="topbar"><div class="logo"><svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 13 L9 20 L22 4" stroke="#1f9d57" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17 L17 20 L31 4" stroke="#1f9d57" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>DoubleTick</div><div class="sp"></div><span class="tl"><b>What's New</b></span><span class="tl">Support</span><div class="avatar">NS</div></div><div class="rail"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="main" id="s2-main">
+<div class="ph"><div><div style="font-size:14px;color:var(--ink-3)">Campaigns /</div><h2 id="s2-title">Lifecycle</h2></div><div class="sp"></div><span class="btn pri">+ New customer lifecycle</span></div>
+<div style="position:absolute;left:32px;top:98px;display:flex;gap:12px"><span class="chip" style="width:420px;color:var(--ink-3)">&#9906;&nbsp; Search lifecycles</span><span class="chip">All fields &#9662;</span></div>
+<div style="position:absolute;left:32px;right:32px;top:160px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden">
+<div id="s2-rowhl" style="position:absolute;left:0;right:0;top:176px;height:66px;background:#e9f6ee;opacity:0"></div>
+<table class="tbl" style="position:relative"><colgroup><col style="width:560px"><col style="width:170px"><col style="width:150px"><col style="width:170px"><col style="width:220px"><col></colgroup>
+<tr><th>Lifecycle</th><th>Status</th><th>Stages</th><th>Customers</th><th>Automations</th><th>Updated</th></tr><tr id="s2-row0"><td><b style="font-weight:600">Apex Motors – Lead to Delivery</b><span class="sub">New Lead → Delivered</span></td><td><span class="st act">Active</span></td><td class="s2-stg">7</td><td>42</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Nov 26, 2026</td></tr><tr id="s2-row1"><td><b style="font-weight:600">Northstar Finance – Loan Journey</b><span class="sub">Lead Captured → Loan Disbursed</span></td><td><span class="st act">Active</span></td><td class="s2-stg">7</td><td>31</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Nov 26, 2026</td></tr><tr id="s2-row2"><td><b style="font-weight:600">Skyline Homes – Enquiry to Possession</b><span class="sub">New Enquiry → Possession Handed Over</span></td><td><span class="st act">Active</span></td><td class="s2-stg">7</td><td>18</td><td><span class="st act">1 running</span></td><td style="color:var(--ink-2)">Nov 26, 2026</td></tr><tr id="s2-row3"><td><b style="font-weight:600">Brightpath HR Onboarding</b><span class="sub">Contacted → Joined</span></td><td><span class="st act">Active</span></td><td class="s2-stg">5</td><td>12</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Nov 25, 2026</td></tr><tr id="s2-row4"><td><b style="font-weight:600">Support Ticket</b><span class="sub">Ticket Raised → Closed</span></td><td><span class="st act">Active</span></td><td class="s2-stg">5</td><td>64</td><td><span class="st act">2 running</span></td><td style="color:var(--ink-2)">Nov 20, 2026</td></tr><tr id="s2-row5"><td><b style="font-weight:600">Sales Pipeline</b><span class="sub">New Enquiry → Won</span></td><td><span class="st act">Active</span></td><td class="s2-stg">7</td><td>97</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Nov 20, 2026</td></tr><tr id="s2-row6"><td><b style="font-weight:600">Branch Location Validation</b><span class="sub">Branch Contacted → Validated</span></td><td><span class="st act">Active</span></td><td class="s2-stg">4</td><td>28</td><td><span class="st act">1 running</span></td><td style="color:var(--ink-2)">Nov 18, 2026</td></tr><tr id="s2-row7"><td><b style="font-weight:600">Recruiting Lifecycle</b><span class="sub">Applied → Hired</span></td><td><span class="st act">Active</span></td><td class="s2-stg">8</td><td>15</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Sep 20, 2026</td></tr><tr id="s2-row8"><td><b style="font-weight:600">Retention</b><span class="sub">At Risk → Renewed</span></td><td><span class="st act">Active</span></td><td class="s2-stg">6</td><td>210</td><td><span style="color:var(--ink-3)">None</span></td><td style="color:var(--ink-2)">Sep 9, 2026</td></tr></table></div>
+<div id="s2-info" style="position:absolute;left:32px;right:32px;top:822px;height:64px;border-radius:12px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;padding:0 22px;font-size:17px;color:var(--ink-2)">
+&#9432;&nbsp;&nbsp;Create a customer lifecycle from any customer-level <b style="color:var(--ink);margin:0 5px">list custom field</b> &#8212; an existing one or a new one. Stages are built automatically.</div></div></div>
+    <div class="callout" id="s2-call" style="left:1340px;top:950px">List field values <em>&#8594; lifecycle stages</em></div>
+    <div class="cursor" id="s2-cur"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M3 2 L3 20 L8 15.5 L11.5 22.5 L14.5 21 L11 14 L18 14 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="ring" id="s2-ring"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-win", {opacity: 0, y: 80, scale: 0.96}, {opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out"}, 0);
+      tl.fromTo("#s2-main tr", {opacity: 0}, {opacity: 1, duration: 0.3, stagger: 0.05, ease: "none"}, 0.35);
+      tl.fromTo("#s2-title", {color: "#16211b"}, {color: "#1f9d57", duration: 0.3, yoyo: true, repeat: 1, ease: "power1.inOut"}, 0.8);
+      tl.fromTo("#s2-info", {borderColor: "#e4e9e6", backgroundColor: "#ffffff"}, {borderColor: "#1f9d57", backgroundColor: "#f0faf4", duration: 0.4, ease: "power2.out"}, 2.8);
+      tl.fromTo("#s2-call", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}, 3.0);
+      tl.fromTo(".s2-stg", {color: "#16211b"}, {color: "#1f9d57", duration: 0.25, stagger: 0.04, yoyo: true, repeat: 1}, 4.9);
+      tl.to("#s2-call", {opacity: 0, duration: 0.3}, 5.4);
+      tl.fromTo("#s2-cur", {x: 1500, y: 900, opacity: 0}, {x: 1500, y: 900, opacity: 1, duration: 0.2}, 5.3);
+      tl.to("#s2-cur", {x: 470, y: 483, duration: 0.9, ease: "power2.inOut"}, 5.5);
+      tl.fromTo("#s2-ring", {opacity: 0.9, scale: 0.3}, {opacity: 0, scale: 1.4, duration: 0.45, ease: "power2.out", immediateRender: false}, 6.5);
+      tl.fromTo("#s2-cur svg", {scale: 1}, {scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false}, 6.46);
+      tl.fromTo("#s2-rowhl", {opacity: 0}, {opacity: 1, duration: 0.2}, 6.5);
+      tl.to("#s2-win", {scale: 1.06, transformOrigin: "25% 38%", duration: 1.9, ease: "power2.inOut"}, 6.7);
+      tl.to("#s2-cur", {opacity: 0, duration: 0.3}, 7.2);
+
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>DoubleTick – Customer Lifecycle demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #eef4f0; font-family: Inter, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62" data-width="1920" data-height="1080">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="8.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="8.0" data-duration="8.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="16.6" data-duration="7.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="24.4" data-duration="9.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="33.4" data-duration="12.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="45.4" data-duration="7.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="53.2" data-duration="8.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo1" class="clip" src="assets/vo/vo1.wav" data-start="0.4" data-duration="7.211" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/vo2.wav" data-start="8.3" data-duration="7.957" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/vo3.wav" data-start="16.9" data-duration="7.040" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/vo4.wav" data-start="24.7" data-duration="8.363" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/vo5.wav" data-start="33.7" data-duration="10.496" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="assets/vo/vo6.wav" data-start="45.6" data-duration="7.381" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="assets/vo/vo7.wav" data-start="53.5" data-duration="6.912" data-track-index="2" data-volume="1"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="7.95" data-duration="0.5" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/click.mp3" data-start="14.5" data-duration="0.36" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/click.mp3" data-start="24.65" data-duration="0.36" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="24.7" data-duration="0.5" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/click-soft.mp3" data-start="29.7" data-duration="0.36" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/whoosh.mp3" data-start="33.35" data-duration="0.5" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/pop.mp3" data-start="39.75" data-duration="0.5" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/click.mp3" data-start="46.2" data-duration="0.36" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/pop.mp3" data-start="49.55" data-duration="0.5" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/click.mp3" data-start="54.65" data-duration="0.36" data-track-index="3" data-volume="0.5"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/whoosh.mp3" data-start="56.05" data-duration="0.5" data-track-index="3" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

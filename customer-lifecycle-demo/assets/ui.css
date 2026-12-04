@@ -1,0 +1,118 @@
+/* Shared DoubleTick-style UI kit for the Customer Lifecycle demo (dummy data). */
+:root {
+  --dt-green: #1f9d57;
+  --dt-green-dark: #157a42;
+  --dt-green-soft: #e6f5ec;
+  --ink: #16211b;
+  --ink-2: #4a5650;
+  --ink-3: #66716b;
+  --line: #e4e9e6;
+  --panel: #ffffff;
+  --page: #f6f8f7;
+  --c1: #4a72f0; --b1: #eef2ff;
+  --c2: #c4782a; --b2: #fdf3e6;
+  --c3: #7a4fd8; --b3: #f3eeff;
+  --c4: #cf4479; --b4: #fdedf3;
+  --c5: #2c8a64; --b5: #e9f6ef;
+  --c6: #2a95a3; --b6: #e7f6f8;
+  --c7: #d24444; --b7: #fdecec;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1200px 700px at 20% 10%, #ffffff 0%, #eef4f0 55%, #e2ebe6 100%);
+}
+
+.win {
+  position: absolute;
+  left: 100px;
+  top: 60px;
+  width: 1720px;
+  height: 960px;
+  border-radius: 20px;
+  background: var(--page);
+  box-shadow: 0 40px 90px rgba(20, 50, 35, 0.18), 0 0 0 1px rgba(20, 50, 35, 0.06);
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+  color: var(--ink);
+}
+
+.topbar {
+  position: absolute;
+  left: 0; top: 0; right: 0;
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 12px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.topbar .sp { flex: 1; }
+.topbar .tl { font-size: 15px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-left: 18px; }
+.topbar .tl b { color: var(--dt-green); font-weight: 600; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: #d9efe2; color: var(--dt-green-dark); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-left: 18px; }
+
+.rail {
+  position: absolute;
+  left: 0; top: 60px; bottom: 0;
+  width: 68px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 22px; gap: 22px;
+}
+.rail i { width: 24px; height: 24px; border-radius: 7px; border: 2.5px solid #b9c3be; display: block; }
+.rail i.on { border-color: var(--dt-green); background: var(--dt-green-soft); }
+
+.main { position: absolute; left: 68px; top: 60px; right: 0; bottom: 0; overflow: hidden; }
+
+/* page header */
+.ph { position: absolute; left: 0; right: 0; top: 0; height: 76px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 32px; gap: 14px; }
+.ph h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.ph .back { font-size: 22px; color: var(--ink-3); }
+.badge { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.badge.g { background: var(--dt-green-soft); color: var(--dt-green-dark); }
+.badge.b { background: #e8eeff; color: #3d5fd6; }
+.ph .sp { flex: 1; }
+.toggle { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink-2); }
+.toggle .tg { width: 44px; height: 24px; border-radius: 12px; background: var(--dt-green); position: relative; }
+.toggle .tg::after { content: ""; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.btn { font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); }
+.btn.pri { background: var(--dt-green); border-color: var(--dt-green); color: #fff; }
+
+.banner { position: absolute; left: 32px; right: 32px; top: 96px; height: 66px; border-radius: 12px; background: #eef1ff; border-left: 5px solid #5a74e6; display: flex; align-items: center; padding: 0 22px; gap: 16px; font-size: 17px; color: #2f3a66; }
+.banner b { font-weight: 700; }
+.banner .sp { flex: 1; }
+
+.tabs { position: absolute; left: 32px; right: 32px; top: 182px; height: 50px; display: flex; align-items: center; gap: 30px; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--ink-3); }
+.tabs .t { height: 50px; display: flex; align-items: center; border-bottom: 3px solid transparent; }
+.tabs .t.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--dt-green); }
+.tabs .sp { flex: 1; }
+.chip { font-size: 15px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink-2); }
+
+/* stage card */
+.scard { position: absolute; width: 360px; height: 140px; border-radius: 14px; border: 2px solid; padding: 16px 20px; }
+.scard .nm { font-size: 19px; font-weight: 700; }
+.scard .ct { font-size: 38px; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+.scard .ct small { font-size: 15px; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+.scard .ft { position: absolute; left: 20px; right: 20px; bottom: 12px; font-size: 14px; color: var(--ink-2); display: flex; justify-content: space-between; border-top: 1px solid rgba(0, 0, 0, 0.07); padding-top: 8px; }
+.arrow { position: absolute; width: 2px; background: #b7c2bd; }
+.pill { position: absolute; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: #fff; border: 1.5px solid #cfd8d3; color: var(--ink-2); white-space: nowrap; }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+.tbl th { text-align: left; font-size: 14px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 13px 14px; border-bottom: 1px solid #eef2ef; color: var(--ink); white-space: nowrap; }
+.tbl td .sub { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.st { font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.st.act { background: var(--dt-green-soft); color: var(--dt-green-dark); }
+
+/* cursor */
+.cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 50; }
+.ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--dt-green); opacity: 0; }
+
+.callout { position: absolute; background: #10241a; color: #fff; font-family: Inter, sans-serif; font-size: 20px; font-weight: 600; padding: 12px 18px; border-radius: 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); white-space: nowrap; }
+.callout em { font-style: normal; color: #7be0a6; }
