@@ -332,9 +332,9 @@ dots, labels, avatars = [], [], []
 for i, st in enumerate(STAGES):
     x = track_x0 + i * step
     ac = st[5]
-    dots.append(f'<div id="s1-dot{i}" style="position:absolute;left:{x - 17:.0f}px;top:{track_y - 17}px;width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid rgba(0,122,90,{0.4 + i * 0.1:.2f})"></div>')
+    dots.append(f'<div id="s1-dot{i}" style="position:absolute;left:{x - 17:.0f}px;top:{track_y - 17}px;width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid rgba(0,122,90,.25)"></div>')
     ty = track_y - 92 if i % 2 else track_y + 40
-    labels.append(f'<div id="s1-lab{i}" style="position:absolute;left:{x - 150:.0f}px;top:{ty}px;width:300px;text-align:center;font-size:28px;font-weight:700;color:rgba(0,122,90,{0.55 + i * 0.075:.3f})">{st[0]}</div>')
+    labels.append(f'<div id="s1-lab{i}" style="position:absolute;left:{x - 150:.0f}px;top:{ty}px;width:300px;text-align:center;font-size:28px;font-weight:700;color:#1f1f1f">{st[0]}</div>')
 AV = [("NV", 0, -1), ("RS", 1, 1), ("AI", 2, -1), ("VS", 3, 1), ("AK", 4, -1), ("IQ", 5, 1), ("MJ", 6, -1), ("KM", 0, 1)]
 for k, (ini, si, side) in enumerate(AV):
     x = track_x0 + si * step + side * 46 - 26
@@ -345,16 +345,22 @@ s1_body = f"""
     <div id="s1-stage" style="position:absolute;inset:0;font-family:Inter,sans-serif;color:#1f1f1f">
       <div id="s1-h1" style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:88px;font-weight:800;letter-spacing:-0.03em">Every lead takes a journey.</div>
       <div id="s1-h2" style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:88px;font-weight:800;letter-spacing:-0.03em;opacity:0">Where is each one <span style="color:#2e9b63">right now?</span></div>
-      <div id="s1-line" style="position:absolute;left:{track_x0}px;top:{track_y - 3}px;width:{track_x1 - track_x0}px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(0,122,90,.4),#007a5a)"></div>
+      <div id="s1-track" style="position:absolute;left:{track_x0}px;top:{track_y - 3}px;width:{track_x1 - track_x0}px;height:6px;border-radius:3px;background:rgba(0,122,90,.18)"></div>
+      <div id="s1-line" style="position:absolute;left:{track_x0}px;top:{track_y - 3}px;width:{track_x1 - track_x0}px;height:6px;border-radius:3px;background:#007a5a"></div>
       {''.join(dots)}{''.join(labels)}{''.join(avatars)}
     </div>"""
 s1_script = """      tl.fromTo("#s1-h1", {scale: 1.04}, {scale: 1, duration: 1.2, ease: "power2.out"}, 0);
-      tl.fromTo("#s1-line", {scaleX: 0, transformOrigin: "0% 50%"}, {scaleX: 1, duration: 3.0, ease: "power1.inOut"}, 2.0);
+      tl.fromTo("#s1-track", {opacity: 0}, {opacity: 1, duration: 0.4, ease: "power2.out"}, 1.5);
+      tl.fromTo("#s1-line", {scaleX: 0, transformOrigin: "0% 50%"}, {scaleX: 1, duration: 3.0, ease: "none"}, 2.0);
 """
 for i in range(7):
     t = 2.0 + i * 0.5
-    s1_script += f'      tl.fromTo("#s1-dot{i}", {{scale: 0}}, {{scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {t:.2f});\n'
-    s1_script += f'      tl.fromTo("#s1-lab{i}", {{opacity: 0, y: 12}}, {{opacity: 1, y: 0, duration: 0.4, ease: "power2.out"}}, {t + 0.08:.2f});\n'
+    t0 = 1.55 + i * 0.05
+    s1_script += f'      tl.fromTo("#s1-dot{i}", {{scale: 0}}, {{scale: 1, duration: 0.35, ease: "back.out(2.4)"}}, {t0:.2f});\n'
+    s1_script += f'      tl.fromTo("#s1-lab{i}", {{opacity: 0, y: 12}}, {{opacity: 0.3, y: 0, duration: 0.4, ease: "power2.out"}}, {t0 + 0.05:.2f});\n'
+    s1_script += f'      tl.to("#s1-dot{i}", {{backgroundColor: "#007a5a", borderColor: "#007a5a", scale: 1.15, duration: 0.2, ease: "power2.out"}}, {t - 0.05:.2f});\n'
+    s1_script += f'      tl.to("#s1-dot{i}", {{scale: 1, duration: 0.2, ease: "power2.inOut"}}, {t + 0.15:.2f});\n'
+    s1_script += f'      tl.to("#s1-lab{i}", {{opacity: 1, duration: 0.25, ease: "power2.out"}}, {t - 0.05:.2f});\n'
 s1_script += """      tl.to("#s1-h1", {opacity: 0, y: -24, duration: 0.35, ease: "power2.in"}, 5.5);
       tl.fromTo("#s1-h2", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 5.85);
 """
