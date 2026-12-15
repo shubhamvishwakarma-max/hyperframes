@@ -1,6 +1,6 @@
 # Footage slots (for Runway clips)
 
-The video has two footage slots (F2, F3). Scene 1 (the problem) is now a designed beige scene with no footage, so F1 is unused. Until a clip is added, each slot shows a soft animated stand-in. The lower-third title and the floating DoubleTick UI card stay on top of whatever fills the slot.
+The video now has one footage slot (F3). Scene 1 (the problem) and the opening of scene 4 (AI agents) are designed beige scenes with no footage, so F1 and F2 are unused. Until a clip is added, each slot shows a soft animated stand-in. The lower-third title and the floating DoubleTick UI card stay on top of whatever fills the slot.
 
 | Slot | Where | Length | Shot to generate (Runway prompt) |
 |---|---|---|---|

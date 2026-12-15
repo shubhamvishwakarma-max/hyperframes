@@ -64,7 +64,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 .dhd{position:absolute;left:0;right:0;top:0;height:100px;background:#fff;border-bottom:1px solid #ECECEC;z-index:3}
 .dhd .av{position:absolute;left:16px;top:27px;width:48px;height:48px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center}
 .dhd .nm{position:absolute;left:78px;top:38px;font-size:19px;font-weight:600}
-.dhd .asg{position:absolute;left:741px;top:31px;width:191px;height:42px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:17px;gap:8px}
+.dhd .asg{position:absolute;left:701px;top:31px;width:191px;height:42px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:17px;gap:8px}
 .dhd .asg .cv{margin-left:auto}
 .dcomp{position:absolute;left:17px;right:96px;bottom:19px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;padding:0 22px 0 22px;gap:12px;font-size:21px;color:#9B9B9B;z-index:3}
 .dsend{position:absolute;right:22px;bottom:19px;width:58px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;justify-content:center;z-index:3}
@@ -89,6 +89,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 </style></head>
 <body><div id="root"></div>
 <script src="timing.js"></script>
+<script src="captions.js"></script>
 <script>
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const p=(t,a,d)=>clamp((t-a)/d);
@@ -126,6 +127,7 @@ const I={
  chkc:(s,c)=>ic('<path d="M20.5 12a8.5 8.5 0 1 1-4-7.2"/><path d="M8.5 11.5l3 3 5-5.5"/><path d="M4 20.5l1.8-3.2"/>',s,c),
  kebab:(s,c)=>ic('<circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',s,c,2.2),
  smile:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',s,c),
+ sum:(s,c)=>ic('<path d="M4 6h16M4 11h6.5M4 16h6.5"/><path d="M16 9.6l1.05 2.75 2.75 1.05-2.75 1.05L16 17.2l-1.05-2.75-2.75-1.05 2.75-1.05z"/><path d="M20.3 17.6l.75.75-.75.75-.75-.75z"/>',s,c,1.7),
  wand:(s,c)=>ic('<path d="M4 20L15 9M13 7l4 4"/><path d="M18 2.5v3M16.5 4h3M20.5 8v2M19.5 9h2M9 3v2M8 4h2"/>',s,c),
  clip:(s,c)=>ic('<path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',s,c),
  send:(s,c)=>ic('<path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',s,c),
@@ -227,13 +229,35 @@ function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}
      ${g[3]?`<div class="tg" style="${g[3]==='Mumbai'?'background:#E1EFF2;color:#4D7680':'background:#EBF0DD;color:#5E7A33'}">${g[3]}</div>`:''}`,list);return r});
   el('div','abs','left:206px;bottom:23px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
   const chat=el('div','dchat','',null,W);
-  const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:953px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs" style="left:996px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1040px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
-  el('div','dcomp','',`${I.smile(26,'#616161')}<span style="flex:1">Type your message here</span>${I.wand(26,'#616161')}${I.clip(26,'#616161')}`,chat);
+  const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:913px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs sumi" style="left:949px;top:32px;padding:7px;border-radius:6px;color:#2D2D2D">${I.sum(24)}</div><div class="abs" style="left:999px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1042px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
+  el('div','dcomp','',`${I.smile(26,'#616161')}<span class="ph" style="flex:1;white-space:nowrap;overflow:hidden">Type your message here</span><span class="wd" style="display:flex;padding:5px;margin:-5px;border-radius:6px">${WAND(30)}</span>${I.clip(26,'#616161')}`,chat);
   el('div','dsend','',I.send(26,'#616161'),chat);
   return {wrap,W,list,rows,chat,hd,s}}
 function dIn(chat,html,time,top){return el('div','db in',`top:${top}px`,`${html}<div class="dm">${time}</div>${TAIL('in','#fff')}`,chat)}
 function dOut(chat,name,html,time,top,bot){return el('div','db out',`top:${top}px`,`${bot?`<div class="bh">${GAV(30)}${name}</div>`:`<div class="dn">${name}</div>`}${html}<div class="dm">${time}${DTICK('#53BDEB',19)}</div>${TAIL('out','#E5FFEF')}`,chat)}
 const BOT='DoubleTick AI Agent · v4';
+// the magic wand from the supplied magic_wand.svg (cropped to its ink)
+const WAND=(s,c='#616161')=>`<svg width="${s}" height="${s}" viewBox="6 5.5 12 12" fill="none" stroke="${c}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3106 11.4442C11.6441 11.0694 12.2182 11.0359 12.593 11.3694C12.9677 11.7028 13.0012 12.2769 12.6678 12.6517L8.63763 17.0958C8.30419 17.4706 7.73008 17.5041 7.35532 17.1706C6.98056 16.8372 6.94706 16.2631 7.2805 15.8884L11.3106 11.4442Z"/><path d="M14.485 10.0886L14.4173 9.90521C14.1619 9.21384 13.6176 8.66874 12.9272 8.41291L12.7441 8.34507L12.9272 8.27722C13.6176 8.0214 14.1619 7.4763 14.4173 6.78493L14.485 6.60156L14.5528 6.78493C14.8083 7.4763 15.3526 8.0214 16.0429 8.27722L16.2261 8.34507L16.0429 8.41291C15.3526 8.66874 14.8083 9.21384 14.5528 9.90521L14.485 10.0886Z"/><path d="M9.80057 9.79428C9.67128 9.36885 9.33884 9.0359 8.91406 8.90642C9.33884 8.77693 9.67128 8.44398 9.80057 8.01855C9.92987 8.44398 10.2623 8.77693 10.6871 8.90642C10.2623 9.0359 9.92987 9.36885 9.80057 9.79428Z"/><path d="M16.2242 13.3442C16.1186 12.9967 15.847 12.7247 15.5 12.6189C15.847 12.5131 16.1186 12.2411 16.2242 11.8936C16.3299 12.2411 16.6014 12.5131 16.9484 12.6189C16.6014 12.7247 16.3299 12.9967 16.2242 13.3442Z"/><path d="M10.5234 12.3604L11.8468 13.5377"/><path d="M14.2786 15.2119H14.2734"/></svg>`;
+const PURP='#A64DF0';
+const SPARK=(s,c=PURP)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M10 4.5l1.6 4.4 4.4 1.6-4.4 1.6L10 16.5l-1.6-4.4L4 10.5l4.4-1.6z" fill="${c}"/><path d="M17.5 14.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="${c}"/></svg>`;
+// AI chat summary side pane (natural units, 460 x 1103), loading + done states from the supplied SVGs
+function aiPane(parent,s){const P=el('div','abs',`left:${1082*s}px;top:0;width:${460*s}px;height:${1176*s}px;overflow:hidden`,null,parent);
+  const n=el('div','abs',`left:0;top:0;width:460px;height:1176px;transform:scale(${s});transform-origin:0 0;border-left:1px solid #ECECEC`,null,P);
+  el('div','abs','left:0;right:0;top:0;height:73px;background:#fff;border-bottom:1px solid #EEEEF3',null,n);
+  const b=el('div','abs','left:0;right:0;top:73px;bottom:0;background:linear-gradient(165deg,#EEF5F0 0%,#fff 16%)',null,n);
+  el('div','abs','left:28px;top:30px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;color:#2D2D2D',`${SPARK(24)}AI chat summary`,b);
+  el('div','abs','right:28px;top:32px',ic('<path d="M6 6l12 12M18 6L6 18"/>',26,'#111',1.8),b).className='abs px';
+  const load=el('div','abs','left:84px;top:430px;width:310px',`<div style="text-align:center;margin-bottom:22px">${SPARK(34)}</div><div style="font-size:24px;font-weight:600;line-height:1.35;color:#2D2D2D">Summarising December 1 to December 15…</div>${[236,154,186].map(w=>`<div class="sk" style="width:${w}px;height:15px;border-radius:6px;margin-top:17px;background:linear-gradient(90deg,#E0E0EA 0%,#EEEEF5 50%,#E0E0EA 100%) 0 0/300px 100%"></div>`).join('')}`,b);
+  const done=el('div','abs','left:0;right:0;top:96px',null,b);
+  const sec=(chip,top,items)=>{const g=el('div','abs',`left:0;right:0;top:${top}px`,null,done);
+    el('div','abs','left:31px;top:30px;width:2px;bottom:-10px;background:#E6E6EE',null,g);
+    el('div','abs','left:24px;top:22px;width:16px;height:16px;border-radius:50%;background:#3F906D',null,g);
+    el('div','abs','left:56px;top:6px;padding:9px 14px;border-radius:6px;background:#EAF3EF;color:#3F906D;font-size:20px',chip,g);
+    let y=74;return [g,...items.map(([h,d,r])=>{const it=el('div','abs',`left:56px;right:22px;top:${y}px`,`<div style="font-size:21px;font-weight:600;color:#2D2D2D;line-height:1.3">${h}</div><div style="font-size:19px;color:#7A7A7A;line-height:1.45;margin-top:4px">${d}</div><div style="font-size:18px;color:#0B95D9;margin-top:4px">${r}</div>`,g);y+=176;return it})]};
+  const s1=sec('This week (8 Dec - 15 Dec)',0,[['PO-2291 shipment delayed by 2 days','Anil reported the delay and asked for a tracking link. Logistics escalated.','[1] [2] [3]'],['Tracking shared, parcel delivered','Karan shared tracking. Anil confirmed delivery and thanked the team.','[4] [5]']]);
+  const s2=sec('Last week (1 Dec - 7 Dec)',440,[['GST invoice corrected','Invoice reissued with the right GST number within a day.','[6] [7]']]);
+  const btn=el('div','abs','left:96px;top:740px;padding:13px 20px;border:1px solid #DADADA;border-radius:6px;font-size:20px;color:#2D2D2D;background:#fff',`Load previous week’s summary`,done);
+  return {P,load,done,items:[s1[0],s1[1],s1[2],s2[0],s2[1],btn],sk:[...load.querySelectorAll('.sk')],x:n.querySelector('.px')}}
 
 // ===== 0 · Intro =====
 scene(0,(r,sc)=>{el('div','stage','',null,r);
@@ -334,21 +358,29 @@ scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   if(k>=0){const e2=eio(k);sc.pk.style.opacity=Math.min(1,Math.sin(k*Math.PI)*2);sc.pk.style.transform=`translate(${lerp(x0,x1,e2)-25}px,${lerp(y0,y1,e2)-Math.sin(e2*Math.PI)*110-25}px) scale(${.8+.3*Math.sin(e2*Math.PI)})`}else sc.pk.style.opacity=0;
 });
 
-// ===== 4 · AI (footage F2, then studio) =====
-scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F2',{bg:'linear-gradient(120deg,#d8e4e6,#f3efe6 50%,#e9d7bd)',bok:'#ffffff',blobs:[[1100,60,700,900,'rgba(255,255,255,.75)',70],[120,300,520,640,'rgba(70,80,90,.45)',50],[600,620,700,340,'rgba(90,80,70,.35)',60]]});
-  logoPlain(sc.fw);sc.L=lowerThird(sc.fw,'#5BE38F','Always on',['AI agents answer<br>in seconds']);
-  const c=el('div','abs','left:1180px;top:170px;width:640px;height:330px;border-radius:18px;overflow:hidden;border:1px solid rgba(19,19,22,.16);background:#F2EEE5 url(assets/doodle.png) 0 0/1134px 1099px',null,sc.fw);sc.fc=c;
+// ===== 4 · AI (designed intro, then studio) =====
+scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);el('div','stage','',null,sc.fw);
+  sc.glow=[[1450,520,1200,'rgba(31,168,85,.13)'],[250,1000,1000,'rgba(63,144,109,.10)']].map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle,${c} 0%,rgba(31,168,85,0) 68%)`,null,sc.fw));
+  header(sc.fw);sc.L=lowerThird(sc.fw,G,'Always on',['AI agents answer<br>in seconds']);
+  sc.L.lt.style.top='444px';sc.L.ts.forEach(x=>x.style.color='#1C1F1D');
+  const c=el('div','abs','left:1060px;top:330px;width:740px;height:382px;transform-origin:50% 50%;border-radius:18px;overflow:hidden;border:1px solid rgba(19,19,22,.16);background:#F2EEE5 url(assets/doodle.png) 0 0/1134px 1099px',null,sc.fw);sc.fc=c;
   el('div','abs','left:0;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid #ECECEC;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:16px;font-weight:600',`<span style="width:38px;height:38px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center">${I.group(20,'#fff')}</span>Mehta Textiles &lt;&gt; DT Support<span class="pill" style="margin-left:auto;background:#E5FFEF;color:#2A6D50;font-size:13px;border:1px solid rgba(42,109,80,.2)">✓ Answered in 2 sec</span>`,c);
-  const inner=el('div','abs','left:0;top:64px;width:900px;height:560px;transform:scale(.7111);transform-origin:0 0',null,c);
+  const inner=el('div','abs','left:0;top:64px;width:900px;height:560px;transform:scale(.8222);transform-origin:0 0',null,c);
   sc.q=dIn(inner,'What are your support hours?','10:02 AM',30);
   sc.a=dOut(inner,BOT,'Mon–Sat, 9 AM–9 PM. I can answer quick<br>questions anytime, even outside these hours.','10:02 AM',150,true);
   sc.pn=el('div','abs','inset:0',null,r);el('div','stage','',null,sc.pn);header(sc.pn);sc.tr=tracker(sc.pn);
   const D=dtInbox(sc.pn,520,160,.72,{id:'c',crop:1});sc.D=D;D.hd.querySelector('.nm').textContent='Mehta Textiles <> DT Support';D.hd.querySelector('.an').textContent='Karan S.';
-  el('div','dsys','top:128px','Today',D.chat);
-  sc.c1=dIn(D.chat,'Got the parcel. All good now 👍','4:12 PM',180);
-  sc.sys=el('div','dsys','top:290px','Ticket #48213 marked as solved',D.chat);
+  sc.mc=el('div','abs','left:0;right:0;top:0;bottom:0',null,D.chat);D.chat.insertBefore(sc.mc,D.chat.firstChild);
+  el('div','dsys','top:128px','Today',sc.mc);
+  sc.c1=dIn(sc.mc,'Got the parcel. All good now 👍','4:12 PM',180);
+  sc.rep=dOut(sc.mc,'Karan S.','Glad it reached you safely, Anil! Anything else we can help with?','4:12 PM',0);
+  sc.sys=el('div','dsys','top:0','Ticket #48213 marked as solved',sc.mc);
+  sc.si=D.hd.querySelector('.sumi');sc.wd=D.chat.querySelector('.wd');sc.ph=D.chat.querySelector('.ph');sc.snd=D.chat.querySelector('.dsend');
+  sc.AP=aiPane(D.wrap,.72);
+  sc.cur=el('div','abs','left:0;top:0;width:34px;height:34px;z-index:20',`<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-2.6 1.4-3.6-7.6L4 18z" fill="#111" stroke="#fff" stroke-width="1.3"/></svg>`,sc.pn);
+  sc.rip=el('div','abs','left:0;top:0;width:56px;height:56px;border-radius:50%;border:3px solid rgba(31,168,85,.8);z-index:19',null,sc.pn);
   // WhatsApp list message: the agent sends a "Rate us" button, the customer picks a row, the pick comes back as a reply
-  sc.cs=dOut(D.chat,BOT,'Hi Anil, how would you rate your support<br>experience today?<div style="font-size:16px;color:#7A7A7A;line-height:22px;margin-top:4px">Takes 2 seconds</div>','4:13 PM',350,true);
+  sc.cs=dOut(sc.mc,BOT,'Hi Anil, how would you rate your support<br>experience today?<div style="font-size:16px;color:#7A7A7A;line-height:22px;margin-top:4px">Takes 2 seconds</div>','4:13 PM',350,true);
   sc.btn=el('div','',`margin:10px -16px -9px -12px;border-top:1px solid rgba(19,19,22,.10);height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:600;color:#00A5F4;border-radius:0 0 8px 8px`,`${ic('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9" fill="currentColor"/><circle cx="4" cy="12" r=".9" fill="currentColor"/><circle cx="4" cy="18" r=".9" fill="currentColor"/>',22,'#00A5F4',2)}Rate us`,sc.cs);
   sc.cs.insertBefore(sc.btn,sc.cs.querySelector('.dm'));sc.cs.querySelector('.dm').style.display='none';
   const RT=[['⭐⭐⭐⭐⭐','Excellent','Loved the support'],['⭐⭐⭐⭐','Good','Quick and helpful'],['⭐⭐⭐','Average','Got there in the end'],['⭐⭐','Poor','Took too long'],['⭐','Very poor','Issue not solved']];
@@ -357,23 +389,43 @@ scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F2',
     <div style="display:flex;align-items:center;padding:16px 18px 6px;font-size:21px;font-weight:600;color:#111B21"><span style="font-size:26px;color:#54656F;margin-right:16px">×</span>Rate us</div>
     ${RT.map((r,i)=>`<div style="display:flex;align-items:center;gap:14px;padding:12px 18px;${i?'border-top:1px solid #EEF0F1':''}"><div style="flex:1"><div style="font-size:19px;color:#111B21;line-height:26px">${r[0]} ${r[1]}</div><div style="font-size:15px;color:#667781;line-height:20px">${r[2]}</div></div><span class="rd" style="width:24px;height:24px;border-radius:50%;border:2px solid #8696A0;flex:none"></span></div>`).join('')}
     <div style="padding:12px 18px 16px"><div class="snd" style="height:46px;border-radius:23px;background:#1DAA61;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center">Send</div></div>`,D.chat);
-  sc.rr=dIn(D.chat,`<div style="font-size:16px;color:#2A6D50;border-left:4px solid #3F906D;background:rgba(63,144,109,.08);border-radius:4px;padding:4px 10px;margin-bottom:6px;line-height:22px">Rate us</div>⭐⭐⭐⭐⭐ Excellent<div style="font-size:17px;color:#7A7A7A;line-height:24px">Loved the support</div>`,'4:13 PM',0);
-  sc.xs=dOut(D.chat,BOT,'Thank you, Anil! 🙏 Your plan also qualifies for<br>Express Dispatch. Reply YES and we’ll set it up.','4:14 PM',0,true);
-  sc.cards=[['✦ AI summary','Delayed PO-2291 shipped. Tracking shared, customer happy.'],['⟲ Customer record','Platinum plan · 3 open orders'],['✎ Suggested reply','“Your tracking link is ready.”']].map((c2,i)=>el('div','card',`left:1340px;top:${170+i*150}px;width:520px;height:132px;padding:20px 24px`,`<div class="chk" style="color:${VIO};font-size:14px">${c2[0]}</div><div style="font-size:19px;font-weight:600;margin-top:8px;line-height:1.35">${c2[1]}</div>`,sc.pn));
+  sc.rr=dIn(sc.mc,`<div style="font-size:16px;color:#2A6D50;border-left:4px solid #3F906D;background:rgba(63,144,109,.08);border-radius:4px;padding:4px 10px;margin-bottom:6px;line-height:22px">Rate us</div>⭐⭐⭐⭐⭐ Excellent<div style="font-size:17px;color:#7A7A7A;line-height:24px">Loved the support</div>`,'4:13 PM',0);
+  sc.xs=dOut(sc.mc,BOT,'Thank you, Anil! 🙏 Your plan also qualifies for<br>Express Dispatch. Reply YES and we’ll set it up.','4:14 PM',0,true);
   sc.csat=el('div','card',`left:1340px;top:640px;width:520px;padding:22px 24px;display:flex;align-items:center;gap:22px`,`<div style="font-size:64px;font-weight:800;line-height:1" id="csn">0.0</div><div><div class="chk" style="color:${GD};font-size:14px">CSAT · this week</div><div style="color:#888;font-size:16px;margin-top:4px">out of 5, collected by the AI agent</div></div>`,sc.pn);
 },async(sc,t)=>{const sw=5.2;
-  if(t<sw+.6){await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3],sw);ap(sc.fc,t,.5,.7,40,.94);ap(sc.q,t,1.0,.45,14,1);ap(sc.a,t,1.9,.45,14,1)}
+  if(t<sw+.6){sc.glow.forEach((g,i)=>{g.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.28+i*1.3)*40}px)`});ltUpdate(sc.L,t,[.3],sw);ap(sc.fc,t,.5,.7,40,.94);ap(sc.q,t,1.0,.45,14,1);ap(sc.a,t,1.9,.45,14,1)}
   const wo=eio(p(t,sw-.4,.5));sc.fw.style.opacity=1-wo;sc.fw.style.transform=`scale(${1+wo*.05})`;sc.fw.style.filter=`blur(${wo*8}px)`;
   const lt=t-sw+.1;sc.pn.style.opacity=lt<0?0:eo(p(lt,0,.5));if(lt<0)return;sc.pn.style.transform=`scale(${lerp(1.04,1,eo5(p(lt,0,1)))})`;
   setTracker(sc.tr,3,lt);ap(sc.D.wrap,lt,.15,.8,80,.96);
-  ap(sc.c1,lt,.7,.45,14,.97);sc.cards.forEach((c,i)=>ap(c,lt,[2.9,4.1,6.6][i],.55,24,.95));
+  ap(sc.c1,lt,.7,.45,14,.97);
+  // AI summary: click the header icon, pane slides open, loading → summary; closes after the ticket is solved
+  const pk=eio(p(lt,2.55,.55))*(1-eio(p(lt,10.85,.5)));sc.D.wrap.style.width=((1082+460*pk)*.72)+'px';
+  sc.si.style.background=pk>.01?'#F3EAFD':'transparent';sc.si.style.color=pk>.01?PURP:'#2D2D2D';
+  const ld=lt<4.4;sc.AP.load.style.opacity=ld?eo(p(lt,2.75,.3)):1-eo(p(lt,4.4,.25));sc.AP.sk.forEach((k,i)=>k.style.backgroundPosition=`${((lt*420+i*60)%600)-300}px 0`);
+  sc.AP.items.forEach((it,i)=>ap(it,lt,4.55+i*.22,.45,14,1));
+  // magic wand → suggested reply typed into the composer → sent
+  const SUG='Glad it reached you safely, Anil! Anything else we can help with?';
+  sc.wd.style.background=lt>7.6&&lt<8.4?'#F3EAFD':'transparent';
+  if(lt<7.65||lt>9.7){sc.ph.innerHTML='Type your message here';sc.ph.style.color='#9B9B9B'}
+  else if(lt<8.35){sc.ph.innerHTML=`<span style="color:${PURP}">${SPARK(20)} Generating reply…</span>`;sc.ph.style.opacity=.55+.45*Math.abs(Math.sin(lt*5))}
+  else{sc.ph.style.opacity=1;sc.ph.style.color='#2D2D2D';sc.ph.textContent=SUG.slice(0,Math.floor(SUG.length*clamp((lt-8.35)/.9)))}
+  sc.snd.style.background=lt>9.55&&lt<9.75?'#EAF3F0':'#fff';
+  sc.rep.style.top=(sc.c1.offsetTop+sc.c1.offsetHeight+22)+'px';ap(sc.rep,lt,9.75,.45,14,.97);
+  sc.sys.style.top=(sc.rep.offsetTop+sc.rep.offsetHeight+26)+'px';sc.cs.style.top=(sc.sys.offsetTop+sc.sys.offsetHeight+26)+'px';
+  // cursor
+  const at=e=>{const b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]};
+  const P0=[1500,980],P1=at(sc.si),P2=at(sc.wd),P3=at(sc.snd),P4=at(sc.AP.x),P5=[1700,1000];
+  let cx=P0[0],cy=P0[1];[[P1,1.8,.65],[P2,6.8,.7],[P3,9.0,.45],[P4,10.0,.65],[P5,11.0,.6]].forEach(([q,a,d])=>{const k=eio(p(lt,a,d));cx=lerp(cx,q[0],k);cy=lerp(cy,q[1],k)});
+  sc.cur.style.opacity=eo(p(lt,1.6,.3))*(1-p(lt,11.4,.3));sc.cur.style.transform=`translate(${cx-4}px,${cy-2}px)`;
+  const ck=[2.5,7.6,9.6,10.8].map(c=>p(lt,c,.45)).find(k=>k>0&&k<1);if(ck!==undefined){sc.rip.style.opacity=1-ck;sc.rip.style.transform=`translate(${cx-28}px,${cy-28}px) scale(${.3+ck})`}else sc.rip.style.opacity=0;
   ap(sc.sys,lt,10.2,.4,10,1);sc.sys.style.transform+=' translateX(-50%)';ap(sc.cs,lt,11.4,.45,14,.97);const L0=lt;{const lt=L0-7.9;
   sc.btn.style.background=lt>4.0&&lt<4.35?'rgba(0,165,244,.12)':'transparent';
   const sk=eo5(p(lt,4.15,.45))*(1-eio(p(lt,5.75,.35)));sc.sheet.style.opacity=sk;sc.sheet.style.transform=`translateY(${(1-sk)*40}px) scale(${lerp(.96,1,sk)})`;
   const on=lt>4.85;const rd=sc.sheet.querySelector('.rd');rd.style.border=on?'7px solid #1DAA61':'2px solid #8696A0';rd.parentElement.style.background=on?'#F0FAF4':'transparent';
   sc.sheet.querySelector('.snd').style.transform=`scale(${lt>5.35&&lt<5.55?.95:1})`;
   sc.rr.style.top=(sc.cs.offsetTop+sc.cs.offsetHeight+22)+'px';ap(sc.rr,lt,5.9,.45,14,.97);
-  pop(sc.csat,lt,6.1,.55);$('csn').textContent=(4.8*eio(p(lt,6.2,1.0))).toFixed(1);sc.xs.style.top=(sc.rr.offsetTop+sc.rr.offsetHeight+22)+'px';ap(sc.xs,lt,6.9,.45,14,.97);}
+  pop(sc.csat,lt,6.1,.55);$('csn').textContent=(4.8*eio(p(lt,6.2,1.0))).toFixed(1);sc.xs.style.top=(sc.rr.offsetTop+sc.rr.offsetHeight+22)+'px';ap(sc.xs,lt,6.9,.45,14,.97);
+  const lim=990,need=(e,a)=>Math.max(0,e.offsetTop+e.offsetHeight-lim)*eio(p(lt,a-.1,.6));sc.mc.style.transform=`translateY(${-Math.max(need(sc.rr,5.9),need(sc.xs,6.9))}px)`;}
 });
 
 // ===== 5 · SLA monitoring =====
@@ -386,7 +438,7 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.cm=dIn(sc.cv,'Any update on the replacement order?','2:31 PM',180);
   sc.br=el('div','dalert','',`${I.stop(22,'#D92D20',2)}<span>Response delayed by 0 days : <span id="brm">10</span> minutes</span>`,sc.cv);
   sc.rp=dOut(sc.cv,'Karan S.','On it. Your replacement ships tomorrow morning.','2:42 PM',300);
-  sc.dd=el('div','abs',`left:741px;top:80px;width:230px;padding:8px;border-radius:6px;background:#fff;border:1px solid #DADADA;z-index:5`,['Karan S.','Neha R.','Jwalin Raval'].map((n,i)=>`<div style="padding:11px 12px;border-radius:4px;font-size:17px;${i==0?'background:#EAF3F0;font-weight:600;color:#3F906D':''}">${n}</div>`).join(''),D.chat);
+  sc.dd=el('div','abs',`left:701px;top:80px;width:230px;padding:8px;border-radius:6px;background:#fff;border:1px solid #DADADA;z-index:5`,['Karan S.','Neha R.','Jwalin Raval'].map((n,i)=>`<div style="padding:11px 12px;border-radius:4px;font-size:17px;${i==0?'background:#EAF3F0;font-weight:600;color:#3F906D':''}">${n}</div>`).join(''),D.chat);
   sc.cur=el('div','abs','left:0;top:0;width:34px;height:34px;z-index:20',`<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-2.6 1.4-3.6-7.6L4 18z" fill="#111" stroke="#fff" stroke-width="1.3"/></svg>`,r);
   sc.rip=el('div','abs','left:0;top:0;width:56px;height:56px;border-radius:50%;border:3px solid rgba(31,168,85,.8);z-index:19',null,r);
 },(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.D.wrap,t,.1,.8,60,.96);sc.D.wrap.style.transform+=` scale(${1+t*.003})`;
@@ -398,7 +450,7 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   const n=a+rd;const sl=$('bsla');sl.style.display=n?'inline-block':'none';sl.textContent=n;
   // cursor: red row → click; assign dropdown → pick Karan
   const s=WS,X=v=>WX+v*s,Y=v=>WY+v*s;
-  const rowP={x:X(290+200),y:Y(73+ROWTOP[3]+20)},asg={x:X(676+840),y:Y(73+52)},opt={x:X(676+800),y:Y(73+80+30)};
+  const rowP={x:X(290+200),y:Y(73+ROWTOP[3]+20)},asg={x:X(676+800),y:Y(73+52)},opt={x:X(676+760),y:Y(73+80+30)};
   let cx=1700,cy=1000;const m1=eio(p(t,10.9,1.0)),m2=eio(p(t,12.7,.8)),m3=eio(p(t,13.8,.5)),m4=eio(p(t,14.9,.9));
   cx=lerp(cx,rowP.x,m1);cy=lerp(cy,rowP.y,m1);cx=lerp(cx,asg.x,m2);cy=lerp(cy,asg.y,m2);cx=lerp(cx,opt.x,m3);cy=lerp(cy,opt.y,m3);cx=lerp(cx,1720,m4);cy=lerp(cy,1020,m4);
   sc.cur.style.opacity=eo(p(t,10.7,.3))*(1-p(t,15.5,.3));sc.cur.style.transform=`translate(${cx-4}px,${cy-2}px)`;
@@ -487,12 +539,15 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);
 
 // ---------- master ----------
 const GCELLS=[...document.querySelectorAll('.gav i')];
+// subtitles: one line, ≤8 words, on a translucent black box
+const SUB=el('div','abs','left:50%;bottom:26px;z-index:100;white-space:nowrap;font-size:20px;font-weight:500;line-height:28px;color:#fff;background:rgba(0,0,0,.5);padding:5px 14px;border-radius:6px;transform:translateX(-50%)',null,root);
 window.render=async function(T){
   let jobs=[];
   S.forEach((sc,i)=>{const dur=sc.end-sc.start,lt=T-sc.start;const vis=lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
     const ti=i===0?1:eo5(p(lt,0,.6)),to=i===S.length-1?0:eio(p(lt,dur-.45,.45));
     sc.root.style.opacity=Math.min(ti,1-to);sc.root.style.transform=`scale(${lerp(1.035,1,ti)*(1+to*.04)})`;sc.root.style.filter=(ti<1||to>0)?`blur(${(1-ti)*10+to*10}px)`:'none';
     jobs.push(sc.update(sc,lt))});
+  const cp=(window.__CAP||[]).find(c=>T>=c[0]&&T<c[1]);SUB.style.display=cp?'block':'none';if(cp&&SUB.textContent!==cp[2])SUB.textContent=cp[2];
   // AI agent avatar: a blue grid that ripples diagonally
   GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
   await Promise.all(jobs);
