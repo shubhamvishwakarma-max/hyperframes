@@ -344,8 +344,18 @@ scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F2',
   el('div','dsys','top:128px','Today',D.chat);
   sc.c1=dIn(D.chat,'Got the parcel. All good now 👍','4:12 PM',180);
   sc.sys=el('div','dsys','top:290px','Ticket #48213 marked as solved',D.chat);
-  sc.cs=dOut(D.chat,BOT,'How was your support experience today?<div id="stars" style="font-size:36px;letter-spacing:6px;margin-top:6px;line-height:40px"></div>','4:13 PM',350,true);
-  sc.xs=dOut(D.chat,BOT,'Your plan qualifies for Express Dispatch.<br>Reply YES and we’ll set it up.','4:13 PM',590,true);
+  // WhatsApp list message: the agent sends a "Rate us" button, the customer picks a row, the pick comes back as a reply
+  sc.cs=dOut(D.chat,BOT,'Hi Anil, how would you rate your support<br>experience today?<div style="font-size:16px;color:#7A7A7A;line-height:22px;margin-top:4px">Takes 2 seconds</div>','4:13 PM',350,true);
+  sc.btn=el('div','',`margin:10px -16px -9px -12px;border-top:1px solid rgba(19,19,22,.10);height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:600;color:#00A5F4;border-radius:0 0 8px 8px`,`${ic('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9" fill="currentColor"/><circle cx="4" cy="12" r=".9" fill="currentColor"/><circle cx="4" cy="18" r=".9" fill="currentColor"/>',22,'#00A5F4',2)}Rate us`,sc.cs);
+  sc.cs.insertBefore(sc.btn,sc.cs.querySelector('.dm'));sc.cs.querySelector('.dm').style.display='none';
+  const RT=[['⭐⭐⭐⭐⭐','Excellent','Loved the support'],['⭐⭐⭐⭐','Good','Quick and helpful'],['⭐⭐⭐','Average','Got there in the end'],['⭐⭐','Poor','Took too long'],['⭐','Very poor','Issue not solved']];
+  sc.sheet=el('div','abs',`left:24px;top:330px;width:470px;background:#fff;border-radius:16px;border:1px solid rgba(19,19,22,.16);overflow:hidden;z-index:4`,
+   `<div style="display:flex;align-items:center;gap:10px;padding:14px 18px;background:#F6F6F6;border-bottom:1px solid rgba(19,19,22,.10);font-size:15px;color:#667781;font-weight:600;letter-spacing:.04em">${WAICON(20)}CUSTOMER'S WHATSAPP</div>
+    <div style="display:flex;align-items:center;padding:16px 18px 6px;font-size:21px;font-weight:600;color:#111B21"><span style="font-size:26px;color:#54656F;margin-right:16px">×</span>Rate us</div>
+    ${RT.map((r,i)=>`<div style="display:flex;align-items:center;gap:14px;padding:12px 18px;${i?'border-top:1px solid #EEF0F1':''}"><div style="flex:1"><div style="font-size:19px;color:#111B21;line-height:26px">${r[0]} ${r[1]}</div><div style="font-size:15px;color:#667781;line-height:20px">${r[2]}</div></div><span class="rd" style="width:24px;height:24px;border-radius:50%;border:2px solid #8696A0;flex:none"></span></div>`).join('')}
+    <div style="padding:12px 18px 16px"><div class="snd" style="height:46px;border-radius:23px;background:#1DAA61;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center">Send</div></div>`,D.chat);
+  sc.rr=dIn(D.chat,`<div style="font-size:16px;color:#2A6D50;border-left:4px solid #3F906D;background:rgba(63,144,109,.08);border-radius:4px;padding:4px 10px;margin-bottom:6px;line-height:22px">Rate us</div>⭐⭐⭐⭐⭐ Excellent<div style="font-size:17px;color:#7A7A7A;line-height:24px">Loved the support</div>`,'4:13 PM',0);
+  sc.xs=dOut(D.chat,BOT,'Thank you, Anil! 🙏 Your plan also qualifies for<br>Express Dispatch. Reply YES and we’ll set it up.','4:14 PM',0,true);
   sc.cards=[['✦ AI summary','Delayed PO-2291 shipped. Tracking shared, customer happy.'],['⟲ Customer record','Platinum plan · 3 open orders'],['✎ Suggested reply','“Your tracking link is ready.”']].map((c2,i)=>el('div','card',`left:1340px;top:${170+i*150}px;width:520px;height:132px;padding:20px 24px`,`<div class="chk" style="color:${VIO};font-size:14px">${c2[0]}</div><div style="font-size:19px;font-weight:600;margin-top:8px;line-height:1.35">${c2[1]}</div>`,sc.pn));
   sc.csat=el('div','card',`left:1340px;top:640px;width:520px;padding:22px 24px;display:flex;align-items:center;gap:22px`,`<div style="font-size:64px;font-weight:800;line-height:1" id="csn">0.0</div><div><div class="chk" style="color:${GD};font-size:14px">CSAT · this week</div><div style="color:#888;font-size:16px;margin-top:4px">out of 5, collected by the AI agent</div></div>`,sc.pn);
 },async(sc,t)=>{const sw=5.2;
@@ -354,9 +364,13 @@ scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F2',
   const lt=t-sw+.1;sc.pn.style.opacity=lt<0?0:eo(p(lt,0,.5));if(lt<0)return;sc.pn.style.transform=`scale(${lerp(1.04,1,eo5(p(lt,0,1)))})`;
   setTracker(sc.tr,3,lt);ap(sc.D.wrap,lt,.15,.8,80,.96);
   ap(sc.c1,lt,.7,.45,14,.97);sc.cards.forEach((c,i)=>ap(c,lt,1.0+i*.6,.55,24,.95));
-  ap(sc.sys,lt,3.0,.4,10,1);sc.sys.style.transform+=' translateX(-50%)';ap(sc.cs,lt,4.0,.45,14,.97);
-  const sf=Math.floor(clamp((lt-4.6)/.18,0,5));$('stars').innerHTML='<span style="color:#F5B400">'+'★'.repeat(sf)+'</span><span style="color:#D5D2CB">'+'★'.repeat(5-sf)+'</span>';
-  pop(sc.csat,lt,4.8,.55);$('csn').textContent=(4.8*eio(p(lt,4.9,1.0))).toFixed(1);sc.xs.style.top=(sc.cs.offsetTop+sc.cs.offsetHeight+26)+'px';ap(sc.xs,lt,6.3,.45,14,.97);
+  ap(sc.sys,lt,3.0,.4,10,1);sc.sys.style.transform+=' translateX(-50%)';ap(sc.cs,lt,3.5,.45,14,.97);
+  sc.btn.style.background=lt>4.0&&lt<4.35?'rgba(0,165,244,.12)':'transparent';
+  const sk=eo5(p(lt,4.15,.45))*(1-eio(p(lt,5.75,.35)));sc.sheet.style.opacity=sk;sc.sheet.style.transform=`translateY(${(1-sk)*40}px) scale(${lerp(.96,1,sk)})`;
+  const on=lt>4.85;const rd=sc.sheet.querySelector('.rd');rd.style.border=on?'7px solid #1DAA61':'2px solid #8696A0';rd.parentElement.style.background=on?'#F0FAF4':'transparent';
+  sc.sheet.querySelector('.snd').style.transform=`scale(${lt>5.35&&lt<5.55?.95:1})`;
+  sc.rr.style.top=(sc.cs.offsetTop+sc.cs.offsetHeight+22)+'px';ap(sc.rr,lt,5.9,.45,14,.97);
+  pop(sc.csat,lt,6.1,.55);$('csn').textContent=(4.8*eio(p(lt,6.2,1.0))).toFixed(1);sc.xs.style.top=(sc.rr.offsetTop+sc.rr.offsetHeight+22)+'px';ap(sc.xs,lt,6.9,.45,14,.97);
 });
 
 // ===== 5 · SLA monitoring =====
