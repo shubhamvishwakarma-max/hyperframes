@@ -5,3 +5,11 @@ work/stills/
 work/*.log
 work/list.txt
 work/vo/*.wav
+work/dt/*.mp4
+work/dt/*.wav
+work/dt/*.log
+work/dt/list.txt
+work/dt/stills/
+work/dt/footage/
+work/dt/dbg.mjs
+work/ref/
