@@ -91,7 +91,10 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0A1020
 <div id="brand">Platinum Customer Support</div>
 <div id="cap"></div>
 </div>
+<script src="timing.js"></script>
 <script>
+const B=window.__B,VOD=window.__VO,OLD=[0,12,24,39,53,64,80,90];
+function warp(T){for(let i=0;i<7;i++){if(T<B[i+1]||i==6){return OLD[i]+(T-B[i])*(OLD[i+1]-OLD[i])/(B[i+1]-B[i])}}}
 // ---------- helpers ----------
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const p=(t,a,d)=>clamp((t-a)/d);
@@ -115,7 +118,7 @@ const S=[];
 function scene(start,end,eyebrow,title,build,update){const root=el('div','scene','',null,stage);const sc={start,end,eyebrow,title,root,update};build(root,sc);S.push(sc);return sc}
 
 // ===== Scene 1: the problem =====
-scene(0,12,'01 / 07','The problem',(r,sc)=>{
+scene(B[0],B[1],'01 / 07','The problem',(r,sc)=>{
   const win=el('div','panel','left:690px;top:160px;width:760px;height:720px',null,r);sc.win=win;
   el('div','hdr','',`<div class="av" style="background:#8FA3B8">PC</div><div><div class="ht">Platinum Customers</div><div class="hs" id="s1members">400 participants</div></div>`,win);
   const body=el('div','chatbg','',null,win);
@@ -162,7 +165,7 @@ scene(0,12,'01 / 07','The problem',(r,sc)=>{
 });
 
 // ===== Scene 2: the transformation =====
-scene(12,24,'02 / 07','The transformation',(r,sc)=>{
+scene(B[1],B[2],'02 / 07','The transformation',(r,sc)=>{
   sc.old=el('div','panel','left:690px;top:160px;width:760px;height:720px;background:#0E1A24',null,r);
   const gx=700,gy=210,ts=20,gap=7;sc.tiles=[];
   for(let i=0;i<400;i++){const c=i%20,rw=Math.floor(i/20);const t=el('div','tile',`left:${gx+c*(ts+gap)}px;top:${gy+rw*(ts+gap)}px;width:${ts}px;height:${ts}px;background:#1E6B4A`,null,r);
@@ -200,7 +203,7 @@ scene(12,24,'02 / 07','The transformation',(r,sc)=>{
 function waFrame(parent,left,top,w,h,title,sub,abbr,col){const f=el('div','panel',`left:${left}px;top:${top}px;width:${w}px;height:${h}px`,null,parent);
   el('div','hdr','',`<div class="av" style="background:${col}">${abbr}</div><div><div class="ht">${title}</div><div class="hs">${sub}</div></div>`,f);
   const b=el('div','chatbg','',null,f);return{f,b}}
-scene(24,39,'03 / 07','Zendesk, built in',(r,sc)=>{
+scene(B[2],B[3],'03 / 07','Zendesk, built in',(r,sc)=>{
   sc.wa=waFrame(r,690,160,450,700,'Mehta Textiles · Platinum','Anil, Platinum Support','MT','#F5A524');
   sc.m1=el('div','bub','left:20px;top:24px',`<div class="nm" style="color:#F5A524">Anil · Mehta Textiles</div>PO-2291 is delayed by 2 days. Can you check?`,sc.wa.b);
   sc.m2=el('div','bub out','right:20px;top:200px',`<div class="nm" id="attr" style="color:#7DFFB5;display:inline-block;padding:2px 8px;margin-left:-8px;border-radius:8px">Karan · Support Team</div><div>Checked with logistics. It ships today, tracking link by 4 PM.</div>`,sc.wa.b);
@@ -239,7 +242,7 @@ scene(24,39,'03 / 07','Zendesk, built in',(r,sc)=>{
 });
 
 // ===== Scene 4: AI automation =====
-scene(39,53,'04 / 07','AI agents on every group',(r,sc)=>{
+scene(B[3],B[4],'04 / 07','AI agents on every group',(r,sc)=>{
   sc.wa=waFrame(r,690,160,450,700,'Mehta Textiles · Platinum','Anil, Platinum Support','MT','#F5A524');
   const B=sc.wa.b;
   sc.q=el('div','bub','left:20px;top:20px',`<div class="nm" style="color:#F5A524">Anil · Mehta Textiles</div>What are your support hours?`,B);
@@ -269,7 +272,7 @@ scene(39,53,'04 / 07','AI agents on every group',(r,sc)=>{
 });
 
 // ===== Scene 5: SLA monitoring =====
-scene(53,64,'05 / 07','Real-time SLA monitoring',(r,sc)=>{
+scene(B[4],B[5],'05 / 07','Real-time SLA monitoring',(r,sc)=>{
   const P=el('div','panel','left:690px;top:160px;width:1150px;height:700px',null,r);sc.P=P;
   el('div','',`position:absolute;left:30px;top:24px;font-size:26px;font-weight:800`,`SLA Monitor <span style="font-size:18px;color:#8FA3B8;font-weight:600;margin-left:12px">400 groups</span> <span id="live" style="font-size:15px;color:${G};font-weight:800;margin-left:12px;letter-spacing:.1em">● LIVE</span>`,P);
   sc.tiles=[];const cols=25,ts=24,gap=6,gx=30,gy=96;
@@ -307,29 +310,29 @@ scene(53,64,'05 / 07','Real-time SLA monitoring',(r,sc)=>{
 });
 
 // ===== Scene 6: business intelligence =====
-scene(64,80,'06 / 07','From conversations to intelligence',(r,sc)=>{
+scene(B[5],B[6],'06 / 07','From conversations to intelligence',(r,sc)=>{
   const chipsTxt=[['msg','"Another vendor is cheaper"'],['voice','0:42'],['msg','"Need bulk pricing"'],['csat','CSAT ★★★★☆'],['msg','"Thinking of switching"'],['voice','1:05'],['msg','"Can we upgrade?"'],['msg','"Delivery delayed again"'],['voice','0:18'],['csat','CSAT ★★★★★']];
   const wave=(n)=>Array.from({length:n},(_,i)=>`<i style="display:inline-block;width:4px;margin-right:3px;border-radius:2px;background:#7DFFB5;height:${8+Math.round(hash(i+3)*20)}px;vertical-align:middle"></i>`).join('');
   sc.chips=[];for(let i=0;i<30;i++){const [ty,tx]=chipsTxt[i%chipsTxt.length];
     const html=ty==='voice'?`<span style="color:#7DFFB5;font-weight:800">▶</span> ${wave(12)} <span style="color:#8FA3B8">${tx}</span>`:ty==='csat'?`<span style="color:#FFC940">${tx}</span>`:tx;
     const c=el('div','',`left:0;top:0;padding:10px 16px;border-radius:14px;background:${ty==='voice'?'#0F3B2C':'#1F2C34'};font-size:18px;white-space:nowrap;font-weight:600`,html,r);c.classList.add('abs');c._s=.1+i*.5;c._y=200+((i*0.618)%1)*600;sc.chips.push(c)}
   sc.eng=el('div','',`left:1080px;top:430px;width:150px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center`,`<div style="width:110px;height:110px;border-radius:30px;transform:rotate(45deg);background:linear-gradient(135deg,${G},${VIO});box-shadow:0 0 70px rgba(124,92,255,.6)"></div><div style="font-size:18px;font-weight:800;margin-top:30px;letter-spacing:.06em">INSIGHTS</div>`,r);sc.eng.classList.add('abs');
-  const C=[[RED,'Churn risk','Orbit Logistics','3 complaints in 7 days · mentioned switching vendors',2.4],
-   [G,'Upsell opportunity','Mehta Textiles','Asked about bulk pricing twice this month',5.4],
-   [AMB,'Pricing comparison','Nova Electronics','"Another vendor quoted 8% lower"',8.3],
-   [VIO,'Voice note → insight','Sunrise Pharma','',11.2]];
+  const C=[[RED,'Churn risk','Orbit Logistics','3 complaints in 7 days · mentioned switching vendors',2.0],
+   [G,'Upsell opportunity','Mehta Textiles','Asked about bulk pricing twice this month',4.4],
+   [AMB,'Pricing comparison','Nova Electronics','"Another vendor quoted 8% lower"',6.8],
+   [VIO,'Voice note → insight','Sunrise Pharma','',8.6]];
   sc.cards=C.map(([c,l,n,d,a],i)=>{const k=el('div','card',`left:1290px;top:${160+i*172}px;width:550px;height:156px;padding:18px 24px 18px 34px`,`<div style="position:absolute;left:0;top:0;bottom:0;width:8px;background:${c}"></div><div class="lbl" style="color:${c}">${l}</div><div class="big" style="font-size:24px;margin-top:4px">${n}</div><div class="sm" ${i==3?'id="vtx"':''} style="margin-top:4px">${d}</div>`,r);k._a=a;return k});
 },(sc,t)=>{
   sc.chips.forEach((c,i)=>{const k=(t-c._s)/2.6;if(k<0||k>1){c.style.opacity=0;return}
     const e=eio(k);const x=lerp(690,1110,e),y=lerp(c._y,505,e*e);c.style.opacity=Math.min(1,k*5)*(1-p(k,.75,.25));c.style.transform=`translate(${x-(c.offsetWidth*.5*e)}px,${y-20}px) scale(${lerp(1,.4,p(k,.6,.4))})`});
   popIn(sc.eng,t,.2,.6);const rot=t*20;sc.eng.firstChild.style.transform=`rotate(${45+rot}deg) scale(${1+.04*Math.sin(t*5)})`;
   sc.cards.forEach(c=>ap(c,t,c._a,.5,20));
-  const vt='"We need faster dispatch before the festive season."';const n=Math.floor(vt.length*p(t,12.2,1.6));
-  $('vtx').innerHTML=t<12.2?`<span style="color:#7DFFB5">▶ transcribing voice note…</span>`:vt.slice(0,n);
+  const vt='"We need faster dispatch before the festive season."';const n=Math.floor(vt.length*p(t,9.4,1.5));
+  $('vtx').innerHTML=t<9.4?`<span style="color:#7DFFB5">▶ transcribing voice note…</span>`:vt.slice(0,n);
 });
 
 // ===== Scene 7: closing =====
-scene(80,90,'07 / 07','One connected ecosystem',(r,sc)=>{
+scene(B[6],B[7],'07 / 07','One connected ecosystem',(r,sc)=>{
   const svg=svgEl('svg',{width:1920,height:1080,style:'position:absolute;left:0;top:0'},r);sc.svg=svg;
   const cx=1265,cy=440,R=250;sc.c={cx,cy};sc.nodes=[];
   const lg=svgEl('g',{},svg),ng=svgEl('g',{},svg);
@@ -355,14 +358,15 @@ scene(80,90,'07 / 07','One connected ecosystem',(r,sc)=>{
 
 // ---------- captions ----------
 const CAP=[
- [0,12,['Imagine managing support for 400 Platinum customers through one common WhatsApp group.','Every complaint is visible to everyone.','Customer information is exposed, conversations get cluttered,','and a single issue can quickly become a bigger escalation.']],
- [12,24,['What if every Platinum customer had their own dedicated WhatsApp support group?','One private channel per customer, connected to a single shared support number','and seamlessly integrated with Zendesk.','No unnecessary participants. Just focused, personalised support.']],
- [24,39,['Every incoming customer message automatically creates a Zendesk ticket.','Agents can respond directly from Zendesk,','with updates instantly reaching the respective WhatsApp group.','Every response is attributed to the agent handling it,','while customers continue interacting with one shared support number.']],
- [39,53,["But support doesn't stop at ticket management.",'AI agents answer FAQs, summarise conversations,','retrieve customer information from backend systems, and assist agents in real time.','Once a ticket closes, automated CSAT surveys','and relevant cross-sell messages follow.']],
- [53,64,['With real-time SLA monitoring across all 400 groups,','support teams can instantly identify delayed responses,','track five- and ten-minute SLA breaches,','and take action before small issues become major escalations.']],
- [64,80,['Every message, voice note and customer interaction','becomes valuable business intelligence.','Identify churn risks, uncover upsell opportunities,','track pricing comparisons,','and turn voice conversations into actionable customer insights.']],
+ [B[0]+.2,B[0]+.2+VOD[0],['Imagine managing support for 400 Platinum customers through one common WhatsApp group.','Every complaint is visible to everyone.','Customer information is exposed, conversations get cluttered,','and a single issue can quickly become a bigger escalation.']],
+ [B[1]+.2,B[1]+.2+VOD[1],['What if every Platinum customer had their own dedicated WhatsApp support group?','One private channel per customer, connected to a single shared support number','and seamlessly integrated with Zendesk.','No unnecessary participants. Just focused, personalised support.']],
+ [B[2]+.2,B[2]+.2+VOD[2],['Every incoming customer message automatically creates a Zendesk ticket.','Agents can respond directly from Zendesk,','with updates instantly reaching the respective WhatsApp group.','Every response is attributed to the agent handling it,','while customers continue interacting with one shared support number.']],
+ [B[3]+.2,B[3]+.2+VOD[3],["But support doesn't stop at ticket management.",'AI agents answer FAQs, summarise conversations,','retrieve customer information from backend systems, and assist agents in real time.','Once a ticket closes, automated CSAT surveys','and relevant cross-sell messages follow.']],
+ [B[4]+.2,B[4]+.2+VOD[4],['With real-time SLA monitoring across all 400 groups,','support teams can instantly identify delayed responses,','track five- and ten-minute SLA breaches,','and take action before small issues become major escalations.']],
+ [B[5]+.2,B[5]+.2+VOD[5],['Every message, voice note and customer interaction','becomes valuable business intelligence.','Identify churn risks, uncover upsell opportunities,','track pricing comparisons,','and turn voice conversations into actionable customer insights.']],
 ];
-const capChunks=[];CAP.forEach(([a,b,lines])=>{const s=a+.35,e=b-.45;const w=lines.map(l=>l.split(' ').length+2);const tot=w.reduce((x,y)=>x+y,0);let c=s;lines.forEach((l,i)=>{const d=(e-s)*w[i]/tot;capChunks.push([c,c+d,l]);c+=d})});
+const capChunks=[];CAP.forEach(([a,b,lines],si)=>{const s=a,e=b;const w=lines.map(l=>l.length);const tot=w.reduce((x,y)=>x+y,0);const gp=(window.__GAPS[si]||[]).map(g=>a+g);let c=s,acc=0;
+  lines.forEach((l,i)=>{acc+=w[i];let end=i==lines.length-1?e:s+(e-s)*acc/tot;if(i<lines.length-1&&gp.length){const n=gp.reduce((x,y)=>Math.abs(y-end)<Math.abs(x-end)?y:x);if(Math.abs(n-end)<1.2)end=n}capChunks.push([c,end+(i==lines.length-1?.3:0),l]);c=end})});
 window.__capChunks=capChunks;
 
 // ---------- character ----------
@@ -403,7 +407,7 @@ function character(T){
 
 // ---------- master render ----------
 window.render=function(T){
-  character(T);
+  character(warp(T));
   let hdr=null;
   S.forEach((sc,i)=>{const dur=sc.end-sc.start;const lt=T-sc.start;
     const visible=lt>=-0.01&&lt<dur+0.01;sc.root.style.display=visible?'block':'none';if(!visible)return;
