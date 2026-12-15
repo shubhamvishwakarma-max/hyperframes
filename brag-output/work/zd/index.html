@@ -260,7 +260,7 @@ function aiPane(parent,s){const P=el('div','abs',`left:${1082*s}px;top:0;width:$
   const btn=el('div','abs','left:96px;top:740px;padding:13px 20px;border:1px solid #DADADA;border-radius:6px;font-size:20px;color:#2D2D2D;background:#fff',`Load previous week’s summary`,done);
   return {P,load,done,items:[s1[0],s1[1],s1[2],s2[0],s2[1],btn],sk:[...load.querySelectorAll('.sk')],x:n.querySelector('.px')}}
 
-const WAICON=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M8.6 7.2c.3-.2.7-.2.9.1l1.1 1.7c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.2.6-.3.9-.1l1.7 1.1c.3.2.3.6.1.9-.6.9-1.6 1.3-2.6 1-2.7-.8-4.8-2.9-5.6-5.6-.3-1 .1-2 1-2.6z" fill="#fff"/></svg>`;
+const WAICON=s=>`<img src="assets/wa_logo.svg" style="width:${s}px;height:${s}px;flex:none;display:inline-block;vertical-align:middle">`;
 function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px`,null,parent);
   // chrome = the supplied wa_screen_01.svg with only its name, picture and messages removed
   const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;background:url(assets/wa_chrome.svg) 0 0/497px 938px;color:#000;font-family:Inter,"Noto Color Emoji",sans-serif`,null,f);
@@ -281,7 +281,7 @@ const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*
 const tick=(s=22,c=G)=>`<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',s*.62,'#fff',3)}</span>`;
 const cardHd=(icon,title,sub)=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:16px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div></div>`;
 const MAIL=(s,c='#5F6B7A',w=1.8)=>ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',s,c,w);
-const ZMARK=(s,c='#03363D')=>`<svg width="${s}" height="${s*.75}" viewBox="0 0 32 24" style="flex:none"><path d="M0 1h14A7 7 0 0 1 0 1z" fill="${c}"/><path d="M17 1h15L17 12z" fill="${c}"/><path d="M0 23h15L0 12z" fill="${c}"/><path d="M18 23a7 7 0 0 1 14 0z" fill="${c}"/></svg>`;
+const ZMARK=(s,c='#03363D')=>`<svg width="${s}" height="${(s*153.37/202.36).toFixed(1)}" viewBox="80.34 0 202.36 153.37" style="flex:none" fill="${c}"><path d="M173.82 40.5v112.86H80.34L173.82 40.5zm0-40.5a46.74 46.74 0 1 1-93.48 0h93.48zm15.4 153.37a46.74 46.74 0 0 1 93.48 0h-93.48zm0-40.5V0h93.5l-93.5 112.86z"/></svg>`;
 const iconBox=(html,bg)=>`<span style="width:44px;height:44px;border-radius:11px;background:${bg};display:flex;align-items:center;justify-content:center;flex:none">${html}</span>`;
 const vlabel=(parent,cx,top,a,b)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,`${a} <span style="color:#8E948F;font-weight:500">· ${b}</span>`,parent);
 
@@ -369,8 +369,9 @@ scene(2,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.dd.style.left='72px';sc.dd.style.top='292px';
   sc.P=waA(r,1440,150,.8,{name:'Horizon Stays',logo:'assets/horizon.png'});vlabel(r,1639,104,'Customer view','WhatsApp');
   sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);sc.tp=waTpl(sc.in,47,'10.10 AM');
-  sc.nt=el('div','abs','left:14px;right:14px;top:10px;background:#fff;border-radius:18px;border:1px solid rgba(19,19,22,.14);padding:12px 14px;display:flex;gap:12px;align-items:center;font-family:Inter,sans-serif;z-index:5',`${WAICON(34)}<div style="min-width:0"><div style="font-size:15px;color:#555">WhatsApp · now</div><div style="font-size:17px;font-weight:600">Horizon Stays</div><div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Action needed on request ${TKT}</div></div>`,sc.P.n);
-  sc.br=el('div','abs','left:1282px;top:470px;width:146px;display:flex;flex-direction:column;align-items:center;gap:10px',`<div class="dtb" style="width:84px;height:84px;border-radius:22px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:center"><span style="width:52px;height:34px;overflow:hidden;display:block"><img src="assets/dt_logo.svg" style="height:34px;display:block"></span></div><div style="font-size:16px;font-weight:600;color:#3C403D;text-align:center;line-height:1.25">DoubleTick<br><span style="color:#8E948F;font-weight:500">trigger</span></div>`,r);
+  sc.scr=el('div','abs','inset:0;background:rgba(0,0,0,.38);z-index:4;opacity:0',null,sc.P.n);
+  sc.nt=el('div','abs','left:12px;right:12px;top:14px;background:#fff;border-radius:22px;border:1.5px solid rgba(19,19,22,.2);padding:16px 18px;display:flex;gap:12px;align-items:center;font-family:Inter,sans-serif;z-index:5',`${WAICON(34)}<div style="min-width:0"><div style="font-size:15px;color:#555">WhatsApp · now</div><div style="font-size:17px;font-weight:600">Horizon Stays</div><div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Action needed on request ${TKT}</div></div>`,sc.P.n);
+  sc.br=el('div','abs','left:1282px;top:470px;width:146px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px',`<div class="dtb" style="width:84px;height:84px;border-radius:22px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:center"><span style="width:52px;height:34px;overflow:hidden;display:block"><img src="assets/dt_logo.svg" style="height:34px;display:block"></span></div><div style="font-size:16px;font-weight:600;color:#3C403D;text-align:center;line-height:1.25">DoubleTick<br><span style="color:#8E948F;font-weight:500">trigger</span></div>`,r);
   sc.ln=el('div','abs','left:1270px;top:510px;width:170px;height:4px',`<div style="position:absolute;inset:0;background-image:linear-gradient(90deg,${TG} 50%,transparent 0);background-size:12px 4px;opacity:.5"></div><i class="pk" style="position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:${TG};opacity:0"></i>`,r);sc.ln.style.zIndex=0;
 },(sc,t)=>{const a2=t>8.2;setTracker(sc.tr,a2?2:1,a2?t-8.2+.9:t);if(a2){sc.tr.t.style.opacity=1;sc.tr.t.style.transform='none'}
   ap(sc.Z.z,t,.2,.7,50,.97);ap(sc.P.f,t,.6,.8,60,.96);ap(sc.br,t,1.0,.5,20,.95);sc.ln.style.opacity=eo(p(t,1.4,.5));
@@ -381,7 +382,7 @@ scene(2,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   ap(sc.e2,t,9.6,.45,12,1);
   const pk=sc.ln.querySelector('.pk');const pp=p(t,8.4,.9);pk.style.opacity=pp>0&&pp<1?1:0;pk.style.left=(pp*158)+'px';
   sc.br.querySelector('.dtb').style.borderColor=t>8.3&&t<9.6?TG:'rgba(19,19,22,.16)';
-  const nk=eio(p(t,9.0,.45))*(1-eio(p(t,10.9,.4)));sc.nt.style.opacity=nk;sc.nt.style.transform=`translateY(${(1-nk)*-40}px)`;
+  const nk=eio(p(t,9.0,.45))*(1-eio(p(t,10.9,.4)));sc.nt.style.opacity=nk;sc.scr.style.opacity=nk;sc.nt.style.transform=`translateY(${(1-nk)*-40}px)`;
   ap(sc.tp,t,10.0,.5,16,.97);sc.tp.style.outline=t>11.8&&t<13.6?`2px solid rgba(0,150,222,${.5+.3*Math.sin(t*6)})`:'none';sc.tp.style.outlineOffset='3px'});
 
 // ===== 3 · One-tap replies on WhatsApp =====
@@ -406,7 +407,7 @@ scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   const sel=t>10.3;o1.style.borderColor=sel?TG:'#E3DFD7';o1.style.background=sel?'#F2FAF5':'#fff';
   const b1=sc.tp.querySelector('.bt1'),b2=sc.tp.querySelector('.bt2');b1.style.background=t>6.6&&t<8.0||t>10.0&&t<10.6?'rgba(0,150,222,.08)':'transparent';b2.style.background=t>7.4&&t<8.6?'rgba(0,150,222,.08)':'transparent';
   const tk=p(t,10.0,.6);sc.tap.style.left=(175-32)+'px';sc.tap.style.top=(47+b1.offsetTop+20-32)+'px';sc.tap.style.opacity=tk>0&&tk<1?(1-tk):0;sc.tap.style.transform=`scale(${lerp(.3,1.4,tk)})`;
-  ap(sc.rp,t,10.6,.4,12,.97);ap(sc.cd.querySelector('.fw'),t,12.6,.45,12,1)});
+  sc.rp.style.top=(sc.tp.offsetTop+sc.tp.offsetHeight+16)+'px';ap(sc.rp,t,10.6,.4,12,.97);ap(sc.cd.querySelector('.fw'),t,12.6,.45,12,1)});
 
 // ===== 4 · Response synced back to Zendesk =====
 scene(4,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
@@ -431,8 +432,8 @@ const RMD=[['10:10 AM','Notification sent','Ticket moved to Pending',.6],['4:10 
 scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.P=waA(r,540,140,.86,{name:'Horizon Stays',logo:'assets/horizon.png'});vlabel(r,754,96,'Customer view','WhatsApp');
   sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);sc.tp=waTpl(sc.in,47,'10.10 AM');
-  const rem=(txt,tm,top)=>waB(sc.in,'in',`<span style="font-weight:600">Reminder</span> · ${txt}`,tm,top,{w:330});
-  sc.r1=rem(`Request ${TKT} is still waiting for your confirmation.`,'4.10 PM',360);sc.r2=rem(`Please confirm the new dates for ${BKG} so we can update it.`,'10.10 PM',468);
+  const rem=(tag,txt,tm,top)=>waB(sc.in,'in',`<div style="display:inline-flex;align-items:center;gap:6px;background:#E8F6EE;color:#007A5A;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;margin-bottom:5px">${tag}</div><div>${txt}</div>`,tm,top,{w:330});
+  sc.r1=rem('Reminder 1 · after 6 hours',`Request ${TKT} is still waiting for your confirmation.`,'4.10 PM',360);sc.r2=rem('Reminder 2 · after 12 hours',`Please confirm the new dates for ${BKG} so we can update it.`,'10.10 PM',468);
   sc.rp=waB(sc.in,'out','Confirm','10.14 PM',578,{w:200});
   sc.cd=el('div','card','left:1090px;top:150px;width:750px;height:640px;overflow:hidden',
    `${cardHd(iconBox(ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/>',24,TG,2),'#E8F6EE'),'If there is no reply','Automated WhatsApp reminder every 6 hours')}
@@ -442,7 +443,7 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
     </div>
     <div class="rpl" style="position:absolute;left:30px;right:30px;bottom:24px;height:70px;border-radius:14px;background:#F7F5F1;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:19px;color:#6F756F">${MAIL(24,'#B3AFA6')}<span style="position:relative">Email nudge every 6 hours<i class="strk" style="position:absolute;left:0;top:50%;height:2px;background:${RED};width:0"></i></span><span style="margin-left:auto;color:${TG};font-weight:700;display:flex;align-items:center;gap:8px">${WAICON(22)} Replaced by WhatsApp</span></div>`,r);
 },(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.cd,t,.5,.6,40,.96);
-  ap(sc.r1,t,2.5,.45,14,.97);ap(sc.r2,t,3.5,.45,14,.97);ap(sc.rp,t,8.5,.45,14,.97);
+  {const g=16,y1=sc.tp.offsetTop+sc.tp.offsetHeight+g;sc.r1.style.top=y1+'px';sc.r2.style.top=(y1+sc.r1.offsetHeight+g)+'px';sc.rp.style.top=(y1+sc.r1.offsetHeight+g+sc.r2.offsetHeight+g)+'px'}ap(sc.r1,t,2.5,.45,14,.97);ap(sc.r2,t,3.5,.45,14,.97);ap(sc.rp,t,8.5,.45,14,.97);
   const rows=[...sc.cd.querySelectorAll('.rr')];let last=-1;rows.forEach((x,i)=>{const on=t>RMD[i][3];if(on)last=i;x.style.opacity=on?1:.35;const d=x.querySelector('.rd');d.style.borderColor=on?(i===3?G:'#25D366'):'#E3DFD7';d.style.background=on&&i===3?G:'#fff';if(on)d.style.transform=`scale(${lerp(.6,1,back(p(t,RMD[i][3],.4)))})`});
   sc.cd.querySelector('.vf').style.height=(110*Math.max(0,last)*1+0)+'px';
   ap(sc.cd.querySelector('.rpl'),t,5.6,.45,14,1);sc.cd.querySelector('.rpl .strk').style.width=(100*eio(p(t,6.1,.5)))+'%'});
