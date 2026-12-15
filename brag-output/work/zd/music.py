@@ -23,13 +23,13 @@ def env(n,a,r):
 def pluck(m,d=.5,dec=5.0,br=.3):
     t=np.arange(int(d*SR))/SR; s=(np.sin(2*np.pi*f(m)*t)+br*np.sin(2*np.pi*f(m)*2*t)*np.exp(-t*12))*np.exp(-t*dec); s[:60]*=np.linspace(0,1,60); return s
 smooth=lambda x,w:np.convolve(x,np.ones(w)/w,'same')
-BAR=2.4; E8=BAR/8; Q=BAR/4; END=B[6]+11.8
+BAR=2.4; E8=BAR/8; Q=BAR/4; END=mp(6,11.8)
 minor=[([62,65,69],50),([58,62,65],46),([55,58,62],43),([57,61,64],45)]
 maj=[([62,66,69],50),([61,64,69],45),([59,62,66],47),([59,62,67],43)]
 prog=[];t=0;k=0
 while t<B[1]-1e-6: prog.append((t,minor[k%4]));t+=BAR;k+=1
 t=B[1];k=0
-while t<END-1e-6: prog.append((t,maj[k%4]));t+=BAR;k+=1
+while t<END-1.2: prog.append((t,maj[k%4]));t+=BAR;k+=1
 prog.append((END,([62,66,69],50)))
 def chord_at(tt):
     c=prog[0][1]
@@ -58,19 +58,19 @@ def whoosh(t0,d=1.0,g=.10):
     n=int(d*SR); nz=smooth(rng.standard_normal(n),int(SR*.0012)); add(nz*np.sin(np.linspace(0,np.pi,n))**2,t0-d/2,g)
 for s_ in B[1:7]: whoosh(s_,1.2,.08)
 ping=lambda t0,m=81,g=.05:add(pluck(m,.6,6),t0,g,.3)
-ping(1.6,86,.06)
-for k,a in enumerate([6.5,7.3,8.6,9.9]): ping(a,[76,78,81,83][k],.04)
-ping(16.2,74,.05)
-for k in range(9): add(pluck(57 if k<8 else 50,.4,8,.5),B[1]+1.8+4.3*k/8,.035)
-for a,m_ in [(1.0,78),(6.0,81),(9.6,83),(10.0,86)]: ping(B[2]+a,m_)
-for a,m_ in [(6.6,81),(7.4,78),(10.3,88),(10.6,86)]: ping(B[3]+a,m_,.045)
-for a,m_ in [(1.9,83),(6.9,86),(7.3,88),(7.8,81)]: ping(B[4]+a,m_,.045)
-for a,m_ in [(2.5,81),(3.5,83),(8.5,88)]: ping(B[5]+a,m_)
-for i,a in enumerate([3.6,5.0,9.9]): ping(B[6]+a,[78,81,83][i])
+ping(mp(0,1.6),86,.06)
+for k,a in enumerate([6.5,7.3,8.6,9.9]): ping(mp(0,a),[76,78,81,83][k],.04)
+ping(mp(0,16.2),74,.05)
+for k in range(9): add(pluck(57 if k<8 else 50,.4,8,.5),mp(1,1.8+4.3*k/8),.035)
+for a,m_ in [(1.0,78),(6.0,81),(9.6,83),(10.0,86)]: ping(mp(2,a),m_)
+for a,m_ in [(6.6,81),(7.4,78),(10.3,88),(10.6,86)]: ping(mp(3,a),m_,.045)
+for a,m_ in [(1.9,83),(6.9,86),(7.3,88),(7.8,81)]: ping(mp(4,a),m_,.045)
+for a,m_ in [(2.5,81),(3.5,83),(8.5,88)]: ping(mp(5,a),m_)
+for i,a in enumerate([3.6,5.0,9.9]): ping(mp(6,a),[78,81,83][i])
 n=int(3*SR); add(tone(f(74),3,(1,.2),.004)*np.linspace(0,1,n)**2*env(n,.01,.4),END-3.0,.05)
 for m in [62,66,69,74,78]: add(pluck(m,4,1.2,.3),END,.05,(m%3-1)*.3)
 mix=np.stack([L,R])
-raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo11/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,'<i2').astype(float)/32768
 vo=np.zeros(N); vo[:min(N,len(x))]=x[:N]
 act=np.clip(smooth(np.abs(vo),int(.25*SR))/0.02,0,1); act=smooth(act,int(.3*SR))
