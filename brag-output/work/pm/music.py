@@ -1,6 +1,11 @@
 # Music bed + SFX for the hotel price-match cut, under the Piper voiceover (vo/vo.wav, already placed on the timeline).
 import numpy as np, wave, json, subprocess
-B=json.load(open('timing.json'))['B']
+TJ=json.load(open('timing.json')); OB=TJ['B']; B=TJ['NB']; SM=TJ['SM']
+def mp(i,a):  # original scene-local time a -> new absolute time
+    an=SM[i]
+    for k in range(1,len(an)):
+        (n0,o0),(n1,o1)=an[k-1],an[k]
+        if a<=o1 or k==len(an)-1: return B[i]+n0+(a-o0)*(n1-n0)/(o1-o0)
 SR=44100; DUR=B[7]; N=int(SR*DUR)
 L=np.zeros(N); R=np.zeros(N); rng=np.random.default_rng(11)
 f=lambda m:440*2**((m-69)/12)
@@ -18,7 +23,7 @@ def env(n,a,r):
 def pluck(m,d=.5,dec=5.0,br=.3):
     t=np.arange(int(d*SR))/SR; s=(np.sin(2*np.pi*f(m)*t)+br*np.sin(2*np.pi*f(m)*2*t)*np.exp(-t*12))*np.exp(-t*dec); s[:60]*=np.linspace(0,1,60); return s
 smooth=lambda x,w:np.convolve(x,np.ones(w)/w,'same')
-BAR=2.4; E8=BAR/8; Q=BAR/4; END=B[6]+13.3
+BAR=2.4; E8=BAR/8; Q=BAR/4; END=mp(6,13.3)
 minor=[([62,65,69],50),([58,62,65],46),([55,58,62],43),([57,61,64],45)]
 maj=[([62,66,69],50),([61,64,69],45),([59,62,66],47),([59,62,67],43)]
 prog=[];t=0;k=0
@@ -53,22 +58,22 @@ def whoosh(t0,d=1.0,g=.10):
     n=int(d*SR); nz=smooth(rng.standard_normal(n),int(SR*.0012)); add(nz*np.sin(np.linspace(0,np.pi,n))**2,t0-d/2,g)
 for s_ in B[1:7]: whoosh(s_,1.2,.08)
 ping=lambda t0,m=81,g=.05:add(pluck(m,.6,6),t0,g,.3)
-for a in [1.3,1.85,2.4]: ping(a,76)
-ping(6.2,86,.06)
-for a in [9.4,10.3,11.2,12.1]: add(pluck(57,.4,8,.5),a,.04)
-for a,m in [(2.9,81),(4.3,83),(6.55,86)]: ping(B[1]+a,m)
-for a in [7.9,8.5,9.1]: ping(B[1]+a,88,.035)
-whoosh(B[2]+1.5,1.4,.05)
-for a in [5.9,6.9,7.5,8.5,9.6]: ping(B[2]+a,83,.04)
-for a,m in [(1.5,78),(3.5,81),(5.8,83),(9.3,86)]: ping(B[3]+a,m)
-for a in [3.3,5.0,7.6,12.5]: ping(B[4]+a,86,.045)
-for a in [4.0,8.2]: ping(B[4]+a,81,.04)
-for a,m in [(2.3,86),(11.3,81),(12.1,83)]: ping(B[5]+a,m)
-for i,a in enumerate([4.2,6.1,7.1]): ping(B[6]+a,[78,81,83][i])
+for a in [1.3,1.85,2.4]: ping(mp(0,a),76)
+ping(mp(0,6.2),86,.06)
+for a in [9.4,10.3,11.2,12.1]: add(pluck(57,.4,8,.5),mp(0,a),.04)
+for a,m in [(2.9,81),(4.3,83),(6.55,86)]: ping(mp(1,a),m)
+for a in [7.9,8.5,9.1]: ping(mp(1,a),88,.035)
+whoosh(mp(2,1.5),1.4,.05)
+for a in [5.9,6.9,7.5,8.5,9.6]: ping(mp(2,a),83,.04)
+for a,m in [(1.5,78),(3.5,81),(5.8,83),(9.3,86)]: ping(mp(3,a),m)
+for a in [3.3,5.0,7.6,12.5]: ping(mp(4,a),86,.045)
+for a in [4.0,8.2]: ping(mp(4,a),81,.04)
+for a,m in [(2.3,86),(11.3,81),(12.1,83)]: ping(mp(5,a),m)
+for i,a in enumerate([4.2,6.1,7.1]): ping(mp(6,a),[78,81,83][i])
 n=int(3*SR); add(tone(f(74),3,(1,.2),.004)*np.linspace(0,1,n)**2*env(n,.01,.4),END-3.0,.05)
 for m in [62,66,69,74,78]: add(pluck(m,4,1.2,.3),END,.05,(m%3-1)*.3)
 mix=np.stack([L,R])
-raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo11/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,'<i2').astype(float)/32768
 vo=np.zeros(N); vo[:min(N,len(x))]=x[:N]
 act=np.clip(smooth(np.abs(vo),int(.25*SR))/0.02,0,1); act=smooth(act,int(.3*SR))

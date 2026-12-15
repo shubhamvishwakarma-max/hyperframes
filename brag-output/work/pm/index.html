@@ -529,7 +529,7 @@ scene(6,(r,sc)=>{el('div','stage','',null,r);header(r);
   sc.pl=PIL.map(([a,b],i)=>el('div','card',`left:${300+i*450}px;top:540px;width:420px;height:200px;padding:30px`,`<div style="width:54px;height:54px;border-radius:14px;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${[GAV(34),ic('<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.5"/><circle cx="14" cy="18" r="2.5"/>',28,GD),ic('<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',28,GD)][i]}</div><div style="font-size:26px;font-weight:700;margin-top:20px">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:6px">${b}</div>`,r));
   sc.ek=el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,r);
   sc.lg=el('div','abs','left:0;right:0;top:300px;display:flex;justify-content:center',LOGOC(76),sc.ek);
-  sc.ln=['Smarter price matching.','Faster bookings.','Better customer experiences.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${470+i*84}px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.02em;color:${i==0?IG:'#1C1F1D'}`,x,sc.ek));
+  sc.ln=['Smarter price matching.','Faster bookings.','Better conversions.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${470+i*84}px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.02em;color:${i==0?IG:'#1C1F1D'}`,x,sc.ek));
 },(sc,t)=>{ap(sc.h,t,.2,.7,30,.97);
   sc.fl.querySelectorAll('.fs').forEach((x,i)=>pop(x,t,.6+i*.32,.4));sc.fl.querySelectorAll('.fa').forEach((x,i)=>{x.style.opacity=eo(p(t,.8+i*.32,.3))});
   sc.pl.forEach((c,i)=>ap(c,t,PIL[i][2],.55,40,.95));
@@ -546,16 +546,19 @@ const IN=el('div','scene','',null,root);
 el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,IN);
 const INk=el('div','abs','inset:0',null,IN);
 el('div','abs','left:0;right:0;top:330px;display:flex;justify-content:center',LOGOC(76),INk);
-el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:84px;color:#1C1F1D',`From a competitor's screenshot<br><span style="color:${IG}">to your best offer in seconds via AI Agents</span>`,INk);
+el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:84px;color:#1C1F1D',`From a competitor's screenshot<br>to your best offer in seconds via <span style="color:${IG}">AI Agents</span>`,INk);
+// new voiceover timeline: scene i runs NB[i]..NB[i+1]; its animation clock is mapped piecewise onto the original authored timing
+const NB=window.__NB||B, SMAP=window.__SM||[];
+function smap(i,x){const a=SMAP[i];if(!a)return x;for(let k=1;k<a.length;k++){const [n0,o0]=a[k-1],[n1,o1]=a[k];if(x<=n1||k===a.length-1)return o0+(x-n0)*(o1-o0)/(n1-n0)}return x}
 window.render=async function(T0){
   const T=T0-INTRO;
   IN.style.display=T<0?'block':'none';
   if(T<0){const lt=T0,o=eio(p(lt,INTRO-.45,.45));IN.style.opacity=1-o;IN.style.filter=o>0?`blur(${o*10}px)`:'none';INk.style.transform=`scale(${lerp(1,1.025,lt/INTRO)*(1+o*.04)})`;}
   let jobs=[];
-  S.forEach((sc,i)=>{const dur=sc.end-sc.start,lt=T-sc.start;const vis=T>=0&&lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
+  S.forEach((sc,i)=>{const st=NB[i],dur=NB[i+1]-st,lt=T-st;const vis=T>=0&&lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
     const ti=(i===0&&!INTRO)?1:eo5(p(lt,0,.6)),to=i===S.length-1?0:eio(p(lt,dur-.45,.45));
     sc.root.style.opacity=Math.min(ti,1-to);sc.root.style.transform=`scale(${lerp(1.035,1,ti)*(1+to*.04)})`;sc.root.style.filter=(ti<1||to>0)?`blur(${(1-ti)*10+to*10}px)`:'none';
-    jobs.push(sc.update(sc,lt))});
+    jobs.push(sc.update(sc,smap(i,lt)))});
   const cp=(window.__CAP||[]).find(c=>T>=c[0]&&T<c[1]);SUB.style.display=cp?'block':'none';if(cp&&SUB.textContent!==cp[2])SUB.textContent=cp[2];
   // AI agent avatar: a blue grid that ripples diagonally
   GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
