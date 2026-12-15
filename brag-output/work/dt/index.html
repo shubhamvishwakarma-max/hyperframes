@@ -42,7 +42,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 
 /* ---------- DoubleTick web inbox (built at the reference's 1758x1176 px, then scaled) ---------- */
 .dtw{position:absolute;left:0;top:0;width:1758px;height:1176px;background:#fff;border-radius:18px;overflow:hidden;border:2px solid rgba(19,19,22,.16);transform-origin:0 0;color:#2D2D2D}
-.dside{position:absolute;left:0;top:0;width:290px;bottom:0;border-right:1px solid #ECECEC}
+.dside{position:absolute;left:0;top:73px;width:290px;bottom:0;border-right:1px solid #ECECEC}
 .dsi{position:absolute;left:0;right:0;height:43px;display:flex;align-items:center;font-size:17px;color:#616161}
 .dsec{position:absolute;left:24px;right:28px;height:46px;display:flex;align-items:center;gap:12px;font-size:17px;color:#4A4A4A}
 .dsec .cv{margin-left:auto}
@@ -50,7 +50,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 .dlab{position:absolute;left:24px;font-size:17px;color:#616161}
 .dsel{position:absolute;left:23px;width:249px;height:48px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:16px;color:#2D2D2D}
 .dsel .cv{margin-left:auto}
-.dlist{position:absolute;left:290px;top:0;width:386px;bottom:0;overflow:hidden}
+.dlist{position:absolute;left:290px;top:73px;width:386px;bottom:0;overflow:hidden}
 .drow{position:absolute;left:0;right:0;height:127px}
 .drow .ga{position:absolute;left:21px;top:0;width:50px;height:50px;border-radius:50%;background:#DDE8E2;display:flex;align-items:center;justify-content:center}
 .drow .nm{position:absolute;left:96px;top:-12px;width:228px;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:24px}
@@ -60,7 +60,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 .drow .bd{position:absolute;right:21px;top:-12px;height:24px;min-width:24px;border-radius:12px;background:#3F906D;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
 .drow .sw{position:absolute;top:-10px}
 .drow .tg{position:absolute;left:91px;top:80px;height:32px;border-radius:16px;padding:0 12px;font-size:15px;display:flex;align-items:center}
-.dchat{position:absolute;left:676px;right:0;top:0;bottom:0;background:#F2EEE5 url(assets/doodle.png) 0 0/1701px 1648px;overflow:hidden}
+.dchat{position:absolute;left:676px;right:0;top:73px;bottom:0;background:#F2EEE5 url(assets/doodle.png) 0 0/1701px 1648px;overflow:hidden}
 .dhd{position:absolute;left:0;right:0;top:0;height:100px;background:#fff;border-bottom:1px solid #ECECEC;z-index:3}
 .dhd .av{position:absolute;left:16px;top:27px;width:48px;height:48px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center}
 .dhd .nm{position:absolute;left:78px;top:38px;font-size:19px;font-weight:600}
@@ -109,6 +109,7 @@ const root=$('root');
 // ---------- brand + icons ----------
 const MARK=(h=34)=>`<svg height="${h}" width="${h*463/254}" viewBox="0 0 463 254"><path d="M316.168 0L200.809 112.866L228.751 140.207L344.112 27.3383L316.168 0ZM434.733 0L231.337 198.999L146.507 116.001L118.563 143.339L231.337 253.678L462.673 27.3383L434.733 0ZM27.9419 116.001L0 143.339L103.782 244.917L131.762 217.54L27.9419 116.001Z" fill="#28B379"/></svg>`;
 const LOGOFULL=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block">`;
+const LOGOC=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block;transform:translateX(${(h*2000/254*.028).toFixed(1)}px)">`;
 const ic=(d,s=20,c='currentColor',w=1.8,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block">${d}</svg>`;
 const I={
  help:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',s,c),
@@ -145,8 +146,8 @@ const S=[];
 function scene(i,build,update,opt={}){const r=el('div','scene','',null,root);const sc={i,start:B[i],end:B[i+1],root:r,update,...opt};build(r,sc);S.push(sc);return sc}
 
 // ---------- shared builders ----------
-function header(parent){return el('div','logo abs','left:64px;top:52px',`${LOGOFULL(30)}<span style="width:1.5px;height:30px;background:#C9C5BD;margin:0 8px 0 10px"></span><span style="font-size:22px;font-weight:600;color:#4A4F4B;letter-spacing:0">Platinum Support</span>`,parent)}
-function logoPill(parent){return el('div','abs',`left:40px;top:36px;background:#fff;border-radius:999px;padding:13px 24px;border:1px solid rgba(19,19,22,.16)`,LOGOFULL(24),parent)}
+function header(parent){return el('div','logo abs','left:64px;top:52px',LOGOFULL(30),parent)}
+function logoPill(parent){return el('div','abs',`left:40px;top:36px;background:#fff;border-radius:999px;padding:13px 24px;border:1px solid rgba(19,19,22,.16)`,LOGOC(24),parent)}
 const STEPS=[['Private group per customer','One shared support number'],['Zendesk, built in','Every message becomes a ticket'],['AI agent on every group','FAQs, summaries, CSAT'],['Live SLA monitoring','5- and 10-minute breaches']];
 function tracker(parent){const t=el('div','trk','',null,parent);el('div','abs',`left:19px;top:40px;width:2px;height:${86*3}px;background:#DAD6CE`,null,t);
   const fill=el('div','abs',`left:19px;top:40px;width:2px;height:0;background:${G}`,null,t);
@@ -194,12 +195,17 @@ const GROUPS=[
  ['Orbit Logistics <> DT Support','GST invoice corrected, thanks',1,'Chat_csat_Great'],
  ['Sunrise Pharma <> DT Support','Order received in full',2,''],
  ['Kapoor Retail <> DT Support','Any update on the replacement?',1,''],
- ['Nova Electronics <> DT Support','Need the renewal quote',4,'Mumbai'],
+ ['Nova Electronics <> DT Support','Need the renewal quote',4,''],
  ['Greenfield Foods <> DT Support','Thanks for the quick fix',1,''],
  ['Apex Motors <> DT Support','Delivery confirmed',2,'']];
 const ROWTOP=(()=>{let y=120,a=[];GROUPS.forEach(g=>{a.push(y);y+=g[3]?172:127});return a})();
 function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${1758*s}px;height:${1176*s}px;${o.crop?`overflow:hidden;width:${1082*s}px;border-radius:${18*s}px;border:1.5px solid rgba(19,19,22,.16)`:''}`,null,parent);
   const W=el('div','dtw',`transform:scale(${s}) ${o.crop?'translateX(-676px);border:none;border-radius:0;top:-1px':''}`,null,wrap);
+  el('div','abs','left:0;right:0;top:0;height:73px;border-bottom:1px solid #EEEEF3;background:#fff',
+    `<div class="abs" style="left:40px;top:25px">${LOGOFULL(24)}</div>
+     <div class="abs" style="left:1100px;top:18px;width:443px;height:44px;border-radius:6px;background:#F8EEDF;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;font-size:19px;font-weight:600;color:#2D2D2D">${I.alert(22,'#E8A33D')}Your wallet balance is low<span style="margin-left:10px;color:#3F906D;text-decoration:underline;text-underline-offset:4px">Recharge now</span></div>
+     <div class="abs" style="left:1556px;top:15px;width:46px;height:46px;border:1px solid #E3E3E3;border-radius:6px;display:flex;align-items:center;justify-content:center">${I.wand(22,'#2D2D2D')}</div>
+     <div class="abs" style="left:1620px;top:24px;display:flex;align-items:center;gap:8px;font-size:19px;color:#2D2D2D">${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-3"/>',24,'#7A7A7A',1.7)}Support</div>`,W);
   const side=el('div','dside','',null,W);
   el('div','abs','left:18px;top:24px;font-size:19px;font-weight:600',`Inbox`,side);
   el('div','abs','left:201px;top:25px;color:#616161',I.help(22),side);el('div','abs','left:245px;top:25px;color:#616161',I.panel(22),side);
@@ -219,7 +225,7 @@ function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}
     `<div class="ga">${I.group(26,'#5E9C7C')}</div><div class="nm">${g[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="sw" style="right:56px"></div><div class="bd">${g[2]}</div>
      <div class="sn">${I.cast(16,'#2D2D2D')}DoubleTick Support</div><div class="pv"><span class="al"></span><span style="overflow:hidden;text-overflow:ellipsis">${g[1]}</span></div><div class="dt">${o.date||'Today'}</div>
      ${g[3]?`<div class="tg" style="${g[3]==='Mumbai'?'background:#E1EFF2;color:#4D7680':'background:#EBF0DD;color:#5E7A33'}">${g[3]}</div>`:''}`,list);return r});
-  el('div','abs','left:206px;top:1099px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
+  el('div','abs','left:206px;bottom:23px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
   const chat=el('div','dchat','',null,W);
   const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:953px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs" style="left:996px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1040px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
   el('div','dcomp','',`${I.smile(26,'#616161')}<span style="flex:1">Type your message here</span>${I.wand(26,'#616161')}${I.clip(26,'#616161')}`,chat);
@@ -231,7 +237,7 @@ const BOT='DoubleTick AI Agent · v4';
 
 // ===== 0 · Intro =====
 scene(0,(r,sc)=>{el('div','stage','',null,r);
-  sc.lg=el('div','logo abs','left:0;right:0;top:392px;justify-content:center',`${LOGOFULL(46)}<span style="width:2px;height:44px;background:#C9C5BD;margin:0 14px 0 18px"></span><span style="font-size:34px;font-weight:600;color:#4A4F4B;letter-spacing:0">Platinum Support</span>`,r);
+  sc.lg=el('div','abs','left:0;right:0;top:384px;display:flex;justify-content:center',LOGOC(56),r);
   sc.h=el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:58px;font-weight:700;letter-spacing:-.025em;line-height:1.15',`From one crowded group<br><span class="g">to 400 private ones.</span>`,r);
 },(sc,t)=>{ap(sc.lg,t,.1,.7,20);ap(sc.h,t,.45,.8,30)});
 
@@ -264,16 +270,16 @@ scene(2,(r,sc)=>{el('div','stage','',null,r);
   const D=dtInbox(sc.pn,WX,WY,WS,{id:'a'});sc.D=D;D.hd.querySelector('.nm').textContent='Mehta Textiles <> DT Support';
   D.hd.querySelector('.an').textContent='Karan S.';
   sc.sel=el('div','abs',`left:0;right:0;top:${ROWTOP[0]-46}px;height:127px;background:#F4F8F6;z-index:-1`,null,D.list);D.list.insertBefore(sc.sel,D.list.firstChild);
-  sc.gc=el('div','abs',`left:50%;top:150px;width:520px;margin-left:-260px;padding:34px;text-align:center;background:#fff;border-radius:12px;border:1px solid rgba(19,19,22,.12)`,`<div style="width:96px;height:96px;margin:0 auto;border-radius:50%;background:#DDE8E2;display:flex;align-items:center;justify-content:center">${I.group(52,'#5E9C7C')}</div><div style="font-weight:600;font-size:23px;margin-top:18px">Mehta Textiles &lt;&gt; DT Support</div><div style="color:#7A7A7A;font-size:18px;margin-top:8px">Group created by DoubleTick Support · 2 members</div>`,D.chat);
-  sc.sys=['Anil Mehta joined using invite link sent by Karan','Zendesk connected · every message becomes a ticket'].map((s,i)=>el('div','dsys',`top:${430+i*62}px`,s,D.chat));
-  sc.b1=dIn(D.chat,'Hi! Is this group only for Mehta Textiles?','2:38 PM',580);
-  sc.b2=dOut(D.chat,'Karan S.','Yes, just your team and ours. Ask us anything here.','2:39 PM',700);
+  sc.gc=el('div','abs',`left:50%;top:132px;width:596px;margin-left:-298px;padding:24px 22px 22px;text-align:center;background:#fff;border-radius:10px;border:1px solid rgba(19,19,22,.12)`,`<div style="position:relative;width:100px;height:100px;margin:0 auto;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center">${I.group(54,'#fff')}<span style="position:absolute;right:-8px;bottom:-4px;width:38px;height:38px;border-radius:50%;background:#D7E7E0;border:3px solid #fff;display:flex;align-items:center;justify-content:center">${ic('<path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',18,'#3F906D',1.8)}</span></div><div style="font-weight:600;font-size:21px;margin-top:22px">Karan S. created this group</div><div style="color:#616161;font-size:19px;margin-top:10px">2 members <span style="margin:0 4px">•</span> Created just now</div><div style="margin-top:20px;height:50px;background:#F8F8F8;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:20px"><span style="color:#009DE2">www.whatsapp.com/doubletickgrpup</span><span style="color:#3F906D">Copy</span></div>`,D.chat);
+  sc.sys=['Karan S. created this group','Anil Mehta joined using invite link sent by Karan','Zendesk connected · every message is now a ticket'].map((s,i)=>el('div','abs',`left:50%;top:${438+i*60}px;width:596px;margin-left:-298px;height:48px;border-radius:8px;background:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-size:20px;color:#616161`,s,D.chat));
+  sc.b1=dIn(D.chat,'Hi! Is this group only for Mehta Textiles?','2:38 PM',640);
+  sc.b2=dOut(D.chat,'Karan S.','Yes, just your team and ours. Ask us anything here.','2:39 PM',760);
 },(sc,t)=>{const wk=p(t,.1,.6),wo=eio(p(t,4.0,.5));sc.wi.style.opacity=eo(wk)*(1-wo);sc.wi.style.transform=`scale(${lerp(.96,1,eo5(wk))+wo*.06})`;sc.wi.style.filter=`blur(${wo*10}px)`;
   const lt=t-4.3;sc.pn.style.opacity=eo(p(lt,0,.5));if(lt<0){sc.pn.style.opacity=0;return}
   setTracker(sc.tr,1,lt);ap(sc.D.wrap,lt,.1,.8,60,.95);
   sc.D.rows.forEach((r,i)=>ap(r,lt,.5+i*.12,.5,20,1));$('aall').textContent=Math.round(400*eio(p(lt,.5,1.8)));
   sc.sel.style.opacity=eo(p(lt,1.0,.4));
-  ap(sc.D.hd,lt,1.0,.5,-10,1);pop(sc.gc,lt,1.3,.6);sc.sys.forEach((s,i)=>{const k=p(lt,2.4+i*1.3,.45);s.style.opacity=eo(k);s.style.transform=`translateX(-50%) translateY(${(1-eo5(k))*14}px)`});
+  ap(sc.D.hd,lt,1.0,.5,-10,1);pop(sc.gc,lt,1.3,.6);sc.sys.forEach((s,i)=>{const k=p(lt,2.2+i*.9,.45);s.style.opacity=eo(k);s.style.transform=`translateY(${(1-eo5(k))*14}px)`});
   ap(sc.b1,lt,5.0,.45,16,.96);ap(sc.b2,lt,6.3,.45,16,.96);
   sc.D.wrap.style.transform+=` scale(${1+lt*.003})`;
 });
@@ -375,7 +381,7 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   const n=a+rd;const sl=$('bsla');sl.style.display=n?'inline-block':'none';sl.textContent=n;
   // cursor: red row → click; assign dropdown → pick Karan
   const s=WS,X=v=>WX+v*s,Y=v=>WY+v*s;
-  const rowP={x:X(290+200),y:Y(ROWTOP[3]+20)},asg={x:X(676+840),y:Y(52)},opt={x:X(676+800),y:Y(80+30)};
+  const rowP={x:X(290+200),y:Y(73+ROWTOP[3]+20)},asg={x:X(676+840),y:Y(73+52)},opt={x:X(676+800),y:Y(73+80+30)};
   let cx=1700,cy=1000;const m1=eio(p(t,3.6,1.0)),m2=eio(p(t,5.4,.8)),m3=eio(p(t,6.5,.5)),m4=eio(p(t,7.6,.9));
   cx=lerp(cx,rowP.x,m1);cy=lerp(cy,rowP.y,m1);cx=lerp(cx,asg.x,m2);cy=lerp(cy,asg.y,m2);cx=lerp(cx,opt.x,m3);cy=lerp(cy,opt.y,m3);cx=lerp(cx,1720,m4);cy=lerp(cy,1020,m4);
   sc.cur.style.opacity=eo(p(t,3.4,.3))*(1-p(t,8.2,.3));sc.cur.style.transform=`translate(${cx-4}px,${cy-2}px)`;
@@ -387,17 +393,64 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.D.hd.querySelector('.an').innerHTML=t>7.3?`<span style="color:#3F906D;font-weight:600">Karan S.</span>`:'Unassigned';ap(sc.rp,t,8.2,.45,14,.97);if(!sel)sc.rp.style.opacity=0;
 });
 
-// ===== 6 · Insights (footage F3) =====
-scene(6,(r,sc)=>{sc.f=footage(r,'F3',{bg:'linear-gradient(150deg,#1d2a33,#3c5662 45%,#9fb4b8 100%)',bok:'#d6f0ff',blobs:[[1050,40,760,520,'rgba(220,240,250,.35)',70],[160,380,560,560,'rgba(20,28,34,.7)',50],[820,600,560,380,'rgba(40,60,70,.5)',60]]});
-  logoPill(r);sc.L=lowerThird(r,'#5BE38F','Voice of the customer',['Every conversation<br>becomes intelligence']);
-  const c=el('div','card','left:1170px;top:120px;width:660px;padding:24px 26px',`<div class="chk" style="color:${GD}">✓ Customer insights · this week</div>`,r);sc.c=c;
-  const R=[[RED,'Churn risk','Orbit Logistics','3 complaints in 7 days'],[G,'Upsell','Mehta Textiles','Asked for bulk pricing twice'],[AMB,'Pricing comparison','Nova Electronics','“Another vendor quoted 8% lower”'],[VIO,'Voice note → insight','Sunrise Pharma','<span id="vn"></span>']];
-  sc.rs=R.map((x,i)=>el('div','',`margin-top:${i?12:18}px;display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:14px;background:#F7F6F3`,`<i style="display:block;width:6px;align-self:stretch;border-radius:3px;background:${x[0]}"></i><div style="flex:1;min-width:0"><div class="chk" style="color:${x[0]};font-size:13px">${x[1]}</div><div style="font-weight:700;font-size:20px;margin-top:3px">${x[2]}</div><div style="font-size:16px;color:#6F756F;margin-top:2px">${x[3]}</div></div>`,c));
-},async(sc,t)=>{await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3],B[7]-B[6]);ap(sc.c,t,.6,.7,40,.94);
-  sc.rs.forEach((r,i)=>{ap(r,t,1.5+i*2.0,.5,18,.97);const g=eo5(p(t,1.5+i*2.0-.1,.5));r.style.maxHeight=(g*130)+'px';r.style.overflow='hidden';r.style.marginTop=(i?12:18)*g+'px';r.style.paddingTop=r.style.paddingBottom=(14*g)+'px'});
-  const vt='“We need faster dispatch before the festive season.”';const vn=$('vn');
-  if(t<7.9){vn.innerHTML=Array.from({length:22},(_,i)=>`<i style="display:inline-block;width:4px;margin-right:3px;border-radius:2px;vertical-align:middle;background:${VIO};height:${6+Math.abs(Math.sin(t*9+i*1.3))*18}px"></i>`).join('')+' <span style="color:'+VIO+';font-weight:600">0:42</span>'}
-  else vn.textContent=vt.slice(0,Math.floor(vt.length*p(t,7.9,1.4)));
+// ===== 6 · Insights (footage F3, then DoubleTick CX Overview) =====
+const ISSUE={'Deal at Risk':['#FDEBEC','#E0393E'],'Moderately Quali...':['#F0ECFC','#6B4FD8'],'Discount':['#EFEFFB','#5A4FCF'],'Escalation Request':['#EEEDFB','#5A4FCF'],'Renewal':['#FCE9F0','#D6457A'],'Low Qualified':['#FEEFE3','#F27B1A']};
+const CXR=[
+ ['Today','02:14 PM','Deal at Risk','📞','Three complaints in 7 days','Orbit Logistics','O','Why can everyone see our complai...','Orbit Logistics · Customer','Karan S.','p'],
+ ['Today','12:26 PM','Moderately Quali...','💬','Asked for bulk pricing twice','Mehta Textiles','M','Can we get bulk pricing for 500 u...','Mehta Textiles · Customer','Neha R.','i'],
+ ['Today','11:30 AM','Discount','💰','Another vendor quoted 8% lower','Nova Electronics','N','Another vendor quoted 8% lower, ...','Nova Electronics · Customer','DoubleTick AI...','p'],
+ ['Today','09:48 AM','Escalation Request','🔥','Needs faster festive dispatch','Sunrise Pharma','S','<span id="vn"></span>','Sunrise Pharma · Voice note','Karan S.','p'],
+ ['Yesterday','01:23 PM','Renewal','🔄','Confirmed plan renewal','Kapoor Retail','K','Agent: Hello Kapoor Retail ji, ...','Renewals Agent · Platinum','Jwalin Raval','i'],
+ ['Yesterday','10:16 AM','Low Qualified','💬','Asked about multiple WhatsApp numbers','Greenfield Foods','G','Do you support two numbers for o...','Greenfield Foods · Customer','Neha R.','p'],
+ ['13/12/2026','05:02 PM','Moderately Quali...','💬','Requested CRM sync and pricing','Apex Motors','A','Please share CRM integration de...','Apex Motors · Customer','Swati Mishra','p'],
+ ['13/12/2026','11:02 AM','Deal at Risk','📞','Delivery calls unanswered for days','Bright Labs','B','Hello team, no one picking the c...','Bright Labs · Customer','Karan S.','p'],
+ ['12/12/2026','06:47 PM','Discount','💰','Asked for a loyalty offer','Metro Retail','M','Any offer for annual renewal?','Metro Retail · Customer','Neha R.','p'],
+ ['12/12/2026','02:08 PM','Moderately Quali...','💬','Exploring WhatsApp Flow setup','Zenith Foods','Z','Hi team, we want to set up Flo...','Zenith Foods · Customer','Swati Mishra','p']];
+const CXC=[[24,0],[195,0],[423,0],[780,0],[1066,0],[1408,0]];
+function cxOverview(parent,x,y,s){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${1920*s}px;height:${1286*s}px`,null,parent);
+  const W=el('div','abs',`left:0;top:0;width:1920px;height:1286px;transform:scale(${s});transform-origin:0 0;background:#fff;border-radius:18px;overflow:hidden;border:2px solid rgba(19,19,22,.16);color:#2D2D2D`,null,wrap);
+  el('div','abs','left:0;right:0;top:0;height:78px;border-bottom:1px solid #E6E6E6',`<div class="abs" style="left:32px;top:25px">${LOGOFULL(28)}</div>
+    <div class="abs" style="left:1500px;top:22px">${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',30,'#2D2D2D',1.7)}<span style="position:absolute;left:18px;top:-8px;background:#3F906D;color:#fff;font-size:15px;font-weight:700;border-radius:10px;padding:1px 7px">99+</span></div>
+    <div class="abs" style="left:1590px;top:26px;display:flex;align-items:center;gap:10px;font-size:21px;color:#3F906D;font-weight:500">${ic('<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zM12 8c1.5-3 5-3.5 5-1.5S14 8 12 8z"/>',26,'#3F906D',1.7)}What's New</div>
+    <div class="abs" style="left:1760px;top:26px;display:flex;align-items:center;gap:10px;font-size:21px">${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-3"/>',26,'#2D2D2D',1.7)}Support</div>`,W);
+  el('div','abs','left:0;right:0;top:78px;height:80px;border-bottom:1px solid #E6E6E6',`<div class="abs" style="left:35px;top:24px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600">CX Overview${I.help(22,'#7A7A7A')}</div>
+    <div class="abs" style="right:35px;top:14px;height:51px;border:1px solid #DADADA;border-radius:6px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:20px;font-weight:600">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',22,'#2D2D2D',1.8)}Manage issues</div>`,W);
+  const tabs=el('div','abs','left:35px;top:192px;width:1850px;height:104px;border:1px solid #E6E6E6;border-radius:6px;overflow:hidden;display:flex',null,W);
+  const TV=[['All',400],['Pending',212],['In progress',96],['Resolved',81],['Not an issue',11]];
+  const tvn=TV.map(([l,v],i)=>{const c=el('div','',`flex:1;padding:28px 24px 0;${i?'border-left:1px solid #E6E6E6':'background:#EEF6F2;border-bottom:3px solid #3F906D'}`,`<div style="font-size:20px;color:${i?'#2D2D2D':'#3F906D'}">${l}</div><div class="tv" style="font-size:27px;font-weight:600;margin-top:10px;color:${i?'#2D2D2D':'#3F906D'}">0</div>`,tabs);return [c.querySelector('.tv'),v]});
+  [['<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>','All agents',1109],['<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4"/>','All issues',1372],['<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>','All time',1635]].forEach(([d,t,xx])=>
+    el('div','abs',`left:${xx}px;top:315px;width:250px;height:51px;border:1px solid #DADADA;border-radius:6px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:20px`,`${ic(d,22,'#2D2D2D',1.7)}${t}<span style="margin-left:auto">${I.chevD(20,'#616161')}</span>`,W));
+  const tb=el('div','abs','left:35px;top:390px;width:1850px;bottom:-20px;border:1px solid #E6E6E6;border-radius:6px 6px 0 0;overflow:hidden',null,W);
+  el('div','abs','left:0;right:0;top:0;height:56px;background:#EEEEEE;font-size:18px;color:#616161',['Time','Issue','Incident','Chat','Message','Assigned to'].map((h,i)=>`<span class="abs" style="left:${CXC[i][0]}px;top:17px">${h}</span>`).join('')+`<span class="abs" style="left:1600px;top:0;bottom:0;border-left:1px solid #DADADA"></span><span class="abs" style="right:38px;top:17px">Status</span>`,tb);
+  const rows=CXR.map((d,i)=>{const [c1,c2]=ISSUE[d[2]];const pend=d[10]==='p';
+    return el('div','abs',`left:0;right:0;top:${56+i*80}px;height:80px;border-bottom:1px solid #EEEEEE;font-size:19px`,
+    `<div class="hl abs" style="inset:0;background:#F3FAF6;opacity:0"></div>
+     <div class="abs" style="left:24px;top:14px;line-height:28px;color:#616161">${d[0]}<br><span style="color:#9B9B9B">${d[1]}</span></div>
+     <div class="abs ich" style="left:195px;top:22px;height:36px;padding:0 11px;border-radius:4px;background:${c1};color:${c2};font-weight:600;font-size:18px;display:flex;align-items:center">${d[2]}</div>
+     <div class="abs" style="left:423px;top:0;height:80px;width:320px;font-size:21px;line-height:30px;display:flex;gap:10px;align-items:center"><span style="font-size:17px;line-height:30px;align-self:center">${d[3]}</span><span>${d[4]}</span></div>
+     <div class="abs" style="left:780px;top:21px;display:flex;align-items:center;gap:14px"><span style="width:38px;height:38px;border-radius:50%;background:#F1EFF5;color:${c2};font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center">${d[6]}</span>${d[5]}</div>
+     <div class="abs" style="left:1066px;top:14px;line-height:28px;width:310px;white-space:nowrap;overflow:hidden"><div style="overflow:hidden;text-overflow:ellipsis">${d[7]}</div><div style="color:#7A7A7A;font-size:18px;overflow:hidden;text-overflow:ellipsis">${d[8]}</div></div>
+     <div class="abs" style="left:1408px;top:25px;font-size:21px;color:#616161">${d[9]}</div>
+     <div class="abs" style="left:1600px;top:0;bottom:0;border-left:1px solid #E6E6E6"></div>
+     <div class="abs" style="right:28px;top:24px;display:flex;align-items:center;gap:10px;font-size:21px;color:${pend?'#E5484D':'#D99A00'}">${pend?ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',22,'#E5484D',1.9):ic('<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',22,'#D99A00',1.7)}${pend?'Pending':'In progress'}${I.chevD(20,'#616161')}</div>`,tb)});
+  return {wrap,rows,tvn}}
+scene(6,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F3',{bg:'linear-gradient(150deg,#1d2a33,#3c5662 45%,#9fb4b8 100%)',bok:'#d6f0ff',blobs:[[1050,40,760,520,'rgba(220,240,250,.35)',70],[160,380,560,560,'rgba(20,28,34,.7)',50],[820,600,560,380,'rgba(40,60,70,.5)',60]]});
+  logoPill(sc.fw);sc.L=lowerThird(sc.fw,'#5BE38F','Voice of the customer',['Every conversation<br>becomes intelligence']);
+  sc.pn=el('div','abs','inset:0',null,r);el('div','stage','',null,sc.pn);
+  sc.C=cxOverview(sc.pn,192,26,.8);
+},async(sc,t)=>{const sw=3.2;
+  if(t<sw+.6){await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3],sw)}
+  const wo=eio(p(t,sw-.4,.5));sc.fw.style.opacity=1-wo;sc.fw.style.transform=`scale(${1+wo*.05})`;sc.fw.style.filter=`blur(${wo*8}px)`;
+  const lt=t-sw+.1;sc.pn.style.opacity=lt<0?0:eo(p(lt,0,.5));if(lt<0)return;sc.pn.style.transform=`scale(${lerp(1.04,1,eo5(p(lt,0,1)))})`;
+  ap(sc.C.wrap,lt,.1,.8,60,.96);sc.C.wrap.style.transform+=` scale(${1+lt*.002})`;
+  sc.C.tvn.forEach(([e,v])=>e.textContent=Math.round(v*eio(p(lt,.4,1.4))));
+  sc.C.rows.forEach((rw,i)=>ap(rw,lt,.6+i*.08,.45,16,1));
+  const HL=[1.2,2.4,3.6,4.8];// churn → upsell → pricing → voice note
+  sc.C.rows.forEach((rw,i)=>{const a=HL[i];const h=rw.querySelector('.hl'),c=rw.querySelector('.ich');if(a===undefined){h.style.opacity=0;return}
+    const b=HL[i+1]??99;const k=eo(p(lt,a,.3))*(1-.6*eo(p(lt,b,.4)));h.style.opacity=k;c.style.transform=`scale(${1+.08*Math.sin(clamp((lt-a)/.5)*Math.PI)})`});
+  const vt='“We need faster dispatch before the festive season.”';const vn=$('vn');const tt=t-7.9;
+  if(tt<0){vn.innerHTML='🎤 '+Array.from({length:18},(_,i)=>`<i style="display:inline-block;width:4px;margin-right:3px;border-radius:2px;vertical-align:middle;background:#3F906D;height:${6+Math.abs(Math.sin(t*9+i*1.3))*16}px"></i>`).join('')+' <span style="color:#3F906D;font-weight:600">0:42</span>'}
+  else vn.textContent=vt.slice(0,Math.floor(vt.length*p(tt,0,1.4)));
 });
 
 // ===== 7 · Closing =====
@@ -406,7 +459,7 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);
   const F=[['Private groups','One per customer, one shared number'],['Zendesk tickets','Created from every message'],['AI agents','FAQs, summaries, CSAT, cross-sell'],['SLA monitoring','5- and 10-minute breach alerts'],['Customer insights','Churn, upsell, pricing, voice']];
   sc.fc=F.map((f,i)=>el('div','card',`left:${210+i*310}px;top:440px;width:290px;height:190px;padding:24px`,`<div style="width:42px;height:42px;border-radius:12px;background:#E8F3EC;display:flex;align-items:center;justify-content:center;color:${GD};font-weight:800">${i+1}</div><div style="font-weight:700;font-size:21px;margin-top:18px">${f[0]}</div><div style="font-size:16px;color:#7B807C;margin-top:6px;line-height:1.35">${f[1]}</div>`,r));
   sc.endc=el('div','abs','inset:0;background:radial-gradient(900px 600px at 50% 50%,#E3F6EA 0%,#FFFFFF 70%)',null,r);
-  sc.lg=el('div','abs','left:0;right:0;top:338px;display:flex;justify-content:center',LOGOFULL(76),sc.endc);
+  sc.lg=el('div','abs','left:0;right:0;top:338px;display:flex;justify-content:center',LOGOC(76),sc.endc);
   sc.tg=el('div','abs','left:0;right:0;top:470px;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.02em','Every customer conversation, an opportunity.',sc.endc);
   sc.ch=el('div','abs','left:0;right:0;top:560px;display:flex;justify-content:center;gap:14px',['Private WhatsApp groups','Zendesk built in','AI agents','Live SLA monitoring','Customer insights'].map(c=>`<span class="pill" style="background:#E3F4EA;color:${GD};font-size:20px;padding:10px 20px">${c}</span>`).join(''),sc.endc);
   sc.cta=el('div','abs','left:0;right:0;top:680px;text-align:center;font-size:28px;font-weight:600',`Better service. More growth.<div class="g" style="margin-top:8px">doubletick.io</div>`,sc.endc);
