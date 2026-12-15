@@ -247,19 +247,19 @@ scene(1,(r,sc)=>{sc.f=footage(r,'F1',{bg:'linear-gradient(135deg,#3a2a28,#7a4a3a
   sc.L=lowerThird(r,'#FF6B6B','The problem',['400 customers.<br>One WhatsApp group.','Every complaint,<br>seen by everyone.']);
   sc.P=phone(r,1380,110,{name:'Platinum Customers',sub:'Anil, Kapoor Retail, Nova, Orbit, Sunrise, +395',back:'12'});
   sc.inner=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
-  const M=[['Mehta Textiles','#C77B12','Our shipment for PO-2291 is 2 days late.','2:02',.6],['Orbit Logistics','#2F6FB0','The invoice has the wrong GST number.','2:03',1.5],['Sunrise Pharma','#B0306A','Same delay here. Any update?','2:03',2.3],['Kapoor Retail','#6B4BC8','Call me on +91 98765 43210, it\'s urgent.','2:04',3.1,'Phone number visible to all 400'],['Orbit Logistics','#2F6FB0','Why can everyone see our complaints?','2:06',5.0],['Nova Electronics','#9A7A00','We agreed ₹4.2L for the annual plan, right?','2:07',6.6,'Pricing visible to all 400'],['Greenfield Foods','#1E8A4A','Is anyone from support here??','2:09',8.0],['Mehta Textiles','#C77B12','Still waiting. Escalating this.','2:10',8.7],['Sunrise Pharma','#B0306A','+1','2:10',9.2],['Nova Electronics','#9A7A00','Escalating to management.','2:11',9.7]];
+  const M=[['Mehta Textiles','#C77B12','Our shipment for PO-2291 is 2 days late.','2:02',0.78],['Orbit Logistics','#2F6FB0','The invoice has the wrong GST number.','2:03',1.95],['Sunrise Pharma','#B0306A','Same delay here. Any update?','2:03',2.99],['Kapoor Retail','#6B4BC8','Call me on +91 98765 43210, it\'s urgent.','2:04',4.03,'Phone number visible to all 400'],['Orbit Logistics','#2F6FB0','Why can everyone see our complaints?','2:06',6.5],['Nova Electronics','#9A7A00','We agreed ₹4.2L for the annual plan, right?','2:07',8.58,'Pricing visible to all 400'],['Greenfield Foods','#1E8A4A','Is anyone from support here??','2:09',10.4],['Mehta Textiles','#C77B12','Still waiting. Escalating this.','2:10',11.31],['Sunrise Pharma','#B0306A','+1','2:10',11.96],['Nova Electronics','#9A7A00','Escalating to management.','2:11',12.61]];
   sc.date=el('div','wdate','top:12px','Today',sc.inner);
   sc.m=M.map(([n,c2,tx,tm,a,tag])=>{const b=wbub(sc.inner,'in',tx,tm+' PM',{name:'~ '+n,nc:c2});
     const ann=tag?el('div','abs',`left:0;top:0;display:flex;align-items:center;gap:0;white-space:nowrap`,`<span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:15px;padding:7px 14px">${I.alert(16,RED)} ${tag}</span><i style="display:block;width:36px;height:2px;background:rgba(255,255,255,.85)"></i><i style="display:block;width:9px;height:9px;border-radius:50%;background:#fff;margin-left:-2px"></i>`,r):null;
     return{b,a,ann}});
-},async(sc,t)=>{await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3,6.2],B[2]-B[1]);
+},async(sc,t)=>{await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3,5.6],B[2]-B[1]);
   ap(sc.P.f,t,.4,.9,120,.96);
   let y=52;const H=860-26-116-84-14;
   const lay=sc.m.map(m=>{const k=eo5(p(t,m.a,.45));const h=m.b.offsetHeight+6;const top=y;y+=h*k;return{m,k,top}});const sc2=Math.max(0,y-H);
   sc.date.style.transform=`translateX(-50%) translateY(${-sc2}px)`;
   lay.forEach(({m,k,top})=>{m.b.style.opacity=k;m.b.style.transform=`translateY(${top-sc2+(1-k)*24}px) scale(${lerp(.9,1,k)})`;m.b.style.transformOrigin='0 100%';
     if(m.ann){const yy=110+13+116+top-sc2+18;const ka=eo5(p(t,m.a+.35,.5));m.ann.style.opacity=ka*clamp((yy-250)/60)*(parseFloat(sc.P.f.style.opacity)||0);m.ann.style.transform=`translate(${1380+10-m.ann.offsetWidth+(1-ka)*-20}px,${yy-17}px)`}});
-  const sh=t>10&&t<11.5?Math.sin(t*60)*5*(1-p(t,10.6,.9)):0;sc.P.f.style.transform+=` translateX(${sh}px)`;
+  const sh=t>13.3&&t<14.8?Math.sin(t*60)*5*(1-p(t,13.9,.9)):0;sc.P.f.style.transform+=` translateX(${sh}px)`;
 });
 
 // ===== 2 · What if + DoubleTick inbox =====
@@ -274,13 +274,13 @@ scene(2,(r,sc)=>{el('div','stage','',null,r);
   sc.sys=['Karan S. created this group','Anil Mehta joined using invite link sent by Karan','Zendesk connected · every message is now a ticket'].map((s,i)=>el('div','abs',`left:50%;top:${438+i*60}px;width:596px;margin-left:-298px;height:48px;border-radius:8px;background:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-size:20px;color:#616161`,s,D.chat));
   sc.b1=dIn(D.chat,'Hi! Is this group only for Mehta Textiles?','2:38 PM',640);
   sc.b2=dOut(D.chat,'Karan S.','Yes, just your team and ours. Ask us anything here.','2:39 PM',760);
-},(sc,t)=>{const wk=p(t,.1,.6),wo=eio(p(t,4.0,.5));sc.wi.style.opacity=eo(wk)*(1-wo);sc.wi.style.transform=`scale(${lerp(.96,1,eo5(wk))+wo*.06})`;sc.wi.style.filter=`blur(${wo*10}px)`;
-  const lt=t-4.3;sc.pn.style.opacity=eo(p(lt,0,.5));if(lt<0){sc.pn.style.opacity=0;return}
+},(sc,t)=>{const wk=p(t,.1,.6),wo=eio(p(t,5.0,.5));sc.wi.style.opacity=eo(wk)*(1-wo);sc.wi.style.transform=`scale(${lerp(.96,1,eo5(wk))+wo*.06})`;sc.wi.style.filter=`blur(${wo*10}px)`;
+  const lt=t-5.3;sc.pn.style.opacity=eo(p(lt,0,.5));if(lt<0){sc.pn.style.opacity=0;return}
   setTracker(sc.tr,1,lt);ap(sc.D.wrap,lt,.1,.8,60,.95);
   sc.D.rows.forEach((r,i)=>ap(r,lt,.5+i*.12,.5,20,1));$('aall').textContent=Math.round(400*eio(p(lt,.5,1.8)));
   sc.sel.style.opacity=eo(p(lt,1.0,.4));
-  ap(sc.D.hd,lt,1.0,.5,-10,1);pop(sc.gc,lt,1.3,.6);sc.sys.forEach((s,i)=>{const k=p(lt,2.2+i*.9,.45);s.style.opacity=eo(k);s.style.transform=`translateY(${(1-eo5(k))*14}px)`});
-  ap(sc.b1,lt,5.0,.45,16,.96);ap(sc.b2,lt,6.3,.45,16,.96);
+  ap(sc.D.hd,lt,1.0,.5,-10,1);pop(sc.gc,lt,1.3,.6);sc.sys.forEach((s,i)=>{const k=p(lt,[2.2,3.2,5.4][i],.45);s.style.opacity=eo(k);s.style.transform=`translateY(${(1-eo5(k))*14}px)`});
+  ap(sc.b1,lt,8.0,.45,16,.96);ap(sc.b2,lt,9.6,.45,16,.96);
   sc.D.wrap.style.transform+=` scale(${1+lt*.003})`;
 });
 
@@ -326,7 +326,7 @@ scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   $('zsub').style.transform=`scale(${t>7.8&&t<8.05?.93:1})`;ap(sc.Z.e2,t,8.05,.45,16,.97);
   const st=t<4.6?['NEW','#FFB648','#703815']:t<8.05?['OPEN','#E35B66','#fff']:['PENDING','#3091EC','#fff'];const e=$('zbd');e.textContent=st[0];e.style.background=st[1];e.style.color=st[2];$('ztabdot').style.background=st[1];
   ap(sc.m2,t,9.0,.5,16,.96);
-  const hk=p(t,9.9,.5)*(1-p(t,13,.6));$('att').style.background=`rgba(31,168,85,${.16*eo(hk)})`;$('att').style.color=hk>.3?'#178A45':'#54656F';
+  const hk=p(t,10.3,.5)*(1-p(t,16.2,.6));$('att').style.background=`rgba(31,168,85,${.16*eo(hk)})`;$('att').style.color=hk>.3?'#178A45':'#54656F';
   let k=-1,x0,y0,x1,y1;if(t>1.7&&t<3.3){k=p(t,1.8,1.3);x0=880;y0=330;x1=1400;y1=330}else if(t>7.9&&t<9.2){k=p(t,7.95,1.1);x0=1420;y0=780;x1=800;y1=500}
   if(k>=0){const e2=eio(k);sc.pk.style.opacity=Math.min(1,Math.sin(k*Math.PI)*2);sc.pk.style.transform=`translate(${lerp(x0,x1,e2)-25}px,${lerp(y0,y1,e2)-Math.sin(e2*Math.PI)*110-25}px) scale(${.8+.3*Math.sin(e2*Math.PI)})`}else sc.pk.style.opacity=0;
 });
@@ -363,20 +363,20 @@ scene(4,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F2',
   const wo=eio(p(t,sw-.4,.5));sc.fw.style.opacity=1-wo;sc.fw.style.transform=`scale(${1+wo*.05})`;sc.fw.style.filter=`blur(${wo*8}px)`;
   const lt=t-sw+.1;sc.pn.style.opacity=lt<0?0:eo(p(lt,0,.5));if(lt<0)return;sc.pn.style.transform=`scale(${lerp(1.04,1,eo5(p(lt,0,1)))})`;
   setTracker(sc.tr,3,lt);ap(sc.D.wrap,lt,.15,.8,80,.96);
-  ap(sc.c1,lt,.7,.45,14,.97);sc.cards.forEach((c,i)=>ap(c,lt,1.0+i*.6,.55,24,.95));
-  ap(sc.sys,lt,3.0,.4,10,1);sc.sys.style.transform+=' translateX(-50%)';ap(sc.cs,lt,3.5,.45,14,.97);
+  ap(sc.c1,lt,.7,.45,14,.97);sc.cards.forEach((c,i)=>ap(c,lt,[2.9,4.1,6.6][i],.55,24,.95));
+  ap(sc.sys,lt,10.2,.4,10,1);sc.sys.style.transform+=' translateX(-50%)';ap(sc.cs,lt,11.4,.45,14,.97);const L0=lt;{const lt=L0-7.9;
   sc.btn.style.background=lt>4.0&&lt<4.35?'rgba(0,165,244,.12)':'transparent';
   const sk=eo5(p(lt,4.15,.45))*(1-eio(p(lt,5.75,.35)));sc.sheet.style.opacity=sk;sc.sheet.style.transform=`translateY(${(1-sk)*40}px) scale(${lerp(.96,1,sk)})`;
   const on=lt>4.85;const rd=sc.sheet.querySelector('.rd');rd.style.border=on?'7px solid #1DAA61':'2px solid #8696A0';rd.parentElement.style.background=on?'#F0FAF4':'transparent';
   sc.sheet.querySelector('.snd').style.transform=`scale(${lt>5.35&&lt<5.55?.95:1})`;
   sc.rr.style.top=(sc.cs.offsetTop+sc.cs.offsetHeight+22)+'px';ap(sc.rr,lt,5.9,.45,14,.97);
-  pop(sc.csat,lt,6.1,.55);$('csn').textContent=(4.8*eio(p(lt,6.2,1.0))).toFixed(1);sc.xs.style.top=(sc.rr.offsetTop+sc.rr.offsetHeight+22)+'px';ap(sc.xs,lt,6.9,.45,14,.97);
+  pop(sc.csat,lt,6.1,.55);$('csn').textContent=(4.8*eio(p(lt,6.2,1.0))).toFixed(1);sc.xs.style.top=(sc.rr.offsetTop+sc.rr.offsetHeight+22)+'px';ap(sc.xs,lt,6.9,.45,14,.97);}
 });
 
 // ===== 5 · SLA monitoring =====
 scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   const D=dtInbox(r,WX,WY,WS,{id:'b',c:[4,6]});sc.D=D;D.hd.querySelector('.nm').textContent='Kapoor Retail <> DT Support';D.hd.querySelector('.an').textContent='Unassigned';
-  sc.ev=[[1.0,8.9,0],[1.5,9.3,0],[1.2,9.6,0],[2.0,8.3,1]];// amber at, resolved at, turns red
+  sc.ev=[[4.0,16.0,0],[4.6,16.3,0],[4.3,16.5,0],[5.0,15.6,1]];// amber at, resolved at, turns red
   sc.sel=el('div','abs',`left:0;right:0;top:${ROWTOP[3]-46}px;height:127px;background:#F4F8F6`,null,D.list);D.list.insertBefore(sc.sel,D.list.firstChild);
   sc.cv=el('div','abs','inset:0',null,D.chat);
   el('div','dsys','top:128px','Today',sc.cv);
@@ -389,22 +389,22 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
 },(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.D.wrap,t,.1,.8,60,.96);sc.D.wrap.style.transform+=` scale(${1+t*.003})`;
   let a=0,rd=0;
   sc.D.rows.forEach((r,i)=>{ap(r,t,.5+i*.1,.45,16,1);const e=sc.ev[i],sw=r.querySelector('.sw'),al=r.querySelector('.al'),bd=r.querySelector('.bd');let h='',ah='';
-    if(e&&t>e[0]&&t<e[1]){const red=e[2]&&t>e[0]+1.6;const c=red?'#E5484D':'#E8A33D';h=I.stop(22,c,2);if(red){ah=I.alert(18,'#E5484D');rd++}else a++}
+    if(e&&t>e[0]&&t<e[1]){const red=e[2]&&t>10.4;const c=red?'#E5484D':'#E8A33D';h=I.stop(22,c,2);if(red){ah=I.alert(18,'#E5484D');rd++}else a++}
     sw.innerHTML=h;al.innerHTML=ah;r.querySelector('.nm').style.width=(h?200:228)+'px';al.style.display=ah?'block':'none';sw.style.right=(bd.offsetWidth+30)+'px';
     if(e&&t>=e[1])bd.style.display='none'});
   const n=a+rd;const sl=$('bsla');sl.style.display=n?'inline-block':'none';sl.textContent=n;
   // cursor: red row → click; assign dropdown → pick Karan
   const s=WS,X=v=>WX+v*s,Y=v=>WY+v*s;
   const rowP={x:X(290+200),y:Y(73+ROWTOP[3]+20)},asg={x:X(676+840),y:Y(73+52)},opt={x:X(676+800),y:Y(73+80+30)};
-  let cx=1700,cy=1000;const m1=eio(p(t,3.6,1.0)),m2=eio(p(t,5.4,.8)),m3=eio(p(t,6.5,.5)),m4=eio(p(t,7.6,.9));
+  let cx=1700,cy=1000;const m1=eio(p(t,10.9,1.0)),m2=eio(p(t,12.7,.8)),m3=eio(p(t,13.8,.5)),m4=eio(p(t,14.9,.9));
   cx=lerp(cx,rowP.x,m1);cy=lerp(cy,rowP.y,m1);cx=lerp(cx,asg.x,m2);cy=lerp(cy,asg.y,m2);cx=lerp(cx,opt.x,m3);cy=lerp(cy,opt.y,m3);cx=lerp(cx,1720,m4);cy=lerp(cy,1020,m4);
-  sc.cur.style.opacity=eo(p(t,3.4,.3))*(1-p(t,8.2,.3));sc.cur.style.transform=`translate(${cx-4}px,${cy-2}px)`;
-  const ck=[4.7,6.3,7.2].map(c=>p(t,c,.45)).find(k=>k>0&&k<1);if(ck!==undefined){sc.rip.style.opacity=1-ck;sc.rip.style.transform=`translate(${cx-28}px,${cy-28}px) scale(${.3+ck})`}else sc.rip.style.opacity=0;
-  const sel=t>4.8;sc.sel.style.opacity=sel?1:0;[...sc.D.hd.children].forEach(c=>c.style.opacity=sel?eo(p(t,4.8,.3)):0);sc.cv.style.opacity=sel?eo(p(t,4.9,.3)):0;
-  const bk=sel&&t<8.6?eo(p(t,5.1,.35)):(t>=8.6?1-eo(p(t,8.6,.3)):0);sc.br.style.opacity=bk;sc.br.style.transform=`translateX(-50%) translateY(${(1-bk)*16}px)`;
-  $('brm').textContent=10+Math.floor(clamp((t-5)/3)*1);
-  const dk=p(t,6.4,.3)*(1-p(t,7.3,.25));sc.dd.style.opacity=eo(dk);sc.dd.style.transform=`translateY(${(1-eo(dk))*-8}px)`;
-  sc.D.hd.querySelector('.an').innerHTML=t>7.3?`<span style="color:#3F906D;font-weight:600">Karan S.</span>`:'Unassigned';ap(sc.rp,t,8.2,.45,14,.97);if(!sel)sc.rp.style.opacity=0;
+  sc.cur.style.opacity=eo(p(t,10.7,.3))*(1-p(t,15.5,.3));sc.cur.style.transform=`translate(${cx-4}px,${cy-2}px)`;
+  const ck=[12.0,13.6,14.5].map(c=>p(t,c,.45)).find(k=>k>0&&k<1);if(ck!==undefined){sc.rip.style.opacity=1-ck;sc.rip.style.transform=`translate(${cx-28}px,${cy-28}px) scale(${.3+ck})`}else sc.rip.style.opacity=0;
+  const sel=t>12.1;sc.sel.style.opacity=sel?1:0;[...sc.D.hd.children].forEach(c=>c.style.opacity=sel?eo(p(t,12.1,.3)):0);sc.cv.style.opacity=sel?eo(p(t,12.2,.3)):0;
+  const bk=sel&&t<15.9?eo(p(t,12.4,.35)):(t>=15.9?1-eo(p(t,15.9,.3)):0);sc.br.style.opacity=bk;sc.br.style.transform=`translateX(-50%) translateY(${(1-bk)*16}px)`;
+  $('brm').textContent=10+Math.floor(clamp((t-12.3)/3)*1);
+  const dk=p(t,13.7,.3)*(1-p(t,14.6,.25));sc.dd.style.opacity=eo(dk);sc.dd.style.transform=`translateY(${(1-eo(dk))*-8}px)`;
+  sc.D.hd.querySelector('.an').innerHTML=t>14.6?`<span style="color:#3F906D;font-weight:600">Karan S.</span>`:'Unassigned';ap(sc.rp,t,15.5,.45,14,.97);if(!sel)sc.rp.style.opacity=0;
 });
 
 // ===== 6 · Insights (footage F3, then DoubleTick CX Overview) =====
@@ -452,17 +452,17 @@ scene(6,(r,sc)=>{sc.fw=el('div','abs','inset:0',null,r);sc.f=footage(sc.fw,'F3',
   logoPill(sc.fw);sc.L=lowerThird(sc.fw,'#5BE38F','Voice of the customer',['Every conversation<br>becomes intelligence']);
   sc.pn=el('div','abs','inset:0',null,r);el('div','stage','',null,sc.pn);
   sc.C=cxOverview(sc.pn,192,26,.8);
-},async(sc,t)=>{const sw=3.2;
+},async(sc,t)=>{const sw=3.8;
   if(t<sw+.6){await footUpdate(sc.f,t);ltUpdate(sc.L,t,[.3],sw)}
   const wo=eio(p(t,sw-.4,.5));sc.fw.style.opacity=1-wo;sc.fw.style.transform=`scale(${1+wo*.05})`;sc.fw.style.filter=`blur(${wo*8}px)`;
   const lt=t-sw+.1;sc.pn.style.opacity=lt<0?0:eo(p(lt,0,.5));if(lt<0)return;sc.pn.style.transform=`scale(${lerp(1.04,1,eo5(p(lt,0,1)))})`;
-  ap(sc.C.wrap,lt,.1,.8,60,.96);sc.C.wrap.style.transform+=` scale(${1+lt*.002})`;
+  ap(sc.C.wrap,lt,.1,.8,60,.96);sc.C.wrap.style.transform+=` scale(${1+lt*.0008})`;
   sc.C.tvn.forEach(([e,v])=>e.textContent=Math.round(v*eio(p(lt,.4,1.4))));
   sc.C.rows.forEach((rw,i)=>ap(rw,lt,.6+i*.08,.45,16,1));
-  const HL=[1.2,2.4,3.6,4.8];// churn → upsell → pricing → voice note
+  const HL=[7.1,8.6,10.9,12.8];// churn → upsell → pricing → voice note
   sc.C.rows.forEach((rw,i)=>{const a=HL[i];const h=rw.querySelector('.hl'),c=rw.querySelector('.ich');if(a===undefined){h.style.opacity=0;return}
     const b=HL[i+1]??99;const k=eo(p(lt,a,.3))*(1-.6*eo(p(lt,b,.4)));h.style.opacity=k;c.style.transform=`scale(${1+.08*Math.sin(clamp((lt-a)/.5)*Math.PI)})`});
-  const vt='“We need faster dispatch before the festive season.”';const vn=$('vn');const tt=t-7.9;
+  const vt='“We need faster dispatch before the festive season.”';const vn=$('vn');const tt=t-17.0;
   if(tt<0){vn.innerHTML='🎤 '+Array.from({length:18},(_,i)=>`<i style="display:inline-block;width:4px;margin-right:3px;border-radius:2px;vertical-align:middle;background:#3F906D;height:${6+Math.abs(Math.sin(t*9+i*1.3))*16}px"></i>`).join('')+' <span style="color:#3F906D;font-weight:600">0:42</span>'}
   else vn.textContent=vt.slice(0,Math.floor(vt.length*p(tt,0,1.4)));
 });
@@ -477,9 +477,9 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);
   sc.tg=el('div','abs','left:0;right:0;top:470px;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.02em','Every customer conversation, an opportunity.',sc.endc);
   sc.ch=el('div','abs','left:0;right:0;top:560px;display:flex;justify-content:center;gap:14px',['Private WhatsApp groups','Zendesk built in','AI agents','Live SLA monitoring','Customer insights'].map(c=>`<span class="pill" style="background:#E3F4EA;color:${GD};font-size:20px;padding:10px 20px">${c}</span>`).join(''),sc.endc);
   sc.cta=el('div','abs','left:0;right:0;top:680px;text-align:center;font-size:28px;font-weight:600',`Better service. More growth.<div class="g" style="margin-top:8px">doubletick.io</div>`,sc.endc);
-},(sc,t)=>{ap(sc.h,t,.2,.8,30);sc.fc.forEach((c,i)=>ap(c,t,1.0+i*.25,.7,50,.9));
-  const ek=p(t,6.6,.7);sc.endc.style.opacity=eo(ek);sc.endc.style.clipPath=`circle(${eo5(ek)*120}% at 50% 50%)`;
-  ap(sc.lg,t,6.9,.8,24,.92);ap(sc.tg,t,7.5,.7,24);[...sc.ch.children].forEach((c,i)=>pop(c,t,8.2+i*.12,.5));ap(sc.cta,t,9.2,.6,20);
+},(sc,t)=>{ap(sc.h,t,.2,.8,30);sc.fc.forEach((c,i)=>ap(c,t,1.0+i*.9,.7,50,.9));
+  const ek=p(t,10.4,.7);sc.endc.style.opacity=eo(ek);sc.endc.style.clipPath=`circle(${eo5(ek)*120}% at 50% 50%)`;
+  ap(sc.lg,t,10.7,.8,24,.92);[...sc.ch.children].forEach((c,i)=>pop(c,t,11.8+i*.12,.5));ap(sc.tg,t,14.5,.7,24);ap(sc.cta,t,16.4,.6,20);
 });
 
 // ---------- master ----------
