@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Geist;src:url(assets/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:block}
 *{box-sizing:border-box;margin:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-family:Inter,"Noto Color Emoji",sans-serif;color:#1C1F1D;-webkit-font-smoothing:antialiased}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-family:Geist,"Noto Color Emoji",sans-serif;color:#1C1F1D;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 #root{position:absolute;inset:0;overflow:hidden}
 .scene{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity,filter}
@@ -12,7 +13,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 .st{position:absolute;left:0;display:flex;gap:18px;align-items:flex-start}
 .dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
 .stt{font-size:22px;font-weight:600;line-height:1.2;margin-top:2px}
-.sts{font-size:16px;margin-top:4px;color:#8E948F}
+.sts{font-size:17px;margin-top:4px;color:#8E948F}
 .lbl{font-size:15px;font-weight:700;letter-spacing:.16em;color:#6F756F;text-transform:uppercase}
 .g{color:#1FA855}
 .card{position:absolute;background:#fff;border-radius:20px;border:1px solid rgba(19,19,22,.16)}
@@ -80,7 +81,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-fam
 .gav i{display:block;background:#fff;border-radius:1px}
 
 /* ---------- Zendesk Agent Workspace ---------- */
-.zd{position:absolute;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(19,19,22,.16);font-family:Inter,sans-serif;color:#2F3941}
+.zd{position:absolute;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(19,19,22,.16);font-family:Geist,"Noto Color Emoji",sans-serif;color:#2F3941}
 .zfl{font-size:12.5px;font-weight:600;color:#2F3941;margin-bottom:5px}
 .zfv{height:34px;border:1px solid #D8DCDE;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:14px;gap:8px;margin-bottom:14px}
 .zfv .cv{margin-left:auto}
@@ -270,18 +271,13 @@ const glowBg=(r,cols)=>cols.map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top
 const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.28+i*1.3)*44}px) scale(${1+Math.sin(t*.5+i)*.05})`});
 const tick=(s=22,c=G)=>`<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic('<path d="M6 12.5l4 4 8-9"/>',s*.68,'#fff',3)}</span>`;
 const LINK=(s,c)=>ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',s,c,2);
-const cardHd=(icon,title,sub)=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:14px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div></div>`;
+const cardHd=(icon,title,sub)=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:16px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div></div>`;
 
 // competitor quotation, drawn like a generic travel-site booking screen (screenshot the customer shares)
 function quote(parent,x,y,s){const w=el('div','abs',`left:${x}px;top:${y}px;width:${420*s}px;height:${760*s}px;overflow:hidden;border-radius:${22*s}px;border:1px solid rgba(19,19,22,.16);background:#fff`,null,parent);
-  const n=el('div','abs',`left:0;top:0;width:420px;height:760px;transform:scale(${s});transform-origin:0 0;font-family:Inter,sans-serif;color:#1B1F24`,null,w);
-  n.innerHTML=`<div style="height:64px;background:#1F4FBF;color:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:19px;font-weight:700">${ic('<path d="M15 5l-7 7 7 7"/>',22,'#fff',2.4)}TravelHub<span style="margin-left:auto;font-size:13px;font-weight:500;opacity:.8">Hotels</span></div>
-  <div style="height:200px;position:relative;overflow:hidden;background:linear-gradient(180deg,#9AD5F2 0%,#CFEAF6 55%,#F5E6C8 56%,#EAD3A8 100%)">
-    <div style="position:absolute;left:40px;right:40px;top:132px;height:46px;border-radius:8px;background:linear-gradient(90deg,#4FB3E8,#7FD0F0)"></div>
-    <div style="position:absolute;left:250px;top:40px;width:120px;height:92px;background:#fff;border-radius:6px;opacity:.95"></div>
-    <div style="position:absolute;left:262px;top:56px;width:96px;height:8px;background:#E4D8C2"></div><div style="position:absolute;left:262px;top:78px;width:96px;height:8px;background:#E4D8C2"></div><div style="position:absolute;left:262px;top:100px;width:96px;height:8px;background:#E4D8C2"></div>
-    <svg style="position:absolute;left:40px;top:30px" width="90" height="140" viewBox="0 0 90 140"><path d="M46 140C44 100 42 70 48 40" stroke="#6B4F2A" stroke-width="7" fill="none"/><path d="M48 40C30 26 14 28 2 40M48 40C62 22 78 22 90 34M48 40C44 20 36 10 20 6M48 40C56 18 66 8 82 8" stroke="#2E8B57" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
-  </div>
+  const n=el('div','abs',`left:0;top:0;width:420px;height:760px;transform:scale(${s});transform-origin:0 0;font-family:Geist,"Noto Color Emoji",sans-serif;color:#1B1F24`,null,w);
+  n.innerHTML=`<div style="height:64px;background:#1F4FBF;color:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:19px;font-weight:700">${ic('<path d="M15 5l-7 7 7 7"/>',22,'#fff',2.4)}<img src="assets/travelhub.png" style="width:30px;height:30px;border-radius:7px;border:1.5px solid rgba(255,255,255,.6)">TravelHub<span style="margin-left:auto;font-size:13px;font-weight:500;opacity:.8">Hotels</span></div>
+  <div style="height:200px;background:url(assets/resort.jpg) center/cover"></div>
   <div style="padding:18px 20px 0">
     <div data-f="hotel" style="padding:6px 8px;margin:-6px -8px;border-radius:8px"><div style="font-size:23px;font-weight:700">${HOTEL}</div><div style="font-size:14px;color:#5F6B7A;margin-top:4px">${CITY} · <span style="color:#E8A33D">★</span> 4.4 (2,184 reviews)</div></div>
     <div data-f="dates" style="display:flex;gap:14px;margin:18px -8px 0;padding:8px;border-radius:8px">
@@ -293,20 +289,44 @@ function quote(parent,x,y,s){const w=el('div','abs',`left:${x}px;top:${y}px;widt
   </div>`;
   const F={};n.querySelectorAll('[data-f]').forEach(e=>F[e.dataset.f]=e);return {w,n,F}}
 
+// WhatsApp (Android, light) laid out like the supplied wa_screen_01.svg (natural 497 x 938, then scaled)
+const VBADGE=(sz=20)=>{let d='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2-Math.PI/2,r=i%2?9.2:11;d+=(i?'L':'M')+(12+r*Math.cos(a)).toFixed(2)+' '+(12+r*Math.sin(a)).toFixed(2)}
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex:none"><path d="${d}Z" fill="#1A8CFF" stroke="#1A8CFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px;transform-origin:50% 100%`,null,parent);
+  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;border-radius:34px;overflow:hidden;border:2px solid #DCDCDC;background:#E6DED5;color:#111;font-family:Geist,"Noto Color Emoji",sans-serif`,null,f);
+  const bg=el('div','abs','left:0;right:0;top:90px;bottom:80px;overflow:hidden;background:#E6DED5 url(assets/doodle.png) 0 0/900px 872px',null,n);
+  el('div','abs','left:0;right:0;top:0;height:90px;background:#fff;border-bottom:2px solid #D6D6D6;z-index:3;display:flex;align-items:center',
+   `<span style="margin-left:22px">${ic('<path d="M20 12H4M10.5 5.5L4 12l6.5 6.5"/>',30,'#111',2.3)}</span>
+    <img src="${o.logo}" style="width:48px;height:48px;border-radius:50%;margin-left:13px;flex:none">
+    <div style="margin-left:13px"><div style="display:flex;align-items:center;gap:7px;font-size:21px;font-weight:500;line-height:26px">${o.name}${VBADGE(21)}</div><div style="font-size:14px;color:#222;margin-top:2px">Business Account</div></div>
+    <span style="margin-left:auto;display:flex;align-items:center;gap:4px">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',27,'#111',1.8)}<svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1h10L6 7z" fill="#111"/></svg></span>
+    <span style="margin:0 22px 0 30px">${ic('<circle cx="12" cy="5" r="1.2" fill="#111"/><circle cx="12" cy="12" r="1.2" fill="#111"/><circle cx="12" cy="19" r="1.2" fill="#111"/>',26,'#111',2.4)}</span>`,n);
+  el('div','abs','left:0;right:0;bottom:0;height:80px;background:#F1EFEC;z-index:3;display:flex;align-items:center',
+   `<span style="margin-left:18px">${ic('<path d="M12 4v16M4 12h16"/>',26,'#111',2)}</span>
+    <div style="margin-left:14px;width:290px;height:44px;border-radius:22px;background:#fff;border:1.5px solid #CFCFCF;display:flex;align-items:center;justify-content:flex-end;padding-right:12px">${ic('<path d="M6 3h8l5 5v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M14 3v3a2 2 0 0 0 2 2h3"/>',24,'#111',1.8)}</div>
+    <span style="margin-left:16px">${ic('<circle cx="12" cy="12" r="9.5"/><path d="M8.5 8h7M8.5 11h7M11.5 8c2.5 0 2.5 3 0 3H9l4.5 5"/>',28,'#111',1.7)}</span>
+    <span style="margin-left:16px">${ic('<path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5L16 6.5h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/>',28,'#111',1.7)}</span>
+    <span style="margin-left:16px">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',28,'#111',1.7)}</span>`,n);
+  return {f,n,bg}}
+const WTAIL=(side,fill)=>side==='in'?`<svg width="10" height="12" style="position:absolute;left:-8px;top:-1px"><path d="M10 1H2Q0 1 1.4 2.6L10 12Z" fill="${fill}"/></svg>`:`<svg width="10" height="12" style="position:absolute;right:-8px;top:-1px"><path d="M0 1h8q2 0 .6 1.6L0 12Z" fill="${fill}"/></svg>`;
+function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E1FDD3';
+  return el('div','abs',`${side==='in'?'left:24px':'right:24px'};top:${top}px;max-width:${o.w||345}px;background:${fill};border-radius:9px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:9px 11px 7px;font-size:17px;line-height:23px;color:#111;${o.style||''}`,
+   `${html}<div style="font-size:12.5px;color:#8C8C8C;text-align:right;margin-top:3px;line-height:16px">${time}</div>${WTAIL(side,fill)}`,parent)}
+
 // ===== 0 · The problem =====
-const OTA=[['StayCompare','#7C4DDB','₹23,400'],['BookNest','#E07B16','₹22,950'],['TravelHub','#1F4FBF','₹21,600']];
+const OTA=[['StayCompare','staycompare','₹23,400'],['BookNest','booknest','₹22,950'],['TravelHub','travelhub','₹21,600']];
 const MAN=['Open the screenshot','Check rates on 3 sites','Work out the discount','Wait for manager approval'];
 scene(0,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1300,560,1300,'rgba(229,72,77,.24)'],[300,980,1100,'rgba(214,92,60,.13)'],[1700,40,900,'rgba(229,72,77,.12)']]);
   header(r);
   sc.L=lowerThird(r,RED,'The problem',['Customers find<br>better deals.','Manual price checks<br>slow every booking.']);
   sc.L.lt.style.top='420px';sc.L.ts.forEach(x=>x.style.color='#1C1F1D');
-  sc.cap=el('div','abs','left:1160px;top:150px;font-size:15px;font-weight:700;letter-spacing:.14em;color:#8E948F','SAME ROOM · 3 NIGHTS · 3 PRICES',r);
+  sc.cap=el('div','abs','left:1160px;top:150px;font-size:17px;font-weight:700;letter-spacing:.14em;color:#8E948F','SAME ROOM · 3 NIGHTS · 3 PRICES',r);
   sc.ota=OTA.map(([n,c,pr],i)=>el('div','card',`left:1160px;top:${190+i*112}px;width:640px;height:96px;padding:0 26px;display:flex;align-items:center;gap:18px`,
-    `<span style="width:52px;height:52px;border-radius:12px;background:${c};color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center">${n[0]}</span><div><div style="font-size:21px;font-weight:700">${n}</div><div style="font-size:15px;color:#8E948F;margin-top:3px">${HOTEL} · Deluxe King</div></div><div style="margin-left:auto;text-align:right"><div class="bd" style="font-size:12px;font-weight:800;letter-spacing:.06em;color:${G};opacity:0">BEST DEAL</div><div style="font-size:27px;font-weight:800">${pr}</div></div>`,r));
+    `<img src="assets/${c}.png" style="width:56px;height:56px;border-radius:13px;flex:none"><span style="width:84px;height:56px;border-radius:10px;background:url(assets/resort.jpg) center/cover;flex:none"></span><div><div style="font-size:21px;font-weight:700">${n}</div><div style="font-size:17px;color:#8E948F;margin-top:3px">${HOTEL} · Deluxe King</div></div><div style="margin-left:auto;text-align:right"><div class="bd" style="font-size:14px;font-weight:800;letter-spacing:.06em;color:${G};opacity:0">BEST DEAL</div><div style="font-size:27px;font-weight:800">${pr}</div></div>`,r));
   sc.man=el('div','card',`left:1160px;top:560px;width:640px;height:316px;overflow:hidden`,
     `${cardHd(`<span style="width:42px;height:42px;border-radius:10px;background:#FDECEC;display:flex;align-items:center;justify-content:center">${I.stop(24,RED,2)}</span>`,'Sales team · manual price check','For one customer request')}
      <div style="padding:10px 26px">${MAN.map((m,i)=>`<div class="mr" style="display:flex;align-items:center;gap:14px;height:44px;font-size:18px;color:#3C403D"><span class="mi" style="width:22px;height:22px;border-radius:50%;border:2px solid #D6D2CA;flex:none"></span>${m}</div>`).join('')}</div>
-     <div class="abs" style="right:26px;top:24px;text-align:right"><div id="ptm" style="font-size:34px;font-weight:800;color:${RED};font-variant-numeric:tabular-nums">00:00</div><div style="font-size:13px;color:#8E948F">minutes</div></div>`,r);
+     <div class="abs" style="right:26px;top:24px;text-align:right"><div id="ptm" style="font-size:34px;font-weight:800;color:${RED};font-variant-numeric:tabular-nums">00:00</div><div style="font-size:16px;color:#8E948F">minutes</div></div>`,r);
   sc.cold=el('div','abs',`left:1160px;top:896px;display:flex;gap:10px`,`<span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:16px;padding:8px 16px">${I.alert(18,RED)} Customer still waiting</span><span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:16px;padding:8px 16px">Lead going cold</span>`,r);
 },(sc,t)=>{glowUp(sc.glow,t);ltUpdate(sc.L,t,[.3,8.6],B[1]-B[0]);ap(sc.cap,t,1.0,.5,10,1);
   sc.ota.forEach((c,i)=>ap(c,t,1.3+i*.55,.55,30,.96));
@@ -319,17 +339,17 @@ scene(0,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1300,560,1300,'r
 // ===== 1 · Customer shares a screenshot on WhatsApp =====
 const JOUR=['Quote received','Reading screenshot','Checking live rates','Sending best offer'];
 scene(1,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
-  sc.P=phone(r,700,110,{name:'Horizon Stays',sub:'Business account',back:''});
-  sc.P.f.querySelector('.wah .av').innerHTML=`<span style="width:38px;height:38px;border-radius:50%;background:#0F6E5A;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center">H</span>`;
-  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);el('div','wdate','top:12px','Today',sc.in);
-  sc.img=wbub(sc.in,'out','<div class="qt" style="width:236px;height:300px;margin:-2px -5px 6px -5px;border-radius:6px;overflow:hidden;position:relative"></div>','10:02 AM',{style:'top:52px'});
-  quote(sc.img.querySelector('.qt'),0,0,236/420).w.style.border='none';
-  sc.txt=wbub(sc.in,'out','Can you match this price? 🙏','10:02 AM',{style:'top:398px'});
-  sc.typ=wbub(sc.in,'in','<span class="td" style="display:inline-flex;gap:4px;padding:4px 2px"><i></i><i></i><i></i></span>','',{style:'top:460px'});
-  sc.typ.querySelectorAll('i').forEach(i=>i.style.cssText='width:7px;height:7px;border-radius:50%;background:#8696A0;display:block');sc.typ.querySelector('.wt').remove();
-  sc.ai=wbub(sc.in,'in',`Hi Riya! 👋 Got your TravelHub quote for ${HOTEL}. Checking the best price for you now…`,'10:02 AM',{style:'top:460px'});
+  sc.P=waA(r,685,118,.9055,{name:'Horizon Stays',logo:'assets/horizon.png'});
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
+  el('div','abs','left:50%;top:14px;transform:translateX(-50%);background:#fff;border-radius:5px;padding:3px 12px;font-size:14px;color:#5F5F5F','Today',sc.in);
+  sc.img=waB(sc.in,'out','<div class="qt" style="width:290px;height:330px;margin:-5px -7px 4px;border-radius:6px;overflow:hidden;position:relative"></div>','10.02 AM',52);
+  quote(sc.img.querySelector('.qt'),0,0,290/420).w.style.border='none';
+  sc.txt=waB(sc.in,'out','Can you match this price? 🙏','10.02 AM',437);
+  sc.typ=waB(sc.in,'in','<span style="display:inline-flex;gap:5px;padding:5px 2px"><i></i><i></i><i></i></span>','',512);
+  sc.typ.querySelectorAll('i').forEach(i=>i.style.cssText='width:8px;height:8px;border-radius:50%;background:#8C8C8C;display:block');sc.typ.lastElementChild.previousElementSibling.remove();
+  sc.ai=waB(sc.in,'in',`Hi Riya! 👋 Got your TravelHub quote for ${HOTEL}. Checking the best price for you now…`,'10.02 AM',512);
   sc.jc=el('div','card','left:1220px;top:290px;width:600px;height:410px;overflow:hidden',
-    `${cardHd(GAV(40),'DoubleTick AI Agent','Price-match journey started')}<div style="padding:14px 26px">${JOUR.map((j,i)=>`<div class="js" style="display:flex;align-items:center;gap:16px;height:70px;font-size:20px;font-weight:600;color:#B3AFA6"><span class="jd" style="width:30px;height:30px;border-radius:50%;border:2px solid #DAD6CE;display:flex;align-items:center;justify-content:center;flex:none"></span>${j}<span class="jt" style="margin-left:auto;font-size:14px;font-weight:600;color:#8E948F"></span></div>`).join('')}</div>`,r);
+    `${cardHd(GAV(40),'DoubleTick AI Agent','Price-match journey started')}<div style="padding:14px 26px">${JOUR.map((j,i)=>`<div class="js" style="display:flex;align-items:center;gap:16px;height:70px;font-size:20px;font-weight:600;color:#B3AFA6"><span class="jd" style="width:30px;height:30px;border-radius:50%;border:2px solid #DAD6CE;display:flex;align-items:center;justify-content:center;flex:none"></span>${j}<span class="jt" style="margin-left:auto;font-size:16px;font-weight:600;color:#8E948F"></span></div>`).join('')}</div>`,r);
 },(sc,t)=>{setTracker(sc.tr,1,t);ap(sc.P.f,t,.3,.8,90,.96);
   ap(sc.img,t,2.9,.5,20,.94);ap(sc.txt,t,4.3,.45,14,.97);
   const ty=t>5.4&&t<6.55;sc.typ.style.opacity=ty?1:0;sc.typ.querySelectorAll('i').forEach((d,i)=>d.style.opacity=.4+.6*Math.abs(Math.sin(t*6-i*.7)));
@@ -370,9 +390,9 @@ scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.req=el('div','card','left:540px;top:200px;width:380px;height:262px;overflow:hidden',`${cardHd(`<span style="width:40px;height:40px;border-radius:10px;background:#EAF0FF;display:flex;align-items:center;justify-content:center">${ic('<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',22,BLUE)}</span>`,'Price-match request','From the screenshot')}
     <div style="padding:12px 24px;font-size:16px;line-height:31px;color:#3C403D"><div>${HOTEL}</div><div>12 – 15 Jan · 3 nights</div><div>Deluxe King · 2 adults</div><div style="font-weight:700;color:#1C1F1D">Competitor: ₹21,600</div></div>`,r);
   sc.api=el('div','card','left:990px;top:236px;width:260px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px',
-    `<span style="width:96px;height:56px;border-radius:12px;background:#12305E;color:#fff;font-size:26px;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;justify-content:center">TBO</span><div style="font-size:17px;font-weight:700">Hotel API</div><span class="pill sts2" style="background:#E8F6EE;color:${GD};font-size:13px">200 OK · 312 ms</span>`,r);
+    `<span style="width:96px;height:56px;border-radius:12px;background:#12305E;color:#fff;font-size:26px;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;justify-content:center">TBO</span><div style="font-size:17px;font-weight:700">Hotel API</div><span class="pill sts2" style="background:#E8F6EE;color:${GD};font-size:16px">200 OK · 312 ms</span>`,r);
   sc.rt=el('div','card','left:1320px;top:200px;width:520px;height:262px;overflow:hidden',`${cardHd(`<span style="width:40px;height:40px;border-radius:10px;background:#EAF0FF;display:flex;align-items:center;justify-content:center">${ic('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',22,BLUE)}</span>`,'Live availability','Returned by TBO')}
-    <div style="padding:6px 24px">${RATES.map(([n,pr,h])=>`<div class="rr" style="display:flex;align-items:center;height:52px;font-size:17px;${h?'font-weight:700;':'color:#6F756F;'}border-bottom:1px solid #F1EFEA">${n}<span style="margin-left:auto">${pr}</span>${h?`<span class="pill" style="margin-left:12px;background:#E8F6EE;color:${GD};font-size:12px">Available</span>`:''}</div>`).join('')}</div>`,r);
+    <div style="padding:6px 24px">${RATES.map(([n,pr,h])=>`<div class="rr" style="display:flex;align-items:center;height:52px;font-size:17px;${h?'font-weight:700;':'color:#6F756F;'}border-bottom:1px solid #F1EFEA">${n}<span style="margin-left:auto">${pr}</span>${h?`<span class="pill" style="margin-left:12px;background:#E8F6EE;color:${GD};font-size:14px">Available</span>`:''}</div>`).join('')}</div>`,r);
   sc.ru=el('div','card','left:540px;top:600px;width:640px;height:250px;overflow:hidden',`${cardHd(`<span style="width:40px;height:40px;border-radius:10px;background:#F0ECFC;display:flex;align-items:center;justify-content:center">${ic('<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.5"/><circle cx="14" cy="18" r="2.5"/>',22,'#6B4FD8')}</span>`,'Business rules engine','Predefined by the revenue team')}
     <div style="padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px">${RULES.map(x=>`<span class="rc pill" style="background:#F6F4FE;color:#4B3AA8;border:1px solid rgba(107,79,216,.2);font-size:16px;padding:9px 14px">${x}</span>`).join('')}</div>`,r);
   sc.of=el('div','card','left:1320px;top:600px;width:520px;height:250px;padding:26px 28px;border:2px solid rgba(31,168,85,.45)',
@@ -398,12 +418,12 @@ scene(4,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
     `<span style="width:76px;height:76px;border-radius:50%;background:#F0E9FB;color:#7A4FC8;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center">R</span><div><div style="font-size:26px;font-weight:700">${CUST}</div><div style="font-size:16px;color:#8E948F;margin-top:4px">Corporate traveller · 14 bookings</div></div>
      <span class="tier pill" style="margin-left:auto;background:linear-gradient(135deg,#F7D774,#E4B33D);color:#5A3E00;font-size:16px;padding:9px 16px;border:1px solid rgba(160,110,0,.25)">★ Tier-1</span>`,r);
   sc.ck=el('div','card','left:540px;top:400px;width:600px;height:450px;overflow:hidden',`${cardHd(`<span style="width:40px;height:40px;border-radius:10px;background:#F0ECFC;display:flex;align-items:center;justify-content:center">${ic('<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',22,'#6B4FD8')}</span>`,'Business rules check','Applied automatically')}
-    <div style="padding:8px 26px">${CHK.map(c=>`<div class="cr" style="display:flex;align-items:center;gap:16px;height:88px;border-bottom:1px solid #F1EFEA"><span class="ck" style="width:28px;height:28px;border-radius:50%;border:2px solid #DAD6CE;flex:none"></span><div><div style="font-size:20px;font-weight:600">${c[0]}</div><div style="font-size:15px;color:#8E948F;margin-top:3px">${c[1]}</div></div></div>`).join('')}</div>`,r);
+    <div style="padding:8px 26px">${CHK.map(c=>`<div class="cr" style="display:flex;align-items:center;gap:16px;height:88px;border-bottom:1px solid #F1EFEA"><span class="ck" style="width:28px;height:28px;border-radius:50%;border:2px solid #DAD6CE;flex:none"></span><div><div style="font-size:20px;font-weight:600">${c[0]}</div><div style="font-size:17px;color:#8E948F;margin-top:3px">${c[1]}</div></div></div>`).join('')}</div>`,r);
   sc.pc=el('div','card','left:1200px;top:190px;width:640px;height:660px;overflow:hidden',`${cardHd(`<span style="width:40px;height:40px;border-radius:10px;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/>',22,GD)}</span>`,'Offer calculation',`${CUST} · 3 nights`)}
-    <div style="padding:10px 28px">${CALC.map(c=>`<div class="cc" style="display:flex;align-items:center;height:80px;border-bottom:1px solid #F1EFEA"><div style="font-size:19px">${c[0]}</div><div style="margin-left:auto;text-align:right"><div style="font-size:21px;font-weight:700;${c[1][0]==='−'?`color:${GD}`:''}">${c[1]}</div>${c[2]?`<div style="font-size:14px;color:#8E948F">= ${c[2]}</div>`:''}</div></div>`).join('')}
+    <div style="padding:10px 28px">${CALC.map(c=>`<div class="cc" style="display:flex;align-items:center;height:80px;border-bottom:1px solid #F1EFEA"><div style="font-size:19px">${c[0]}</div><div style="margin-left:auto;text-align:right"><div style="font-size:21px;font-weight:700;${c[1][0]==='−'?`color:${GD}`:''}">${c[1]}</div>${c[2]?`<div style="font-size:16px;color:#8E948F">= ${c[2]}</div>`:''}</div></div>`).join('')}
     <div class="fin" style="display:flex;align-items:baseline;margin-top:22px"><div style="font-size:20px;font-weight:700">Final offer</div><div id="fon" style="margin-left:auto;font-size:58px;font-weight:800;letter-spacing:-.02em;color:${GD}">₹23,100</div></div>
     <div class="flr" style="position:relative;height:60px;margin-top:20px"><div style="position:absolute;left:0;right:0;top:22px;height:10px;border-radius:5px;background:#EEEBE5"></div><div class="fb" style="position:absolute;left:0;top:22px;height:10px;border-radius:5px;background:${G};width:0"></div>
-      <div style="position:absolute;left:42%;top:12px;width:2px;height:30px;background:${RED}"></div><div style="position:absolute;left:42%;top:44px;font-size:13px;color:${RED};transform:translateX(-50%);white-space:nowrap">Floor ₹19,800</div></div></div>`,r);
+      <div style="position:absolute;left:42%;top:12px;width:2px;height:30px;background:${RED}"></div><div style="position:absolute;left:42%;top:44px;font-size:16px;color:${RED};transform:translateX(-50%);white-space:nowrap">Floor ₹19,800</div></div></div>`,r);
 },(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.cu,t,.3,.55,30,.96);ap(sc.ck,t,.8,.55,30,.96);ap(sc.pc,t,1.0,.6,30,.96);
   pop(sc.cu.querySelector('.tier'),t,7.4,.5);
   sc.ck.querySelectorAll('.cr').forEach((c,i)=>{const on=t>CHK[i][2];c.style.opacity=on?1:.45;const k=c.querySelector('.ck');k.style.border=on?'none':'2px solid #DAD6CE';k.innerHTML=on?tick(28):'';if(on)k.style.transform=`scale(${lerp(.5,1,back(p(t,CHK[i][2],.4)))})`});
@@ -416,7 +436,7 @@ scene(4,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
 // one-to-one inbox, laid out like the supplied inbox.svg (natural 2854 x 1680, then scaled)
 const CHATS=[[CUST,'Booked it! Thanks 🙌','#DDE7EE','#4D7680','R','Price match'],['Kavita Parmar','Yeah we are off but I’ll…','#DDE7EE','#4D7680','K',''],['Ravi Chauhan','shoaib.shaikh@quick…','#EEE4F6','#8A55C2','R',''],['Abhishek Jain','dek hi raha hu','#E3E6F6','#5560C2','A','Chat_csat_Great'],['Sanjay Malhotra','Edit kar diya','#E3E6F6','#5560C2','S','Dubai']];
 function pmInbox(parent,x,y,s){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${2854*s}px;height:${1680*s}px`,null,parent);
-  const W=el('div','abs',`left:0;top:0;width:2854px;height:1680px;transform:scale(${s});transform-origin:0 0;background:#fff;border-radius:22px;overflow:hidden;border:2px solid rgba(19,19,22,.16);color:#2D2D2D;font-family:Inter,sans-serif`,null,wrap);
+  const W=el('div','abs',`left:0;top:0;width:2854px;height:1680px;transform:scale(${s});transform-origin:0 0;background:#fff;border-radius:22px;overflow:hidden;border:2px solid rgba(19,19,22,.16);color:#2D2D2D;font-family:Geist,"Noto Color Emoji",sans-serif`,null,wrap);
   // top bar
   el('div','abs','left:0;right:0;top:0;height:113px;border-bottom:1px solid #EEEEF3;background:#fff',
    `<div class="abs" style="left:58px;top:36px">${LOGOFULL(40)}</div>
@@ -484,7 +504,7 @@ scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);
   sc.a1=BOUT(D.mc,BOT,`Hi Riya! 👋 Got your TravelHub quote. Checking the best price for you now…`,'10:02 AM',300,true);
   sc.a2=BOUT(D.mc,BOT,`Great news, Riya! 🎉 We’ve matched the price and added your Tier-1 discount.
     <div style="margin:14px 0 4px;background:#fff;border-radius:10px;border:1px solid rgba(19,19,22,.1);overflow:hidden">
-      <div style="height:120px;background:linear-gradient(180deg,#9AD5F2 0%,#CFEAF6 55%,#F5E6C8 56%,#EAD3A8 100%);position:relative"><div style="position:absolute;left:30px;right:30px;bottom:14px;height:26px;border-radius:6px;background:linear-gradient(90deg,#4FB3E8,#7FD0F0)"></div></div>
+      <div style="height:200px;background:url(assets/room.jpg) center/cover"></div>
       <div style="padding:14px 18px;font-size:25px;line-height:36px"><div style="font-weight:700">${HOTEL}, Goa</div><div style="color:#616161">Deluxe King · 12–15 Jan · 2 adults</div><div style="margin-top:6px"><span style="color:#9B9B9B;text-decoration:line-through;margin-right:12px">₹23,100</span><b style="font-size:32px;color:#178A45">₹20,520</b> <span style="color:#616161">total</span></div></div></div>`,'10:03 AM',0,true);
   sc.btn=el('div','',`margin:12px -20px -12px;border-top:1px solid rgba(19,19,22,.10);height:74px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:27px;font-weight:600;color:#00A5F4;border-radius:0 0 10px 10px`,`${LINK(30,'#00A5F4')}Book now`,sc.a2);
   const dm=sc.a2.lastElementChild.previousElementSibling;sc.a2.insertBefore(sc.btn,dm);dm.style.display='none';
@@ -538,5 +558,5 @@ window.render=async function(T){
   GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
   await Promise.all(jobs);
 };
-window.__ready=Promise.all([document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>window.render(0)).then(()=>true);
+window.__ready=Promise.all([document.fonts.load('600 20px Geist'),document.fonts.load('400 20px Geist'),document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>window.render(0)).then(()=>true);
 </script></body></html>
