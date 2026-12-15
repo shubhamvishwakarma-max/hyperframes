@@ -73,7 +73,7 @@ for i,a in enumerate([1.4,4.6,6.4,7.8,9.5]): ping(mp(6,a),[76,78,81,83,86][i],.0
 n=int(3*SR); add(tone(f(74),3,(1,.2),.004)*np.linspace(0,1,n)**2*env(n,.01,.4),END-3.0,.05)
 for m in [62,66,69,74,78]: add(pluck(m,4,1.2,.3),END,.05,(m%3-1)*.3)
 mix=np.stack([L,R])
-raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo11/vo.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,'<i2').astype(float)/32768
 vo=np.zeros(N); vo[:min(N,len(x))]=x[:N]
 act=np.clip(smooth(np.abs(vo),int(.25*SR))/0.02,0,1); act=smooth(act,int(.3*SR))
