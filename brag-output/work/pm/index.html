@@ -294,7 +294,7 @@ const VBADGE=(sz=20)=>{let d='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2-Mat
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex:none"><path d="${d}Z" fill="#1A8CFF" stroke="#1A8CFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px;transform-origin:50% 100%`,null,parent);
   const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;border-radius:34px;overflow:hidden;border:2px solid #DCDCDC;background:#E6DED5;color:#111;font-family:Geist,"Noto Color Emoji",sans-serif`,null,f);
-  const bg=el('div','abs','left:0;right:0;top:90px;bottom:80px;overflow:hidden;background:#E6DED5 url(assets/doodle.png) 0 0/900px 872px',null,n);
+  const bg=el('div','abs','left:0;right:0;top:90px;bottom:80px;overflow:hidden;background:#F4F0EA url(assets/wa_doodle.jpg) 0 0/497px auto',null,n);
   el('div','abs','left:0;right:0;top:0;height:90px;background:#fff;border-bottom:2px solid #D6D6D6;z-index:3;display:flex;align-items:center',
    `<span style="margin-left:22px">${ic('<path d="M20 12H4M10.5 5.5L4 12l6.5 6.5"/>',30,'#111',2.3)}</span>
     <img src="${o.logo}" style="width:48px;height:48px;border-radius:50%;margin-left:13px;flex:none">
@@ -536,7 +536,7 @@ scene(6,(r,sc)=>{el('div','stage','',null,r);header(r);
   sc.pl=PIL.map(([a,b],i)=>el('div','card',`left:${300+i*450}px;top:540px;width:420px;height:200px;padding:30px`,`<div style="width:54px;height:54px;border-radius:14px;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${[GAV(34),ic('<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.5"/><circle cx="14" cy="18" r="2.5"/>',28,GD),ic('<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',28,GD)][i]}</div><div style="font-size:26px;font-weight:700;margin-top:20px">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:6px">${b}</div>`,r));
   sc.ek=el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,r);
   sc.lg=el('div','abs','left:0;right:0;top:300px;display:flex;justify-content:center',LOGOC(76),sc.ek);
-  sc.ln=['Smarter price matching.','Faster bookings.','Better customer experiences.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${470+i*84}px;text-align:center;font-size:58px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;color:${i==0?G:'#1C1F1D'}`,x,sc.ek));
+  sc.ln=['Smarter price matching.','Faster bookings.','Better customer experiences.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${470+i*84}px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.02em;color:${i==0?G:'#1C1F1D'}`,x,sc.ek));
 },(sc,t)=>{ap(sc.h,t,.2,.7,30,.97);
   sc.fl.querySelectorAll('.fs').forEach((x,i)=>pop(x,t,.6+i*.32,.4));sc.fl.querySelectorAll('.fa').forEach((x,i)=>{x.style.opacity=eo(p(t,.8+i*.32,.3))});
   sc.pl.forEach((c,i)=>ap(c,t,PIL[i][2],.55,40,.95));
