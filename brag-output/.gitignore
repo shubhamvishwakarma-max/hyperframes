@@ -13,3 +13,8 @@ work/dt/stills/
 work/dt/footage/
 work/dt/dbg.mjs
 work/ref/
+work/pm/*.mp4
+work/pm/*.wav
+work/pm/vo/*.wav
+work/pm/stills/
+work/pm/render.log
