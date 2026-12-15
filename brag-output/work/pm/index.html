@@ -292,26 +292,17 @@ function quote(parent,x,y,s){const w=el('div','abs',`left:${x}px;top:${y}px;widt
 // WhatsApp (Android, light) laid out like the supplied wa_screen_01.svg (natural 497 x 938, then scaled)
 const VBADGE=(sz=20)=>{let d='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2-Math.PI/2,r=i%2?9.2:11;d+=(i?'L':'M')+(12+r*Math.cos(a)).toFixed(2)+' '+(12+r*Math.sin(a)).toFixed(2)}
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="flex:none"><path d="${d}Z" fill="#1A8CFF" stroke="#1A8CFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
-function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px;transform-origin:50% 100%`,null,parent);
-  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;border-radius:34px;overflow:hidden;border:2px solid #DCDCDC;background:#E6DED5;color:#111;font-family:Geist,"Noto Color Emoji",sans-serif`,null,f);
-  const bg=el('div','abs','left:0;right:0;top:90px;bottom:80px;overflow:hidden;background:#F4F0EA url(assets/wa_doodle.jpg) 0 0/497px auto',null,n);
-  el('div','abs','left:0;right:0;top:0;height:90px;background:#fff;border-bottom:2px solid #D6D6D6;z-index:3;display:flex;align-items:center',
-   `<span style="margin-left:22px">${ic('<path d="M20 12H4M10.5 5.5L4 12l6.5 6.5"/>',30,'#111',2.3)}</span>
-    <img src="${o.logo}" style="width:48px;height:48px;border-radius:50%;margin-left:13px;flex:none">
-    <div style="margin-left:13px"><div style="display:flex;align-items:center;gap:7px;font-size:21px;font-weight:500;line-height:26px">${o.name}${VBADGE(21)}</div><div style="font-size:14px;color:#222;margin-top:2px">Business Account</div></div>
-    <span style="margin-left:auto;display:flex;align-items:center;gap:4px">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',27,'#111',1.8)}<svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1h10L6 7z" fill="#111"/></svg></span>
-    <span style="margin:0 22px 0 30px">${ic('<circle cx="12" cy="5" r="1.2" fill="#111"/><circle cx="12" cy="12" r="1.2" fill="#111"/><circle cx="12" cy="19" r="1.2" fill="#111"/>',26,'#111',2.4)}</span>`,n);
-  el('div','abs','left:0;right:0;bottom:0;height:80px;background:#F1EFEC;z-index:3;display:flex;align-items:center',
-   `<span style="margin-left:18px">${ic('<path d="M12 4v16M4 12h16"/>',26,'#111',2)}</span>
-    <div style="margin-left:14px;width:290px;height:44px;border-radius:22px;background:#fff;border:1.5px solid #CFCFCF;display:flex;align-items:center;justify-content:flex-end;padding-right:12px">${ic('<path d="M6 3h8l5 5v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M14 3v3a2 2 0 0 0 2 2h3"/>',24,'#111',1.8)}</div>
-    <span style="margin-left:16px">${ic('<circle cx="12" cy="12" r="9.5"/><path d="M8.5 8h7M8.5 11h7M11.5 8c2.5 0 2.5 3 0 3H9l4.5 5"/>',28,'#111',1.7)}</span>
-    <span style="margin-left:16px">${ic('<path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5L16 6.5h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/>',28,'#111',1.7)}</span>
-    <span style="margin-left:16px">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',28,'#111',1.7)}</span>`,n);
+function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px`,null,parent);
+  // chrome = the supplied wa_screen_01.svg with only its name, picture and messages removed
+  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;background:url(assets/wa_chrome.svg) 0 0/497px 938px;color:#000;font-family:Inter,"Noto Color Emoji",sans-serif`,null,f);
+  el('img','abs','left:59px;top:27.5px;width:48px;height:48px;border-radius:24px',null,n).src=o.logo;
+  el('div','abs','left:115px;top:26px;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:500;line-height:26px;letter-spacing:-.01em;white-space:nowrap',`${o.name}<img src="assets/wa_badge.svg" style="width:24px;height:24px;margin-top:4px">`,n);
+  const bg=el('div','abs','left:3px;top:92px;width:491px;height:766px;overflow:hidden',null,n);
   return {f,n,bg}}
-const WTAIL=(side,fill)=>side==='in'?`<svg width="10" height="12" style="position:absolute;left:-8px;top:-1px"><path d="M10 1H2Q0 1 1.4 2.6L10 12Z" fill="${fill}"/></svg>`:`<svg width="10" height="12" style="position:absolute;right:-8px;top:-1px"><path d="M0 1h8q2 0 .6 1.6L0 12Z" fill="${fill}"/></svg>`;
-function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E1FDD3';
-  return el('div','abs',`${side==='in'?'left:24px':'right:24px'};top:${top}px;max-width:${o.w||345}px;background:${fill};border-radius:9px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:9px 11px 7px;font-size:17px;line-height:23px;color:#111;${o.style||''}`,
-   `${html}<div style="font-size:12.5px;color:#8C8C8C;text-align:right;margin-top:3px;line-height:16px">${time}</div>${WTAIL(side,fill)}`,parent)}
+const WTAIL=(side,fill)=>side==='in'?`<svg width="10.4" height="12" viewBox="9.6 139 10.4 12" style="position:absolute;left:-6.4px;top:0"><path d="M10.0485 141.049C9.29257 140.293 9.82797 139 10.8971 139H20V151L10.0485 141.049Z" fill="${fill}"/></svg>`:`<svg width="10.9" height="12" viewBox="477.98 383.36 10.9 12" style="position:absolute;right:-6.9px;top:0"><path d="M487.932 385.408C488.688 384.652 488.152 383.359 487.083 383.359H477.98V395.359L487.932 385.408Z" fill="${fill}"/></svg>`;
+function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E7FFD9';
+  return el('div','abs',`${side==='in'?'left:13px':'right:12px'};top:${top}px;max-width:${o.w||350}px;background:${fill};border-radius:8px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:8px 10px 6px;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15));${o.style||''}`,
+   `${html}<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>${WTAIL(side,fill)}`,parent)}
 
 const viewTag=(parent,cx,top,icon,txt)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,txt,parent);
 // ===== 0 · The problem =====
@@ -343,13 +334,12 @@ scene(1,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
   sc.P=waA(r,685,118,.9055,{name:'Horizon Stays',logo:'assets/horizon.png'});
   viewTag(r,910,58,WAICON(26),'Customer view <span style="color:#8E948F;font-weight:500">· WhatsApp</span>');
   sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
-  el('div','abs','left:50%;top:14px;transform:translateX(-50%);background:#fff;border-radius:5px;padding:3px 12px;font-size:14px;color:#5F5F5F','Today',sc.in);
-  sc.img=waB(sc.in,'out','<div class="qt" style="width:290px;height:330px;margin:-5px -7px 4px;border-radius:6px;overflow:hidden;position:relative"></div>','10.02 AM',52);
+  sc.img=waB(sc.in,'out','<div class="qt" style="width:290px;height:300px;margin:-5px -7px 4px;border-radius:6px;overflow:hidden;position:relative"></div>','10.02 AM',47);
   quote(sc.img.querySelector('.qt'),0,0,290/420).w.style.border='none';
-  sc.txt=waB(sc.in,'out','Can you match this price? 🙏','10.02 AM',437);
-  sc.typ=waB(sc.in,'in','<span style="display:inline-flex;gap:5px;padding:5px 2px"><i></i><i></i><i></i></span>','',512);
+  sc.txt=waB(sc.in,'out','Can you match this price? 🙏','10.02 AM',402);
+  sc.typ=waB(sc.in,'in','<span style="display:inline-flex;gap:5px;padding:5px 2px"><i></i><i></i><i></i></span>','',477);
   sc.typ.querySelectorAll('i').forEach(i=>i.style.cssText='width:8px;height:8px;border-radius:50%;background:#8C8C8C;display:block');sc.typ.lastElementChild.previousElementSibling.remove();
-  sc.ai=waB(sc.in,'in',`Hi Riya! 👋 Got your TravelHub quote for ${HOTEL}. Checking the best price for you now…`,'10.02 AM',512);
+  sc.ai=waB(sc.in,'in',`Hi Riya! 👋 Got your TravelHub quote for ${HOTEL}. Checking the best price for you now…`,'10.02 AM',477);
   sc.jc=el('div','card','left:1220px;top:290px;width:600px;height:410px;overflow:hidden',
     `${cardHd(GAV(40),'DoubleTick AI Agent','Price-match journey started')}<div style="padding:14px 26px">${JOUR.map((j,i)=>`<div class="js" style="display:flex;align-items:center;gap:16px;height:70px;font-size:20px;font-weight:600;color:#B3AFA6"><span class="jd" style="width:30px;height:30px;border-radius:50%;border:2px solid #DAD6CE;display:flex;align-items:center;justify-content:center;flex:none"></span>${j}<span class="jt" style="margin-left:auto;font-size:16px;font-weight:600;color:#8E948F"></span></div>`).join('')}</div>`,r);
 },(sc,t)=>{setTracker(sc.tr,1,t);ap(sc.P.f,t,.3,.8,90,.96);
