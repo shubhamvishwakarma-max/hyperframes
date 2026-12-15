@@ -1,6 +1,6 @@
 import { createRequire } from 'module'; import { spawn } from 'child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
-import fs from 'fs'; const FPS=30, TJ=JSON.parse(fs.readFileSync('timing.json')), DUR=TJ.B[7]+(TJ.I||0), N=Math.round(FPS*DUR), W=4;
+import fs from 'fs'; const FPS=30, TJ=JSON.parse(fs.readFileSync('timing.json')), DUR=(TJ.NB||TJ.B)[7]+(TJ.I||0), N=Math.round(FPS*DUR), W=4;
 const b = await chromium.launch();
 const per=Math.ceil(N/W);
 await Promise.all(Array.from({length:W},async(_,w)=>{
