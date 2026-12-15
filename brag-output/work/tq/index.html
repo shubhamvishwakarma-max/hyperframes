@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(assets/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-family:Geist,"Noto Color Emoji",sans-serif;color:#1C1F1D;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#root{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity,filter}
+.stage{position:absolute;inset:0;background:radial-gradient(1200px 800px at 55% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.trk{position:absolute;left:64px;top:300px;width:400px}
+.st{position:absolute;left:0;display:flex;gap:18px;align-items:flex-start}
+.dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.stt{font-size:22px;font-weight:600;line-height:1.2;margin-top:2px}
+.sts{font-size:17px;margin-top:4px;color:#8E948F}
+.lbl{font-size:15px;font-weight:700;letter-spacing:.16em;color:#6F756F;text-transform:uppercase}
+.g{color:#007A5A}
+.card{position:absolute;background:#fff;border-radius:20px;border:1px solid rgba(19,19,22,.16)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.lt{position:absolute;left:64px;top:690px;width:1000px}
+.eb{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.eb i{display:block;width:6px;height:28px;border-radius:2px}
+.tt{font-size:70px;font-weight:800;letter-spacing:-.025em;line-height:1.06;color:#fff;margin-top:14px}
+
+/* ---------- iPhone + real WhatsApp (iOS, light) ---------- */
+.phone{position:absolute;width:420px;height:860px;border-radius:64px;background:#101010;padding:13px;border:1px solid rgba(19,19,22,.2)}
+.scr{position:absolute;inset:13px;border-radius:52px;overflow:hidden;background:#fff}
+.isl{position:absolute;left:50%;top:24px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000;z-index:6}
+.sb{position:absolute;left:0;right:0;top:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:12px 34px 0 44px;font-weight:600;font-size:16px;z-index:5;color:#000;background:#F6F6F6}
+.wah{position:absolute;left:0;right:0;top:54px;height:62px;display:flex;align-items:center;gap:9px;padding:0 12px 0 6px;z-index:4;background:#F6F6F6;border-bottom:1px solid rgba(19,19,22,.12);color:#000}
+.wah .av{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wabg{position:absolute;left:0;right:0;top:116px;bottom:84px;overflow:hidden;background:#EFE9E0 url(assets/doodle.png) 0 0/850px 824px}
+.wain{position:absolute;left:0;right:0;bottom:0;height:84px;background:#F6F6F6;border-top:1px solid rgba(19,19,22,.12);display:flex;align-items:flex-start;gap:12px;padding:9px 12px 0;z-index:4}
+.wain .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
+.wb{position:absolute;max-width:290px;padding:6px 9px 7px 9px;border-radius:8px;font-size:15.5px;line-height:20px;color:#111B21;border:1px solid rgba(19,19,22,.12)}
+.wb.in{background:#fff;border-top-left-radius:0}
+.wb.out{background:#D9FDD3;border-top-right-radius:0}
+.wb .wn{font-size:13px;font-weight:600;line-height:18px}
+.wb .wt{float:right;font-size:11px;color:#667781;margin:7px 0 -5px 10px;line-height:14px;display:flex;align-items:center;gap:3px}
+.wdate{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:4px 12px;font-size:12.5px;color:#54656F;font-weight:500}
+
+/* ---------- DoubleTick web inbox (built at the reference's 1758x1176 px, then scaled) ---------- */
+.dtw{position:absolute;left:0;top:0;width:1758px;height:1176px;background:#fff;border-radius:18px;overflow:hidden;border:2px solid rgba(19,19,22,.16);transform-origin:0 0;color:#2D2D2D}
+.dside{position:absolute;left:0;top:73px;width:290px;bottom:0;border-right:1px solid #ECECEC}
+.dsi{position:absolute;left:0;right:0;height:43px;display:flex;align-items:center;font-size:17px;color:#616161}
+.dsec{position:absolute;left:24px;right:28px;height:46px;display:flex;align-items:center;gap:12px;font-size:17px;color:#4A4A4A}
+.dsec .cv{margin-left:auto}
+.dcnt{margin-left:10px;background:#ECECEC;color:#616161;border-radius:6px;font-size:14px;padding:2px 7px;line-height:18px}
+.dlab{position:absolute;left:24px;font-size:17px;color:#616161}
+.dsel{position:absolute;left:23px;width:249px;height:48px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:16px;color:#2D2D2D}
+.dsel .cv{margin-left:auto}
+.dlist{position:absolute;left:290px;top:73px;width:386px;bottom:0;overflow:hidden}
+.drow{position:absolute;left:0;right:0;height:127px}
+.drow .ga{position:absolute;left:21px;top:0;width:50px;height:50px;border-radius:50%;background:#DDE8E2;display:flex;align-items:center;justify-content:center}
+.drow .nm{position:absolute;left:96px;top:-12px;width:228px;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:24px}
+.drow .sn{position:absolute;left:96px;top:20px;font-size:15px;color:#2D2D2D;display:flex;align-items:center;gap:8px}
+.drow .pv{position:absolute;left:96px;top:46px;width:190px;font-size:17px;color:#616161;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.drow .dt{position:absolute;right:22px;top:51px;font-size:13px;color:#7A7A7A}
+.drow .bd{position:absolute;right:21px;top:-12px;height:24px;min-width:24px;border-radius:12px;background:#3F906D;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.drow .sw{position:absolute;top:-10px}
+.drow .tg{position:absolute;left:91px;top:80px;height:32px;border-radius:16px;padding:0 12px;font-size:15px;display:flex;align-items:center}
+.dchat{position:absolute;left:676px;right:0;top:73px;bottom:0;background:#F2EEE5 url(assets/doodle.png) 0 0/1701px 1648px;overflow:hidden}
+.dhd{position:absolute;left:0;right:0;top:0;height:100px;background:#fff;border-bottom:1px solid #ECECEC;z-index:3}
+.dhd .av{position:absolute;left:16px;top:27px;width:48px;height:48px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center}
+.dhd .nm{position:absolute;left:78px;top:38px;font-size:19px;font-weight:600}
+.dhd .asg{position:absolute;left:701px;top:31px;width:191px;height:42px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:17px;gap:8px}
+.dhd .asg .cv{margin-left:auto}
+.dcomp{position:absolute;left:17px;right:96px;bottom:19px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;padding:0 22px 0 22px;gap:12px;font-size:21px;color:#9B9B9B;z-index:3}
+.dsend{position:absolute;right:22px;bottom:19px;width:58px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;justify-content:center;z-index:3}
+.db{position:absolute;min-width:250px;max-width:560px;padding:12px 16px 9px 12px;border-radius:8px;font-size:21px;line-height:30px;color:#2D2D2D;border:1px solid rgba(19,19,22,.12)}
+.db.in{left:24px;background:#fff;border-top-left-radius:0}
+.db.out{right:27px;background:#E5FFEF;border-top-right-radius:0}
+.db .dn{font-size:17px;font-weight:600;color:#2A6D50;margin-bottom:8px;line-height:22px}
+.db .dm{font-size:15px;color:#9B9B9B;text-align:right;line-height:18px;margin-top:4px;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.db .bh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#2D2D2D;margin-bottom:8px;line-height:24px}
+.dsys{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:8px 18px;font-size:16px;color:#616161;white-space:nowrap}
+.dalert{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.14);border-radius:999px;padding:11px 24px;font-size:18px;font-weight:600;color:#D92D20;display:flex;align-items:center;gap:10px;white-space:nowrap;z-index:3}
+.gav{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:1.5px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#6FB8FF 0%,#2F6BFF 55%,#1B3FD1 100%);flex:none}
+.gav i{display:block;background:#fff;border-radius:1px}
+
+/* ---------- Zendesk Agent Workspace ---------- */
+.zd{position:absolute;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(19,19,22,.16);font-family:Geist,"Noto Color Emoji",sans-serif;color:#2F3941}
+.zfl{font-size:12.5px;font-weight:600;color:#2F3941;margin-bottom:5px}
+.zfv{height:34px;border:1px solid #D8DCDE;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:14px;gap:8px;margin-bottom:14px}
+.zfv .cv{margin-left:auto}
+.zbdg{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.ztag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#E9EBED;font-size:12.5px;color:#49545C}
+</style></head>
+<body><div id="root"></div>
+<script src="timing.js"></script>
+<script src="captions.js"></script>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eo5=x=>1-Math.pow(1-clamp(x),5);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+function el(tag,cls,style,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!=null)e.innerHTML=html;(parent||document.body).appendChild(e);return e}
+function ap(n,t,a,d=.55,dy=26,s0=.97){const k=p(t,a,d);n.style.opacity=eo(k);n.style.transform=`translateY(${(1-eo5(k))*dy}px) scale(${lerp(s0,1,eo5(k))})`;return k}
+function pop(n,t,a,d=.5){const k=p(t,a,d);n.style.opacity=eo(k*1.4);n.style.transform=`scale(${lerp(.82,1,back(k))})`;return k}
+const TG='#007A5A',IG=TG,G='#1FA855',GD='#178A45',RED='#E5484D',AMB='#E8A33D',VIO='#2F6BFF',DTG='#3F906D';
+const B=window.__B, FOOT=window.__FOOT||{};
+const root=$('root');
+
+// ---------- brand + icons ----------
+const MARK=(h=34)=>`<svg height="${h}" width="${h*463/254}" viewBox="0 0 463 254"><path d="M316.168 0L200.809 112.866L228.751 140.207L344.112 27.3383L316.168 0ZM434.733 0L231.337 198.999L146.507 116.001L118.563 143.339L231.337 253.678L462.673 27.3383L434.733 0ZM27.9419 116.001L0 143.339L103.782 244.917L131.762 217.54L27.9419 116.001Z" fill="#28B379"/></svg>`;
+const LOGOFULL=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block">`;
+const LOGOC=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block;transform:translateX(${(h*2000/254*.028).toFixed(1)}px)">`;
+const ic=(d,s=20,c='currentColor',w=1.8,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block">${d}</svg>`;
+const I={
+ help:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',s,c),
+ panel:(s,c)=>ic('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9 3.5v17M15.5 9.5L13 12l2.5 2.5"/>',s,c),
+ chats:(s,c)=>ic('<path d="M20 11.5a8 8 0 1 1-3.4-6.5"/><path d="M4.2 17.5L3 21l3.6-1.1"/><circle cx="16.5" cy="15.5" r="3"/><path d="M18.7 17.7L21 20"/>',s,c),
+ chevD:(s,c)=>ic('<path d="M6 9l6 6 6-6"/>',s,c),
+ chevU:(s,c)=>ic('<path d="M6 15l6-6 6 6"/>',s,c),
+ user:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3"/>',s,c),
+ stop:(s,c,w)=>ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18 6.5l1.4-1.4"/>',s,c,w||1.8),
+ unas:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3M5.6 5.6l12.8 12.8"/>',s,c),
+ search:(s,c)=>ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',s,c),
+ check:(s,c)=>ic('<path d="M4.5 12.5l5 5L19.5 7"/>',s,c),
+ tag:(s,c)=>ic('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4"/>',s,c),
+ chkc:(s,c)=>ic('<path d="M20.5 12a8.5 8.5 0 1 1-4-7.2"/><path d="M8.5 11.5l3 3 5-5.5"/><path d="M4 20.5l1.8-3.2"/>',s,c),
+ kebab:(s,c)=>ic('<circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',s,c,2.2),
+ smile:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',s,c),
+ sum:(s,c)=>ic('<path d="M4 6h16M4 11h6.5M4 16h6.5"/><path d="M16 9.6l1.05 2.75 2.75 1.05-2.75 1.05L16 17.2l-1.05-2.75-2.75-1.05 2.75-1.05z"/><path d="M20.3 17.6l.75.75-.75.75-.75-.75z"/>',s,c,1.7),
+ wand:(s,c)=>ic('<path d="M4 20L15 9M13 7l4 4"/><path d="M18 2.5v3M16.5 4h3M20.5 8v2M19.5 9h2M9 3v2M8 4h2"/>',s,c),
+ clip:(s,c)=>ic('<path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',s,c),
+ send:(s,c)=>ic('<path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',s,c),
+ bubble:(s,c)=>ic('<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',s,c),
+ cast:(s,c)=>ic('<circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',s,c,1.6),
+ alert:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/>',s,c,2),
+ group:(s,c)=>ic('<circle cx="12" cy="8.3" r="2.6"/><circle cx="5.6" cy="10.2" r="2"/><circle cx="18.4" cy="10.2" r="2"/><path d="M7.6 18.5c0-2.6 2-4.4 4.4-4.4s4.4 1.8 4.4 4.4z"/><path d="M2.2 17.6c0-1.9 1.4-3.2 3.3-3.2.7 0 1.3.2 1.8.5M21.8 17.6c0-1.9-1.4-3.2-3.3-3.2-.7 0-1.3.2-1.8.5"/>',s,c,1.5),
+};
+const DTICK=(c='#53BDEB',s=16)=>`<svg width="${s}" height="${s*.7}" viewBox="0 0 16 11" style="flex:none"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.9.9L14 2" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// WhatsApp bubble tails (fill hides the bubble's own border where they meet; stroke only on the outer edges)
+const TAIL=(side,fill,w=11,h=15)=>side==='in'
+ ?`<svg width="${w+1}" height="${h+1}" style="position:absolute;left:-${w}px;top:-1px"><path d="M${w+1} 1L3 1Q0 1 2 3.6L${w+1} ${h}Z" fill="${fill}"/><path d="M${w+.5} 1.5L3 1.5Q0.5 1.5 2.3 3.8L${w} ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`
+ :`<svg width="${w+1}" height="${h+1}" style="position:absolute;right:-${w}px;top:-1px"><path d="M0 1L${w-2} 1Q${w+1} 1 ${w-1} 3.6L0 ${h}Z" fill="${fill}"/><path d="M.5 1.5L${w-2} 1.5Q${w+.5} 1.5 ${w-1.3} 3.8L1 ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`;
+// animated blue-grid avatar of the DoubleTick AI agent
+const GAV=s=>`<span class="gav" style="width:${s}px;height:${s}px;padding:${s*.16}px">${Array.from({length:16},(_,i)=>`<i data-g="${i}"></i>`).join('')}</span>`;
+
+const S=[];
+function scene(i,build,update,opt={}){const r=el('div','scene','',null,root);const sc={i,start:B[i],end:B[i+1],root:r,update,...opt};build(r,sc);S.push(sc);return sc}
+
+// ---------- shared builders ----------
+function header(parent){return el('div','logo abs','left:64px;top:52px',LOGOFULL(30),parent)}
+function logoPlain(parent,dark){return el('div','logo abs','left:64px;top:52px',dark?LOGOFULL(30).replace('dt_logo.svg','dt_logo_w.svg'):LOGOFULL(30),parent)}
+const STEPS=[['Customer shares the plan','On WhatsApp, in plain words'],['AI captures every detail','Asks for anything missing'],['Supplier pricing','Hotels, transfers, tours'],['Margin rules applied','By destination'],['Quote sent and routed','To the expert team']];
+function tracker(parent){const t=el('div','trk','',null,parent);el('div','abs',`left:19px;top:40px;width:2px;height:${86*(STEPS.length-1)}px;background:#DAD6CE`,null,t);
+  const fill=el('div','abs',`left:19px;top:40px;width:2px;height:0;background:${G}`,null,t);
+  const rows=STEPS.map(([a,b],i)=>el('div','st',`top:${i*86}px`,`<div class="dot">${i+1}</div><div><div class="stt">${a}</div><div class="sts">${b}</div></div>`,t));
+  return {t,rows,fill}}
+function setTracker(tr,act,lt){tr.t.style.opacity=eo(p(lt,.1,.5));tr.t.style.transform=`translateX(${(1-eo5(p(lt,.1,.6)))*-30}px)`;
+  tr.fill.style.height=(86*Math.max(0,act-1))+'px';
+  tr.rows.forEach((r,i)=>{const d=r.children[0],tt=r.querySelector('.stt'),ss=r.querySelector('.sts');const on=i+1===act,done=i+1<act;
+    const k=on?eo5(p(lt,.25,.6)):1;
+    d.style.background=on||done?G:'#E3DFD7';d.style.color=on||done?'#fff':'#A8A49B';d.style.transform=`scale(${on?lerp(.6,1.12,back(k)):1})`;d.style.boxShadow=on?`0 0 0 ${8*k}px rgba(31,168,85,.14)`:'none';
+    tt.style.color=on?'#1C1F1D':done?TG:'#B3AFA6';tt.style.fontWeight=on?700:600;ss.style.color=on?'#6F756F':'#C2BEB5';r.style.transform=`translateX(${on?10*k:0}px)`})}
+
+// real WhatsApp (iOS, light) inside an iPhone frame
+function phone(parent,x,y,o){const f=el('div','phone',`left:${x}px;top:${y}px;transform-origin:50% 100%`,null,parent);
+  const s=el('div','scr','',null,f);el('div','isl','',null,f);
+  el('div','sb','',`<span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 0 0-4.6 0zM3.4 6.6a6.6 6.6 0 0 1 9.2 0l1.4-1.6a8.8 8.8 0 0 0-12 0zM.6 3.6a10.8 10.8 0 0 1 14.8 0L16 2.9A12 12 0 0 0 0 2.9z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".4"/></svg></span>`,s);
+  el('div','wah','',`<svg width="13" height="22" viewBox="0 0 13 22" style="flex:none;margin-left:6px"><path d="M11 2L2 11l9 9" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:#007AFF;font-size:16px;margin-left:-2px">${o.back||''}</span><div class="av" style="background:${o.avbg||'#DFE5E7'}">${o.av||I.group(24,'#fff')}</div><div style="min-width:0;flex:1"><div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.name}</div><div style="font-size:12.5px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.sub}</div></div>${ic('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>',26,'#007AFF',1.7)}${ic('<path d="M5 3.5h3.4l1.8 4.6-2.4 1.6a11 11 0 0 0 6.5 6.5l1.6-2.4 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',22,'#007AFF',1.7)}`,s);
+  const bg=el('div','wabg','',null,s);
+  el('div','wain','',`${ic('<path d="M12 5v14M5 12h14"/>',26,'#007AFF',2)}<div class="fld">${ic('<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 14.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/><circle cx="9.5" cy="10" r=".6" fill="#007AFF"/><circle cx="14.5" cy="10" r=".6" fill="#007AFF"/>',20,'#007AFF',1.6)}</div>${ic('<path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',26,'#007AFF',1.6)}${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',26,'#007AFF',1.6)}`,s);
+  el('div','abs','left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:6',null,s);
+  return {f,s,bg}}
+function wbub(parent,side,html,time,o={}){const fill=side==='in'?'#fff':'#D9FDD3';
+  return el('div','wb '+side,`${side==='in'?'left:16px':'right:16px'};top:0;${o.style||''}`,`${o.name?`<div class="wn" style="color:${o.nc}">${o.name}</div>`:''}${html}<span class="wt">${time}${side==='out'?DTICK():''}</span>${TAIL(side,fill,8,12)}`,parent)}
+
+// footage slot: real frames if provided (footage/<id>/0001.jpg…), otherwise a soft animated stand-in
+function footage(parent,id,pal){const w=el('div','abs','inset:0;overflow:hidden',null,parent);
+  const sb=el('div','abs',`inset:-60px;background:${pal.bg}`,null,w);
+  pal.blobs.forEach(([x,y,wd,ht,c,bl])=>el('div','abs',`left:${x}px;top:${y}px;width:${wd}px;height:${ht}px;border-radius:40px;background:${c};filter:blur(${bl}px)`,null,sb));
+  const bok=[];for(let i=0;i<26;i++){const r=20+hash(i+id.length)*90;bok.push(el('div','abs',`left:${hash(i*3+1)*2000}px;top:${hash(i*7+2)*1100}px;width:${r}px;height:${r}px;border-radius:50%;background:${pal.bok};opacity:${.12+hash(i)*.25};filter:blur(${2+hash(i*5)*6}px)`,null,sb))}
+  const img=el('img','abs','inset:0;width:100%;height:100%;object-fit:cover;display:none',null,w);
+  el('div','abs','inset:0;background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 70%),linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 55%)',null,w);
+  return {w,sb,bok,img,id,n:FOOT[id]||0}}
+async function footUpdate(f,lt){const s=1.06+lt*.006;f.sb.style.transform=`scale(${s}) translateX(${-lt*6}px)`;
+  f.bok.forEach((b,i)=>{b.style.transform=`translate(${Math.sin(lt*.4+i)*14}px,${-lt*(4+i%5)}px)`});
+  if(f.n){const k=Math.min(f.n,Math.floor(lt*30)+1);const src=`footage/${f.id}/${String(k).padStart(4,'0')}.jpg`;f.img.style.display='block';if(!f.img.src.endsWith(src)){f.img.src=src;try{await f.img.decode()}catch(e){}}}}
+function lowerThird(parent,ebColor,ebText,titles){const lt=el('div','lt','',null,parent);const eb=el('div','eb',`color:${ebColor}`,`<i style="background:${ebColor}"></i>${ebText}`,lt);
+  const tw=el('div','abs','left:0;top:44px;width:1100px',null,lt);const ts=titles.map(t=>el('div','tt abs','left:0;top:0;width:1100px',t,tw));return {lt,eb,ts}}
+function ltUpdate(L,lt,beats,dur){L.eb.style.opacity=eo(p(lt,.2,.4));L.eb.style.transform=`translateX(${(1-eo5(p(lt,.2,.6)))*-24}px)`;
+  L.ts.forEach((t,i)=>{const a=beats[i],b=beats[i+1]??dur+1;const kin=eo5(p(lt,a,.7)),kout=eio(p(lt,b-.35,.35));
+    t.style.opacity=kin*(1-kout);t.style.transform=`translateY(${(1-kin)*40-kout*20}px)`;t.style.clipPath=`inset(${(1-kin)*100}% 0 -20% 0)`})}
+
+// ---------- DoubleTick web inbox, laid out exactly like the reference screen ----------
+const GROUPS=[
+ ['Mehta Textiles <> DT Support','Can you share the tracking link?',3,''],
+ ['Orbit Logistics <> DT Support','GST invoice corrected, thanks',1,'Chat_csat_Great'],
+ ['Sunrise Pharma <> DT Support','Order received in full',2,''],
+ ['Kapoor Retail <> DT Support','Any update on the replacement?',1,''],
+ ['Nova Electronics <> DT Support','Need the renewal quote',4,''],
+ ['Greenfield Foods <> DT Support','Thanks for the quick fix',1,''],
+ ['Apex Motors <> DT Support','Delivery confirmed',2,'']];
+const ROWTOP=(()=>{let y=120,a=[];GROUPS.forEach(g=>{a.push(y);y+=g[3]?172:127});return a})();
+function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${1758*s}px;height:${1176*s}px;${o.crop?`overflow:hidden;width:${1082*s}px;border-radius:${18*s}px;border:1.5px solid rgba(19,19,22,.16)`:''}`,null,parent);
+  const W=el('div','dtw',`transform:scale(${s}) ${o.crop?'translateX(-676px);border:none;border-radius:0;top:-1px':''}`,null,wrap);
+  el('div','abs','left:0;right:0;top:0;height:73px;border-bottom:1px solid #EEEEF3;background:#fff',
+    `<div class="abs" style="left:40px;top:25px">${LOGOFULL(24)}</div>
+     <div class="abs" style="left:1100px;top:18px;width:443px;height:44px;border-radius:6px;background:#F8EEDF;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;font-size:19px;font-weight:600;color:#2D2D2D">${I.alert(22,'#E8A33D')}Your wallet balance is low<span style="margin-left:10px;color:#3F906D;text-decoration:underline;text-underline-offset:4px">Recharge now</span></div>
+     <div class="abs" style="left:1556px;top:15px;width:46px;height:46px;border:1px solid #E3E3E3;border-radius:6px;display:flex;align-items:center;justify-content:center">${I.wand(22,'#2D2D2D')}</div>
+     <div class="abs" style="left:1620px;top:24px;display:flex;align-items:center;gap:8px;font-size:19px;color:#2D2D2D">${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-3"/>',24,'#7A7A7A',1.7)}Support</div>`,W);
+  const side=el('div','dside','',null,W);
+  el('div','abs','left:18px;top:24px;font-size:19px;font-weight:600',`Inbox`,side);
+  el('div','abs','left:201px;top:25px;color:#616161',I.help(22),side);el('div','abs','left:245px;top:25px;color:#616161',I.panel(22),side);
+  el('div','dsec','top:73px',`${I.chats(22)}All chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','abs',`left:4px;width:286px;top:123px;height:42px;background:#EAF3F0`,null,side);
+  el('div','dsi','top:122px;left:60px;color:#3F906D;font-weight:600',`All<span class="dcnt" id="${o.id}all" style="background:#3F906D;color:#fff;font-weight:600">400</span>`,side);
+  [['Awaiting reply',o.c?.[0]??3],['Unread',o.c?.[1]??5],['Read',392],['Open',12],['Expired',0],['Resolved',388],['Unresolved',12,1]].forEach(([n,c,b],i)=>
+    el('div','dsi',`top:${165+i*43.4}px;left:60px`,`${n}<span class="dcnt">${c}</span>${b?'<span class="dcnt" style="background:#FFE8A7;color:#A07600;margin-left:10px">Beta</span>':''}`,side));
+  el('div','dsec','top:472px',`${I.user(22)}My chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','dsec','top:526px',`${I.stop(22)}SLA breached<span id="${o.id}sla" class="dcnt" style="margin-left:0;display:none;background:#FDECEC;color:#D92D20;font-weight:700">0</span><span class="cv">${I.chevU(20)}</span>`,side);
+  el('div','dsec','top:580px',`${I.unas(22)}Unassigned<span class="cv">${I.chevD(20)}</span>`,side);
+  [['Team member','All',647],['Tags','Please select a tag',751],['WABAs','Please select a WABA',854]].forEach(([l,v,t])=>{el('div','dlab',`top:${t}px`,l,side);el('div','dsel',`top:${t+39}px`,`${v}<span class="cv" style="color:#616161">${I.chevD(18)}</span>`,side)});
+  const list=el('div','dlist','',null,W);
+  el('div','abs','left:22px;top:24px;font-size:19px;font-weight:600','All chats - All',list);
+  el('div','abs','left:293px;top:24px',I.search(24),list);el('div','abs','left:336px;top:24px',I.check(24),list);
+  const rows=(o.rows||GROUPS).map((g,i)=>{const r=el('div','drow',`top:${ROWTOP[i]}px`,
+    `<div class="ga">${I.group(26,'#5E9C7C')}</div><div class="nm">${g[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="sw" style="right:56px"></div><div class="bd">${g[2]}</div>
+     <div class="sn">${I.cast(16,'#2D2D2D')}DoubleTick Support</div><div class="pv"><span class="al"></span><span style="overflow:hidden;text-overflow:ellipsis">${g[1]}</span></div><div class="dt">${o.date||'Today'}</div>
+     ${g[3]?`<div class="tg" style="${g[3]==='Mumbai'?'background:#E1EFF2;color:#4D7680':'background:#EBF0DD;color:#5E7A33'}">${g[3]}</div>`:''}`,list);return r});
+  el('div','abs','left:206px;bottom:23px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
+  const chat=el('div','dchat','',null,W);
+  const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:913px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs sumi" style="left:949px;top:32px;padding:7px;border-radius:6px;color:#2D2D2D">${I.sum(24)}</div><div class="abs" style="left:999px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1042px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
+  el('div','dcomp','',`${I.smile(26,'#616161')}<span class="ph" style="flex:1;white-space:nowrap;overflow:hidden">Type your message here</span><span class="wd" style="display:flex;padding:5px;margin:-5px;border-radius:6px">${WAND(30)}</span>${I.clip(26,'#616161')}`,chat);
+  el('div','dsend','',I.send(26,'#616161'),chat);
+  return {wrap,W,list,rows,chat,hd,s}}
+function dIn(chat,html,time,top){return el('div','db in',`top:${top}px`,`${html}<div class="dm">${time}</div>${TAIL('in','#fff')}`,chat)}
+function dOut(chat,name,html,time,top,bot){return el('div','db out',`top:${top}px`,`${bot?`<div class="bh">${GAV(30)}${name}</div>`:`<div class="dn">${name}</div>`}${html}<div class="dm">${time}${DTICK('#53BDEB',19)}</div>${TAIL('out','#E5FFEF')}`,chat)}
+const BOT='DoubleTick AI Agent · v4';
+// the magic wand from the supplied magic_wand.svg (cropped to its ink)
+const WAND=(s,c='#616161')=>`<svg width="${s}" height="${s}" viewBox="6 5.5 12 12" fill="none" stroke="${c}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3106 11.4442C11.6441 11.0694 12.2182 11.0359 12.593 11.3694C12.9677 11.7028 13.0012 12.2769 12.6678 12.6517L8.63763 17.0958C8.30419 17.4706 7.73008 17.5041 7.35532 17.1706C6.98056 16.8372 6.94706 16.2631 7.2805 15.8884L11.3106 11.4442Z"/><path d="M14.485 10.0886L14.4173 9.90521C14.1619 9.21384 13.6176 8.66874 12.9272 8.41291L12.7441 8.34507L12.9272 8.27722C13.6176 8.0214 14.1619 7.4763 14.4173 6.78493L14.485 6.60156L14.5528 6.78493C14.8083 7.4763 15.3526 8.0214 16.0429 8.27722L16.2261 8.34507L16.0429 8.41291C15.3526 8.66874 14.8083 9.21384 14.5528 9.90521L14.485 10.0886Z"/><path d="M9.80057 9.79428C9.67128 9.36885 9.33884 9.0359 8.91406 8.90642C9.33884 8.77693 9.67128 8.44398 9.80057 8.01855C9.92987 8.44398 10.2623 8.77693 10.6871 8.90642C10.2623 9.0359 9.92987 9.36885 9.80057 9.79428Z"/><path d="M16.2242 13.3442C16.1186 12.9967 15.847 12.7247 15.5 12.6189C15.847 12.5131 16.1186 12.2411 16.2242 11.8936C16.3299 12.2411 16.6014 12.5131 16.9484 12.6189C16.6014 12.7247 16.3299 12.9967 16.2242 13.3442Z"/><path d="M10.5234 12.3604L11.8468 13.5377"/><path d="M14.2786 15.2119H14.2734"/></svg>`;
+const PURP='#A64DF0';
+const SPARK=(s,c=PURP)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M10 4.5l1.6 4.4 4.4 1.6-4.4 1.6L10 16.5l-1.6-4.4L4 10.5l4.4-1.6z" fill="${c}"/><path d="M17.5 14.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="${c}"/></svg>`;
+// AI chat summary side pane (natural units, 460 x 1103), loading + done states from the supplied SVGs
+function aiPane(parent,s){const P=el('div','abs',`left:${1082*s}px;top:0;width:${460*s}px;height:${1176*s}px;overflow:hidden`,null,parent);
+  const n=el('div','abs',`left:0;top:0;width:460px;height:1176px;transform:scale(${s});transform-origin:0 0;border-left:1px solid #ECECEC`,null,P);
+  el('div','abs','left:0;right:0;top:0;height:73px;background:#fff;border-bottom:1px solid #EEEEF3',null,n);
+  const b=el('div','abs','left:0;right:0;top:73px;bottom:0;background:linear-gradient(165deg,#EEF5F0 0%,#fff 16%)',null,n);
+  el('div','abs','left:28px;top:30px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;color:#2D2D2D',`${SPARK(24)}AI chat summary`,b);
+  el('div','abs','right:28px;top:32px',ic('<path d="M6 6l12 12M18 6L6 18"/>',26,'#111',1.8),b).className='abs px';
+  const load=el('div','abs','left:84px;top:430px;width:310px',`<div style="text-align:center;margin-bottom:22px">${SPARK(34)}</div><div style="font-size:24px;font-weight:600;line-height:1.35;color:#2D2D2D">Summarising December 1 to December 15…</div>${[236,154,186].map(w=>`<div class="sk" style="width:${w}px;height:15px;border-radius:6px;margin-top:17px;background:linear-gradient(90deg,#E0E0EA 0%,#EEEEF5 50%,#E0E0EA 100%) 0 0/300px 100%"></div>`).join('')}`,b);
+  const done=el('div','abs','left:0;right:0;top:96px',null,b);
+  const sec=(chip,top,items)=>{const g=el('div','abs',`left:0;right:0;top:${top}px`,null,done);
+    el('div','abs','left:31px;top:30px;width:2px;bottom:-10px;background:#E6E6EE',null,g);
+    el('div','abs','left:24px;top:22px;width:16px;height:16px;border-radius:50%;background:#3F906D',null,g);
+    el('div','abs','left:56px;top:6px;padding:9px 14px;border-radius:6px;background:#EAF3EF;color:#3F906D;font-size:20px',chip,g);
+    let y=74;return [g,...items.map(([h,d,r])=>{const it=el('div','abs',`left:56px;right:22px;top:${y}px`,`<div style="font-size:21px;font-weight:600;color:#2D2D2D;line-height:1.3">${h}</div><div style="font-size:19px;color:#7A7A7A;line-height:1.45;margin-top:4px">${d}</div><div style="font-size:18px;color:#0B95D9;margin-top:4px">${r}</div>`,g);y+=176;return it})]};
+  const s1=sec('This week (8 Dec - 15 Dec)',0,[['PO-2291 shipment delayed by 2 days','Anil reported the delay and asked for a tracking link. Logistics escalated.','[1] [2] [3]'],['Tracking shared, parcel delivered','Karan shared tracking. Anil confirmed delivery and thanked the team.','[4] [5]']]);
+  const s2=sec('Last week (1 Dec - 7 Dec)',440,[['GST invoice corrected','Invoice reissued with the right GST number within a day.','[6] [7]']]);
+  const btn=el('div','abs','left:96px;top:740px;padding:13px 20px;border:1px solid #DADADA;border-radius:6px;font-size:20px;color:#2D2D2D;background:#fff',`Load previous week’s summary`,done);
+  return {P,load,done,items:[s1[0],s1[1],s1[2],s2[0],s2[1],btn],sk:[...load.querySelectorAll('.sk')],x:n.querySelector('.px')}}
+
+const WAICON=s=>`<img src="assets/wa_logo.svg" style="width:${s}px;height:${s}px;flex:none;display:inline-block;vertical-align:middle">`;
+function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px`,null,parent);
+  // chrome = the supplied wa_screen_01.svg with only its name, picture and messages removed
+  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;background:url(assets/wa_chrome.svg) 0 0/497px 938px;color:#000;font-family:Inter,"Noto Color Emoji",sans-serif`,null,f);
+  el('img','abs','left:59px;top:27.5px;width:48px;height:48px;border-radius:24px',null,n).src=o.logo;
+  el('div','abs','left:115px;top:26px;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:500;line-height:26px;letter-spacing:-.01em;white-space:nowrap',`${o.name}<img src="assets/wa_badge.svg" style="width:24px;height:24px;margin-top:4px">`,n);
+  const bg=el('div','abs','left:3px;top:92px;width:491px;height:766px;overflow:hidden',null,n);
+  return {f,n,bg}}
+const WTAIL=(side,fill)=>side==='in'?`<svg width="10.4" height="12" viewBox="9.6 139 10.4 12" style="position:absolute;left:-6.4px;top:0"><path d="M10.0485 141.049C9.29257 140.293 9.82797 139 10.8971 139H20V151L10.0485 141.049Z" fill="${fill}"/></svg>`:`<svg width="10.9" height="12" viewBox="477.98 383.36 10.9 12" style="position:absolute;right:-6.9px;top:0"><path d="M487.932 385.408C488.688 384.652 488.152 383.359 487.083 383.359H477.98V395.359L487.932 385.408Z" fill="${fill}"/></svg>`;
+function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E7FFD9';
+  return el('div','abs',`${side==='in'?'left:13px':'right:12px'};top:${top}px;max-width:${o.w||350}px;background:${fill};border-radius:8px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:8px 10px 6px;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15));${o.style||''}`,
+   `${html}<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>${WTAIL(side,fill)}`,parent)}
+const viewTag=(parent,cx,top,icon,txt)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,txt,parent);
+// ===== Story: AI-powered travel quotations for Thailand & Vietnam =====
+const CUST='Rahul Mehta',BRAND='Wanderlane Holidays',DP='assets/wander_dp.png',QID='Q-27104',ZTK='#61842';
+const glowBg=(r,cols)=>cols.map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle,${c} 0%,transparent 68%)`,null,r));
+const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.3+i*1.3)*40}px) scale(${1+.08*Math.sin(t*.5+i)})`});
+const tick=(s=22,c=G)=>`<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',s*.62,'#fff',3)}</span>`;
+const cardHd=(icon,title,sub,right='')=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:16px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div>${right}</div>`;
+const MAIL=(s,c='#5F6B7A',w=1.8)=>ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',s,c,w);
+const ZMARK=(s,c='#03363D')=>`<svg width="${s}" height="${(s*153.37/202.36).toFixed(1)}" viewBox="80.34 0 202.36 153.37" style="flex:none" fill="${c}"><path d="M173.82 40.5v112.86H80.34L173.82 40.5zm0-40.5a46.74 46.74 0 1 1-93.48 0h93.48zm15.4 153.37a46.74 46.74 0 0 1 93.48 0h-93.48zm0-40.5V0h93.5l-93.5 112.86z"/></svg>`;
+const iconBox=(html,bg)=>`<span style="width:44px;height:44px;border-radius:11px;background:${bg};display:flex;align-items:center;justify-content:center;flex:none">${html}</span>`;
+const vlabel=(parent,cx,top,a,b)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,`${a} <span style="color:#8E948F;font-weight:500">· ${b}</span>`,parent);
+const STAT=(c,s)=>`<span style="display:inline-flex;align-items:center;gap:6px;color:${c};font-weight:600;font-size:${s||16}px">`;
+const DTM=s=>`<span style="width:${s*1.55}px;height:${s}px;overflow:hidden;display:block;flex:none"><img src="assets/dt_logo.svg" style="height:${s}px;display:block"></span>`;
+const thumb=(src,w,h,r=10)=>`<img src="assets/${src}" style="width:${w}px;height:${h}px;object-fit:cover;border-radius:${r}px;display:block;flex:none">`;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const P_={hotel:'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01M8 13h.01M16 13h.01"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8.2 5 2 5 5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',route:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/>',rule:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.5"/><circle cx="14" cy="18" r="2.5"/>'};
+// stack chat bubbles top-down with an even gap (only the ones already on screen)
+function stack(list,top,gap=16){let y=top;list.forEach(b=>{b.style.top=y+'px';y+=b.offsetHeight+gap})}
+const BTN=(txt,ico)=>`<div style="border-top:1px solid rgba(0,0,0,.12);height:40px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0096DE;font-weight:500">${ic(ico||'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',18,'#0096DE',2)}${txt}</div>`;
+const C1=`Hi! Planning a family holiday to Thailand 🇹🇭 2 nights in Bangkok, then 2 nights in Pattaya. 2 adults + 1 child (8 yrs). 4-star hotels, please.`;
+const A1=`Sounds wonderful, Rahul! Let me put your itinerary together ✈️`;
+const A2=`Just one more detail: which dates would you like to travel? 🗓️`;
+const C2=`12 to 16 January`;
+
+// ===== 0 · The challenge: planning multi-destination trips =====
+const DEST=[['bangkok.jpg','Bangkok','Thailand',.5],['pattaya.jpg','Pattaya','Thailand',.85],['halong.jpg','Ha Long Bay','Vietnam',1.2]];
+const NEEDS=[['Hotel preferences',P_.hotel,4.1],['Travel dates',P_.cal,5.2],['Group size',P_.users,6.1],['Destination requirements',P_.pin,7.1]];
+const MANUAL=[['Coordinate details over calls and email',P_.phone,11.0],['Check supplier pricing one by one',P_.hotel,12.6],['Calculate totals by hand',P_.sheet,14.1]];
+scene(0,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1350,520,1300,'rgba(229,72,77,.2)'],[300,980,1100,'rgba(214,92,60,.11)'],[1700,40,900,'rgba(232,163,61,.12)']]);
+  header(r);
+  sc.L=lowerThird(r,RED,'The challenge',['Multi-destination trips<br>have many details.','Quotations are<br>built by hand.']);
+  sc.L.lt.style.top='420px';sc.L.ts.forEach(x=>x.style.color='#1C1F1D');
+  sc.ph=DEST.map(([src,a,b],i)=>el('div','card',`left:${1000+i*286}px;top:150px;width:268px;height:270px;overflow:hidden`,`${thumb(src,268,196,0)}<div style="padding:13px 18px"><div style="font-size:20px;font-weight:700">${a}</div><div style="font-size:16px;color:#8E948F;margin-top:2px">${b}</div></div>`,r));
+  sc.nd=NEEDS.map(([n,d],i)=>el('div','card',`left:${1000+(i%2)*430}px;top:${450+((i/2)|0)*84}px;width:410px;height:70px;padding:0 20px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600`,`${iconBox(ic(d,24,'#B4690E',1.8),'#FDF1E2')}${n}<span style="margin-left:auto;width:10px;height:10px;border-radius:50%;background:${AMB}"></span>`,r));
+  sc.mc=el('div','card','left:1000px;top:640px;width:840px;height:270px;overflow:hidden',
+   `${cardHd(iconBox(ic(P_.sheet,24,'#5F6B7A'),'#EEF1F4'),'Preparing a quotation today','Every step done manually',`<span class="pill" style="margin-left:auto;background:#FDECEC;color:${RED};font-size:16px;padding:7px 14px">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',16,RED,2)} Time-consuming</span>`)}
+    ${MANUAL.map(([s,d])=>`<div class="mr" style="display:flex;align-items:center;gap:14px;height:62px;padding:0 24px;border-bottom:1px solid #F1EFEA;font-size:19px;font-weight:600">${ic(d,22,'#8E948F')}<span style="flex:1">${s}</span><span class="pill" style="background:#F1EFEA;color:#6F756F;font-size:14px">Manual</span></div>`).join('')}`,r);
+},(sc,t)=>{glowUp(sc.glow,t);ltUpdate(sc.L,t,[.3,8.7],B[1]-B[0]);
+  sc.ph.forEach((c,i)=>{ap(c,t,DEST[i][3],.6,30,.96);c.querySelector('img').style.transform=`scale(${1.08-.06*eo(p(t,DEST[i][3],8))})`});
+  sc.nd.forEach((c,i)=>ap(c,t,NEEDS[i][2],.5,24,.96));
+  ap(sc.mc,t,8.7,.6,40,.96);sc.mc.querySelectorAll('.mr').forEach((x,i)=>{ap(x,t,MANUAL[i][2],.45,12,1);x.style.background=t>MANUAL[i][2]&&t<MANUAL[i][2]+1.4?'rgba(229,72,77,.05)':'transparent'})});
+
+// ===== 1 · Share travel requirements on WhatsApp =====
+const AGT=[['Customers share plans in their own words',2.0],['A complete quotation, automatically',4.7],['Just like chatting with a travel consultant',12.2]];
+scene(1,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:BRAND,logo:DP});vlabel(r,774,96,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
+  sc.c1=waB(sc.in,'out',C1,'11.02 AM',47,{w:330});sc.ty=waB(sc.in,'in',`<span class="dots" style="display:inline-flex;gap:5px;padding:4px 2px">${[0,1,2].map(()=>'<i style="display:block;width:8px;height:8px;border-radius:50%;background:#8696A0"></i>').join('')}</span>`,'',0,{w:80});sc.ty.lastElementChild.previousElementSibling.remove();
+  sc.a1=waB(sc.in,'in',A1,'11.02 AM',0,{w:330});
+  sc.cd=el('div','card','left:1110px;top:250px;width:730px;height:420px;overflow:hidden',
+   `${cardHd(GAV(44),'DoubleTick AI Agent',`On ${BRAND}' WhatsApp number`)}
+    <div style="padding:16px 28px">${AGT.map(([s])=>`<div class="ag" style="display:flex;align-items:center;gap:16px;height:72px;border-bottom:1px solid #F1EFEA;font-size:21px;font-weight:600">${tick(28,TG)}${s}</div>`).join('')}
+     <div class="nf" style="margin-top:26px;display:flex;align-items:center;gap:12px;font-size:18px;color:#6F756F">${ic('<path d="M4 6h16M4 12h10M4 18h6"/>',22,'#8E948F')}No forms · no calls · a natural conversation</div></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,1,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.cd,t,.6,.6,40,.96);
+  ap(sc.c1,t,1.7,.45,14,.97);const ty=t>3.4&&t<6.5;sc.ty.style.display=ty?'block':'none';sc.ty.querySelectorAll('.dots i').forEach((d,i)=>d.style.opacity=.35+.65*Math.pow(.5+.5*Math.sin(t*7-i*1.1),2));
+  stack([sc.c1,ty?sc.ty:sc.a1],47);sc.ty.style.opacity=eo(p(t,3.4,.3));ap(sc.a1,t,6.6,.45,14,.97);
+  sc.cd.querySelectorAll('.ag').forEach((x,i)=>ap(x,t,AGT[i][1],.45,12,1));ap(sc.cd.querySelector('.nf'),t,10.9,.45,12,1)});
+
+// ===== 2 · AI understands every requirement, asks for what is missing =====
+const REQ=[['Destination 1','Bangkok · 2 nights','bangkok.jpg',1.8],['Destination 2','Pattaya · 2 nights','pattaya.jpg',3.7],['Hotel category','4-star',null,4.6],['Travellers','2 adults · 1 child (8 yrs)',null,6.6],['Travel dates','12–16 Jan 2027',null,8.2]];
+scene(2,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:BRAND,logo:DP});vlabel(r,774,96,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
+  sc.c1=waB(sc.in,'out',C1,'11.02 AM',47,{w:330});sc.a1=waB(sc.in,'in',A1,'11.02 AM',0,{w:330});
+  sc.a2=waB(sc.in,'in',A2,'11.03 AM',0,{w:330});sc.c2=waB(sc.in,'out',C2,'11.04 AM',0,{w:250});
+  sc.cd=el('div','card','left:1110px;top:170px;width:730px;height:640px;overflow:hidden',
+   `${cardHd(GAV(44),'Trip requirements','Captured by the AI Agent from the chat',`<span class="cnt pill" style="margin-left:auto;background:#F1EFEA;color:#6F756F;font-size:16px;padding:7px 14px"><span><span class="cn">0</span>/5 captured</span></span>`)}
+    <div style="padding:8px 28px">${REQ.map(([a,b,img],i)=>`<div class="rq" style="display:flex;align-items:center;gap:16px;height:88px;border-bottom:1px solid #F1EFEA">${img?thumb(img,64,48,8):iconBox(ic([P_.hotel,P_.users,P_.cal][i-2],24,TG,1.8),'#E8F6EE')}<div style="flex:1"><div style="font-size:16px;color:#8E948F">${a}</div><div class="rv" style="font-size:21px;font-weight:700;margin-top:2px">${b}</div></div><span class="rs">${tick(26,TG)}</span></div>`).join('')}
+    <div class="dn" style="margin-top:22px;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#3C403D;opacity:0">${tick(26,TG)} Itinerary complete · ready to price</div></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,2,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.cd,t,.5,.6,40,.96);
+  const vis=[sc.c1,sc.a1];if(t>11.6)vis.push(sc.a2);if(t>13.8)vis.push(sc.c2);[sc.a2,sc.c2].forEach(b=>b.style.display=vis.includes(b)?'block':'none');stack(vis,47);
+  ap(sc.a2,t,11.6,.45,14,.97);ap(sc.c2,t,13.8,.45,14,.97);
+  const rows=[...sc.cd.querySelectorAll('.rq')];let n=0;
+  rows.forEach((x,i)=>{const miss=i===4&&t<14.4;const on=t>REQ[i][3];ap(x,t,REQ[i][3],.45,12,1);const v=x.querySelector('.rv'),s=x.querySelector('.rs');
+    if(i===4){v.innerHTML=miss?`<span style="color:${RED}">Missing</span>`:REQ[4][1];s.innerHTML=miss?`<span class="pill" style="background:#FDECEC;color:${RED};font-size:14px">Ask customer</span>`:tick(26,TG);x.style.background=miss&&t>10.9?`rgba(229,72,77,${.05+.03*Math.sin(t*5)})`:(t>14.4&&t<15.6?'rgba(31,168,85,.06)':'transparent')}
+    if(on&&!miss)n++;s.style.opacity=on?1:0;if(!miss)s.style.transform=`scale(${lerp(.4,1,back(p(t,i===4?14.4:REQ[i][3]+.2,.4)))})`});
+  sc.cd.querySelector('.cn').textContent=n;const full=n===5;const cnt=sc.cd.querySelector('.cnt');cnt.style.background=full?'#E8F6EE':'#F1EFEA';cnt.style.color=full?TG:'#6F756F';
+  ap(sc.cd.querySelector('.dn'),t,15.0,.45,12,1)});
+
+// ===== 3 · Supplier pricing and quotation building =====
+const SUP=[['sup_hotel.png','Hotel supplier','Bangkok · 4-star · 2 nights',18400,2.9],['sup_hotel.png','Hotel supplier','Pattaya · 4-star · 2 nights',15600,3.4],['sup_transfer.png','Transfer supplier','Airport + Bangkok → Pattaya',6200,3.9],['sup_tour.png','Tour supplier','City tour · Coral Island trip',9800,4.4]];
+scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.hd=el('div','abs','left:520px;top:150px;font-size:20px;font-weight:600;color:#3C403D;display:flex;align-items:center;gap:10px',`${ic(P_.route,22,TG,2)} Component-level pricing from suppliers`,r);
+  sc.sp=SUP.map(([img,a,b],i)=>el('div','card',`left:520px;top:${200+i*150}px;width:560px;height:128px;padding:0 24px;display:flex;align-items:center;gap:18px`,`<img src="assets/${img}" style="width:64px;height:64px;border-radius:14px;flex:none"><div style="flex:1"><div style="font-size:16px;color:#8E948F">${a}</div><div style="font-size:20px;font-weight:700;margin-top:3px">${b}</div></div><div class="pr" style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums">₹0</div>`,r));
+  sc.ar=SUP.map((_,i)=>el('div','abs',`left:1080px;top:${262+i*150}px;width:100px;height:4px`,`<div style="position:absolute;inset:0;background-image:linear-gradient(90deg,${TG} 50%,transparent 0);background-size:12px 4px;opacity:.45"></div><i class="pk" style="position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:${TG};opacity:0"></i>`,r));
+  sc.qb=el('div','card','left:1180px;top:170px;width:660px;height:590px;overflow:hidden',
+   `<div style="position:relative;height:170px;overflow:hidden">${thumb('hotel.jpg',660,170,0)}<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 24px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff"><div style="font-size:15px;opacity:.85">Quotation ${QID} · draft</div><div style="font-size:24px;font-weight:700">Thailand family holiday · 4 nights</div></div></div>
+    <div style="padding:10px 26px">${SUP.map(([,,b,v])=>`<div class="ql" style="display:flex;align-items:center;gap:12px;height:64px;border-bottom:1px solid #F1EFEA;font-size:19px">${tick(22,TG)}<span style="flex:1">${b}</span><b style="font-variant-numeric:tabular-nums">${inr(v)}</b></div>`).join('')}
+     <div style="display:flex;align-items:center;height:76px;font-size:21px;font-weight:700"><span style="flex:1">Net cost</span><span class="nt" style="font-size:30px;font-variant-numeric:tabular-nums">₹0</span></div>
+     <div class="bt" style="display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#3C403D;opacity:0">${tick(24,TG)} Customised quotation built automatically</div></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,3,t);ap(sc.hd,t,.3,.45,12,1);ap(sc.qb,t,.6,.6,40,.96);
+  let net=0;sc.sp.forEach((c,i)=>{const s=SUP[i];ap(c,t,s[4],.5,24,.96);c.querySelector('.pr').textContent=inr(s[3]*eio(p(t,s[4]+.3,.8)));
+    const a=sc.ar[i];a.style.opacity=eo(p(t,s[4]+.4,.3));const pp=p(t,5.5+i*.5,.6),pk=a.querySelector('.pk');pk.style.opacity=pp>0&&pp<1?1:0;pk.style.left=(pp*88)+'px';
+    const ql=sc.qb.querySelectorAll('.ql')[i];ap(ql,t,6.0+i*.5,.4,10,1);if(t>6.0+i*.5)net+=s[3]*eo(p(t,6.0+i*.5,.4))});
+  sc.qb.querySelector('.nt').textContent=inr(net);sc.qb.querySelector('.nt').style.color=t>8.6?TG:'#1C1F1D';ap(sc.qb.querySelector('.bt'),t,9.4,.45,12,1)});
+
+// ===== 4 · Destination-based margin rules =====
+const RULES=[['Thailand','Bangkok · Pattaya · Phuket','pattaya.jpg','2%',5.4],['Vietnam','Hanoi · Ha Long Bay · Da Nang','halong.jpg','3%',7.7]];
+scene(4,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.rl=el('div','card','left:520px;top:170px;width:600px;height:410px;overflow:hidden',
+   `${cardHd(iconBox(ic(P_.rule,24,TG,1.9),'#E8F6EE'),'Pricing rules','Margin by destination · auto-applied')}
+    <div style="padding:10px 26px">${RULES.map(([a,b,img,m])=>`<div class="ru" style="display:flex;align-items:center;gap:16px;height:110px;border-bottom:1px solid #F1EFEA;border-radius:12px;padding:0 10px;margin:0 -10px">${thumb(img,78,58,10)}<div style="flex:1"><div style="font-size:22px;font-weight:700">${a}</div><div style="font-size:16px;color:#8E948F;margin-top:3px">${b}</div></div><div class="mg" style="font-size:30px;font-weight:800;color:${TG}">${m}</div><span style="width:44px;height:26px;border-radius:13px;background:${G};position:relative;flex:none"><i style="position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff"></i></span></div>`).join('')}
+     <div class="ap" style="margin-top:28px;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#3C403D">${ic('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',22,TG,2)}Applied to every quote, no manual math</div></div>`,r);
+  sc.q=el('div','card','left:1180px;top:170px;width:660px;height:500px;overflow:hidden',
+   `${cardHd(iconBox(ic(P_.tag,24,TG,1.9),'#E8F6EE'),`Final quotation · ${QID}`,`${CUST} · 2 adults, 1 child · 4 nights`)}
+    <div style="padding:10px 28px">
+     <div class="qr" style="display:flex;align-items:center;height:70px;border-bottom:1px solid #F1EFEA;font-size:20px"><span style="flex:1;color:#6F756F">Net supplier cost</span><b style="font-variant-numeric:tabular-nums">₹50,000</b></div>
+     <div class="qr" style="display:flex;align-items:center;height:70px;border-bottom:1px solid #F1EFEA;font-size:20px"><span style="flex:1;color:#6F756F">Destination</span><b style="display:flex;align-items:center;gap:10px">${thumb('bangkok.jpg',40,30,6)}Thailand</b></div>
+     <div class="qr" style="display:flex;align-items:center;height:70px;border-bottom:1px solid #F1EFEA;font-size:20px"><span style="flex:1;color:#6F756F">Destination margin <span class="pill" style="background:#E8F6EE;color:${TG};font-size:15px;margin-left:8px">2% · Thailand rule</span></span><b style="font-variant-numeric:tabular-nums;color:${TG}">+<span class="mv">₹0</span></b></div>
+     <div class="qf" style="display:flex;align-items:center;height:110px;font-size:24px;font-weight:700"><span style="flex:1">Final quotation</span><span class="fv" style="font-size:44px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums">₹50,000</span></div>
+     <div class="cs" style="opacity:0"><span class="pill" style="background:#E8F6EE;color:${TG};font-size:18px;padding:9px 16px;border:1px solid rgba(31,168,85,.25)">${tick(20)} Consistent pricing on every quotation</span></div></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.rl,t,.3,.6,40,.96);ap(sc.q,t,.7,.6,40,.96);
+  sc.rl.querySelectorAll('.ru').forEach((x,i)=>{ap(x,t,RULES[i][4]-1.4,.45,12,1);pop(x.querySelector('.mg'),t,RULES[i][4],.5);x.style.background=i===0&&t>8.9&&t<11.2?'rgba(31,168,85,.07)':'transparent';x.style.outline=i===0&&t>8.9&&t<11.2?`2px solid ${TG}`:'none'});
+  ap(sc.rl.querySelector('.ap'),t,8.4,.45,12,1);
+  sc.q.querySelectorAll('.qr').forEach((x,i)=>ap(x,t,[1.2,2.7,9.2][i],.45,12,1));
+  const mk=eio(p(t,9.5,.8));sc.q.querySelector('.mv').textContent=inr(1000*mk);ap(sc.q.querySelector('.qf'),t,10.2,.45,12,1);
+  const fv=sc.q.querySelector('.fv');fv.textContent=inr(50000+1000*eio(p(t,10.4,.8)));fv.style.color=t>11.2?TG:'#1C1F1D';ap(sc.q.querySelector('.cs'),t,11.8,.45,12,1)});
+
+// ===== 5 · Quotation on WhatsApp + routing to the destination expert team =====
+function waQuote(parent,time){const b=el('div','abs',`left:13px;top:0;width:350px;background:#fff;border-radius:8px;border-top-left-radius:0;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15))`,
+  `<div style="padding:3px 3px 0">${thumb('hotel.jpg',344,150,6)}</div><div style="padding:7px 10px 6px"><div style="font-weight:600">Your Thailand holiday · ${QID}</div>
+   <div style="margin-top:4px">🏙️ Bangkok · 2 nights · 4★<br>🏖️ Pattaya · 2 nights · 4★<br>🚐 Transfers + 2 tours included<br>👨‍👩‍👦 2 adults, 1 child · 12–16 Jan</div>
+   <div style="margin-top:6px;font-weight:600">Total: ₹51,000</div><div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;line-height:15px">${time}</div></div>
+   <div class="bt1">${BTN('Confirm booking')}</div><div class="bt2">${BTN('Talk to an expert')}</div>${WTAIL('in','#fff')}`,parent);return b}
+const TEAMS=[['Thailand experts','Bangkok · Pattaya · Phuket','pattaya.jpg'],['Vietnam experts','Hanoi · Ha Long Bay · Da Nang','halong.jpg']];
+scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:BRAND,logo:DP});vlabel(r,774,96,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);
+  sc.c2=waB(sc.in,'out',C2,'11.04 AM',47,{w:250});sc.qt=waQuote(sc.in,'11.05 AM');
+  sc.c3=waB(sc.in,'out',`<div style="background:rgba(0,0,0,.05);border-left:4px solid #06CF9C;border-radius:6px;padding:5px 8px;margin:-2px -4px 6px;font-size:14px;line-height:19px"><div style="color:#06CF9C;font-weight:600">${BRAND}</div><div style="color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px">Your Thailand holiday · ${QID}</div></div>Confirm booking`,'11.06 AM',0,{w:260});
+  sc.a4=waB(sc.in,'in','Thank you! Connecting you with our Thailand expert team 🌴','11.06 AM',0,{w:330});
+  sc.tap=el('div','abs','left:0;top:0;width:64px;height:64px;border-radius:50%;background:rgba(0,150,222,.25);opacity:0',null,sc.in);
+  sc.rc=el('div','card','left:1110px;top:170px;width:730px;height:660px;overflow:hidden',
+   `${cardHd(iconBox(ic(P_.route,24,TG,1.9),'#E8F6EE'),'Lead routing','To the relevant destination expert team')}
+    <div style="padding:14px 28px">
+     <div class="ls" style="display:flex;align-items:center;gap:12px;height:60px;font-size:19px"><span style="color:#6F756F">Lead</span><b>${CUST}</b><span class="lp pill" style="margin-left:auto;background:#F1EFEA;color:#6F756F;font-size:16px;padding:7px 14px">Quotation sent</span></div>
+     ${TEAMS.map(([a,b,img])=>`<div class="tm" style="display:flex;align-items:center;gap:16px;height:100px;border-radius:14px;border:2px solid #EEECE7;padding:0 18px;margin-top:14px">${thumb(img,72,54,8)}<div style="flex:1"><div style="font-size:21px;font-weight:700">${a}</div><div style="font-size:16px;color:#8E948F;margin-top:3px">${b}</div></div><span class="as pill" style="background:${TG};color:#fff;font-size:15px;opacity:0">Assigned</span></div>`).join('')}
+     <div class="zw" style="margin-top:22px;border-radius:14px;background:#F7F5F1;padding:16px 18px;display:flex;align-items:center;gap:14px;font-size:17px;color:#3C403D;opacity:0">${iconBox(ZMARK(26),'#E9F1F2')}<div><div style="font-weight:700">Zendesk webhook · ticket ${ZTK}</div><div style="color:#8E948F;margin-top:2px">Assigned to Thailand experts · chat history attached</div></div></div></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.rc,t,.5,.6,40,.96);
+  const vis=[sc.c2,sc.qt];if(t>6.7)vis.push(sc.c3);if(t>9.6)vis.push(sc.a4);[sc.c3,sc.a4].forEach(b=>b.style.display=vis.includes(b)?'block':'none');stack(vis,47);
+  ap(sc.qt,t,1.0,.55,20,.97);sc.qt.style.outline=t>2.0&&t<4.2?`2px solid rgba(31,168,85,${.45+.3*Math.sin(t*6)})`:'none';sc.qt.style.outlineOffset='3px';
+  const b1=sc.qt.querySelector('.bt1');b1.style.background=t>6.0&&t<6.7?'rgba(0,150,222,.08)':'transparent';
+  const tk=p(t,6.0,.6);sc.tap.style.left=(175-32)+'px';sc.tap.style.top=(sc.qt.offsetTop+b1.offsetTop+20-32)+'px';sc.tap.style.opacity=tk>0&&tk<1?(1-tk):0;sc.tap.style.transform=`scale(${lerp(.3,1.4,tk)})`;
+  ap(sc.c3,t,6.7,.4,12,.97);ap(sc.a4,t,9.6,.4,12,.97);
+  ap(sc.rc.querySelector('.ls'),t,.9,.4,10,1);const lp=sc.rc.querySelector('.lp');const rdy=t>6.9;lp.textContent=rdy?'Ready to confirm':'Quotation sent';lp.style.background=rdy?'#E8F6EE':'#F1EFEA';lp.style.color=rdy?TG:'#6F756F';
+  sc.rc.querySelectorAll('.tm').forEach((x,i)=>{ap(x,t,1.6+i*.35,.45,12,1);const on=i===0&&t>9.9;x.style.borderColor=on?TG:'#EEECE7';x.style.background=on?'#F2FAF5':'#fff';x.style.opacity=t>9.9&&i===1?.45:x.style.opacity;pop(x.querySelector('.as'),t,i===0?10.1:99,.4)});
+  ap(sc.rc.querySelector('.zw'),t,10.8,.45,12,1)});
+
+// ===== 6 · Closing: Zendesk webhooks + DoubleTick AI Agents =====
+const PIL=[['Customer conversations','On WhatsApp, with the AI Agent',4.6],['Automated quotations','Supplier pricing + margin rules',6.4],['Destination experts','Leads routed to the right team',7.8]];
+scene(6,(r,sc)=>{el('div','stage','',null,r);header(r);
+  sc.h=el('div','abs','left:0;right:0;top:200px;text-align:center;font-size:60px;font-weight:800;letter-spacing:-.025em;line-height:1.12',`Powered by Zendesk webhooks<br><span class="g">and DoubleTick AI Agents.</span>`,r);
+  sc.lk=el('div','abs','left:0;right:0;top:395px;display:flex;justify-content:center;align-items:center;gap:22px',`<span class="pill" style="background:#fff;border:1px solid rgba(19,19,22,.16);font-size:19px;padding:10px 18px;color:#3C403D">${ZMARK(24)} Zendesk</span><span style="color:${TG};font-size:24px">+</span><span class="pill" style="background:#fff;border:1px solid rgba(19,19,22,.16);font-size:19px;padding:10px 18px;color:#3C403D">${DTM(16)} DoubleTick</span><span style="color:${TG};font-size:24px">+</span><span class="pill" style="background:#fff;border:1px solid rgba(19,19,22,.16);font-size:19px;padding:10px 18px;color:#3C403D">${WAICON(22)} WhatsApp</span>`,r);
+  sc.pl=PIL.map(([a,b],i)=>el('div','card',`left:${300+i*450}px;top:510px;width:420px;height:200px;padding:30px`,`<div style="width:54px;height:54px;border-radius:14px;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${[WAICON(32),ic(P_.tag,28,TG,1.9),ic(P_.users,28,TG,1.9)][i]}</div><div style="font-size:26px;font-weight:700;margin-top:20px">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:6px">${b}</div>`,r));
+  sc.rv=el('div','abs','left:0;right:0;top:760px;display:flex;justify-content:center',`<span class="pill" style="background:#E8F6EE;color:${TG};font-size:21px;padding:12px 22px;border:1px solid rgba(31,168,85,.25)">${ic('<path d="M4 17l6-6 4 4 7-7M15 8h6v6"/>',22,TG,2.2)} Travel enquiries into revenue opportunities</span>`,r);
+  sc.ek=el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,r);
+  sc.lg=el('div','abs','left:0;right:0;top:250px;display:flex;justify-content:center',LOGOC(76),sc.ek);
+  sc.ln=['From travel enquiry to instant quotation.','AI-powered conversations.','Automated pricing.','More bookings.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${410+i*80+(i?24:0)}px;text-align:center;font-size:${i?54:60}px;font-weight:700;letter-spacing:-.02em;color:${i==0?IG:'#1C1F1D'}`,x,sc.ek));
+},(sc,t)=>{ap(sc.h,t,.2,.7,30,.97);ap(sc.lk,t,1.4,.5,16,.97);
+  sc.pl.forEach((c,i)=>ap(c,t,PIL[i][2],.55,40,.95));ap(sc.rv,t,9.5,.5,16,.97);
+  const ek=eio(p(t,12.3,.7));sc.ek.style.opacity=ek;sc.ek.style.display=ek>0?'block':'none';
+  ap(sc.lg,t,12.6,.7,20,.96);sc.ln.forEach((x,i)=>ap(x,t,13.1+i*.45,.6,30,.97))});
+
+// ---------- master ----------
+const GCELLS=[...document.querySelectorAll('.gav i')];
+// subtitles: one line, ≤8 words, on a translucent black box
+const SUB=el('div','abs','left:50%;bottom:60px;z-index:100;white-space:nowrap;font-size:22px;font-weight:500;line-height:30px;color:#fff;background:rgba(0,0,0,.5);padding:5px 14px;border-radius:6px;transform:translateX(-50%)',null,root);
+// ===== Intro title card (plays before scene 0; everything else is offset by INTRO) =====
+const INTRO=window.__INTRO||0;
+const IN=el('div','scene','',null,root);
+el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,IN);
+const INk=el('div','abs','inset:0',null,IN);
+el('div','abs','left:0;right:0;top:330px;display:flex;justify-content:center',LOGOC(76),INk);
+el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:84px;color:#1C1F1D',`From a WhatsApp travel enquiry<br>to an instant quotation via <span style="color:${IG}">AI Agents</span>`,INk);
+// new voiceover timeline: scene i runs NB[i]..NB[i+1]; its animation clock is mapped piecewise onto the original authored timing
+const NB=window.__NB||B, SMAP=window.__SM||[];
+function smap(i,x){const a=SMAP[i];if(!a)return x;for(let k=1;k<a.length;k++){const [n0,o0]=a[k-1],[n1,o1]=a[k];if(x<=n1||k===a.length-1)return o0+(x-n0)*(o1-o0)/(n1-n0)}return x}
+window.render=async function(T0){
+  const T=T0-INTRO;
+  IN.style.display=T<0?'block':'none';
+  if(T<0){const lt=T0,o=eio(p(lt,INTRO-.45,.45));IN.style.opacity=1-o;IN.style.filter=o>0?`blur(${o*10}px)`:'none';INk.style.transform=`scale(${lerp(1,1.025,lt/INTRO)*(1+o*.04)})`;}
+  let jobs=[];
+  S.forEach((sc,i)=>{const st=NB[i],dur=NB[i+1]-st,lt=T-st;const vis=T>=0&&lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
+    const ti=(i===0&&!INTRO)?1:eo5(p(lt,0,.6)),to=i===S.length-1?0:eio(p(lt,dur-.45,.45));
+    sc.root.style.opacity=Math.min(ti,1-to);sc.root.style.transform=`scale(${lerp(1.035,1,ti)*(1+to*.04)})`;sc.root.style.filter=(ti<1||to>0)?`blur(${(1-ti)*10+to*10}px)`:'none';
+    jobs.push(sc.update(sc,smap(i,lt)))});
+  const cp=(window.__CAP||[]).find(c=>T>=c[0]&&T<c[1]);SUB.style.display=cp?'block':'none';if(cp&&SUB.textContent!==cp[2])SUB.textContent=cp[2];
+  // AI agent avatar: a blue grid that ripples diagonally
+  GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
+  await Promise.all(jobs);
+};
+window.__ready=Promise.all([document.fonts.load('600 20px Geist'),document.fonts.load('400 20px Geist'),document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>window.render(0)).then(()=>true);
+</script></body></html>
