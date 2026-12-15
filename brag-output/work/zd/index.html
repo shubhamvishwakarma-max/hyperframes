@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(assets/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-family:Geist,"Noto Color Emoji",sans-serif;color:#1C1F1D;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#root{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity,filter}
+.stage{position:absolute;inset:0;background:radial-gradient(1200px 800px at 55% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.trk{position:absolute;left:64px;top:300px;width:400px}
+.st{position:absolute;left:0;display:flex;gap:18px;align-items:flex-start}
+.dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.stt{font-size:22px;font-weight:600;line-height:1.2;margin-top:2px}
+.sts{font-size:17px;margin-top:4px;color:#8E948F}
+.lbl{font-size:15px;font-weight:700;letter-spacing:.16em;color:#6F756F;text-transform:uppercase}
+.g{color:#007A5A}
+.card{position:absolute;background:#fff;border-radius:20px;border:1px solid rgba(19,19,22,.16)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.lt{position:absolute;left:64px;top:690px;width:1000px}
+.eb{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.eb i{display:block;width:6px;height:28px;border-radius:2px}
+.tt{font-size:70px;font-weight:800;letter-spacing:-.025em;line-height:1.06;color:#fff;margin-top:14px}
+
+/* ---------- iPhone + real WhatsApp (iOS, light) ---------- */
+.phone{position:absolute;width:420px;height:860px;border-radius:64px;background:#101010;padding:13px;border:1px solid rgba(19,19,22,.2)}
+.scr{position:absolute;inset:13px;border-radius:52px;overflow:hidden;background:#fff}
+.isl{position:absolute;left:50%;top:24px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000;z-index:6}
+.sb{position:absolute;left:0;right:0;top:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:12px 34px 0 44px;font-weight:600;font-size:16px;z-index:5;color:#000;background:#F6F6F6}
+.wah{position:absolute;left:0;right:0;top:54px;height:62px;display:flex;align-items:center;gap:9px;padding:0 12px 0 6px;z-index:4;background:#F6F6F6;border-bottom:1px solid rgba(19,19,22,.12);color:#000}
+.wah .av{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wabg{position:absolute;left:0;right:0;top:116px;bottom:84px;overflow:hidden;background:#EFE9E0 url(assets/doodle.png) 0 0/850px 824px}
+.wain{position:absolute;left:0;right:0;bottom:0;height:84px;background:#F6F6F6;border-top:1px solid rgba(19,19,22,.12);display:flex;align-items:flex-start;gap:12px;padding:9px 12px 0;z-index:4}
+.wain .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
+.wb{position:absolute;max-width:290px;padding:6px 9px 7px 9px;border-radius:8px;font-size:15.5px;line-height:20px;color:#111B21;border:1px solid rgba(19,19,22,.12)}
+.wb.in{background:#fff;border-top-left-radius:0}
+.wb.out{background:#D9FDD3;border-top-right-radius:0}
+.wb .wn{font-size:13px;font-weight:600;line-height:18px}
+.wb .wt{float:right;font-size:11px;color:#667781;margin:7px 0 -5px 10px;line-height:14px;display:flex;align-items:center;gap:3px}
+.wdate{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:4px 12px;font-size:12.5px;color:#54656F;font-weight:500}
+
+/* ---------- DoubleTick web inbox (built at the reference's 1758x1176 px, then scaled) ---------- */
+.dtw{position:absolute;left:0;top:0;width:1758px;height:1176px;background:#fff;border-radius:18px;overflow:hidden;border:2px solid rgba(19,19,22,.16);transform-origin:0 0;color:#2D2D2D}
+.dside{position:absolute;left:0;top:73px;width:290px;bottom:0;border-right:1px solid #ECECEC}
+.dsi{position:absolute;left:0;right:0;height:43px;display:flex;align-items:center;font-size:17px;color:#616161}
+.dsec{position:absolute;left:24px;right:28px;height:46px;display:flex;align-items:center;gap:12px;font-size:17px;color:#4A4A4A}
+.dsec .cv{margin-left:auto}
+.dcnt{margin-left:10px;background:#ECECEC;color:#616161;border-radius:6px;font-size:14px;padding:2px 7px;line-height:18px}
+.dlab{position:absolute;left:24px;font-size:17px;color:#616161}
+.dsel{position:absolute;left:23px;width:249px;height:48px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:16px;color:#2D2D2D}
+.dsel .cv{margin-left:auto}
+.dlist{position:absolute;left:290px;top:73px;width:386px;bottom:0;overflow:hidden}
+.drow{position:absolute;left:0;right:0;height:127px}
+.drow .ga{position:absolute;left:21px;top:0;width:50px;height:50px;border-radius:50%;background:#DDE8E2;display:flex;align-items:center;justify-content:center}
+.drow .nm{position:absolute;left:96px;top:-12px;width:228px;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:24px}
+.drow .sn{position:absolute;left:96px;top:20px;font-size:15px;color:#2D2D2D;display:flex;align-items:center;gap:8px}
+.drow .pv{position:absolute;left:96px;top:46px;width:190px;font-size:17px;color:#616161;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.drow .dt{position:absolute;right:22px;top:51px;font-size:13px;color:#7A7A7A}
+.drow .bd{position:absolute;right:21px;top:-12px;height:24px;min-width:24px;border-radius:12px;background:#3F906D;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.drow .sw{position:absolute;top:-10px}
+.drow .tg{position:absolute;left:91px;top:80px;height:32px;border-radius:16px;padding:0 12px;font-size:15px;display:flex;align-items:center}
+.dchat{position:absolute;left:676px;right:0;top:73px;bottom:0;background:#F2EEE5 url(assets/doodle.png) 0 0/1701px 1648px;overflow:hidden}
+.dhd{position:absolute;left:0;right:0;top:0;height:100px;background:#fff;border-bottom:1px solid #ECECEC;z-index:3}
+.dhd .av{position:absolute;left:16px;top:27px;width:48px;height:48px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center}
+.dhd .nm{position:absolute;left:78px;top:38px;font-size:19px;font-weight:600}
+.dhd .asg{position:absolute;left:701px;top:31px;width:191px;height:42px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:17px;gap:8px}
+.dhd .asg .cv{margin-left:auto}
+.dcomp{position:absolute;left:17px;right:96px;bottom:19px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;padding:0 22px 0 22px;gap:12px;font-size:21px;color:#9B9B9B;z-index:3}
+.dsend{position:absolute;right:22px;bottom:19px;width:58px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;justify-content:center;z-index:3}
+.db{position:absolute;min-width:250px;max-width:560px;padding:12px 16px 9px 12px;border-radius:8px;font-size:21px;line-height:30px;color:#2D2D2D;border:1px solid rgba(19,19,22,.12)}
+.db.in{left:24px;background:#fff;border-top-left-radius:0}
+.db.out{right:27px;background:#E5FFEF;border-top-right-radius:0}
+.db .dn{font-size:17px;font-weight:600;color:#2A6D50;margin-bottom:8px;line-height:22px}
+.db .dm{font-size:15px;color:#9B9B9B;text-align:right;line-height:18px;margin-top:4px;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.db .bh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#2D2D2D;margin-bottom:8px;line-height:24px}
+.dsys{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:8px 18px;font-size:16px;color:#616161;white-space:nowrap}
+.dalert{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.14);border-radius:999px;padding:11px 24px;font-size:18px;font-weight:600;color:#D92D20;display:flex;align-items:center;gap:10px;white-space:nowrap;z-index:3}
+.gav{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:1.5px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#6FB8FF 0%,#2F6BFF 55%,#1B3FD1 100%);flex:none}
+.gav i{display:block;background:#fff;border-radius:1px}
+
+/* ---------- Zendesk Agent Workspace ---------- */
+.zd{position:absolute;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(19,19,22,.16);font-family:Geist,"Noto Color Emoji",sans-serif;color:#2F3941}
+.zfl{font-size:12.5px;font-weight:600;color:#2F3941;margin-bottom:5px}
+.zfv{height:34px;border:1px solid #D8DCDE;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:14px;gap:8px;margin-bottom:14px}
+.zfv .cv{margin-left:auto}
+.zbdg{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.ztag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#E9EBED;font-size:12.5px;color:#49545C}
+</style></head>
+<body><div id="root"></div>
+<script src="timing.js"></script>
+<script src="captions.js"></script>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eo5=x=>1-Math.pow(1-clamp(x),5);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+function el(tag,cls,style,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!=null)e.innerHTML=html;(parent||document.body).appendChild(e);return e}
+function ap(n,t,a,d=.55,dy=26,s0=.97){const k=p(t,a,d);n.style.opacity=eo(k);n.style.transform=`translateY(${(1-eo5(k))*dy}px) scale(${lerp(s0,1,eo5(k))})`;return k}
+function pop(n,t,a,d=.5){const k=p(t,a,d);n.style.opacity=eo(k*1.4);n.style.transform=`scale(${lerp(.82,1,back(k))})`;return k}
+const TG='#007A5A',IG=TG,G='#1FA855',GD='#178A45',RED='#E5484D',AMB='#E8A33D',VIO='#2F6BFF',DTG='#3F906D';
+const B=window.__B, FOOT=window.__FOOT||{};
+const root=$('root');
+
+// ---------- brand + icons ----------
+const MARK=(h=34)=>`<svg height="${h}" width="${h*463/254}" viewBox="0 0 463 254"><path d="M316.168 0L200.809 112.866L228.751 140.207L344.112 27.3383L316.168 0ZM434.733 0L231.337 198.999L146.507 116.001L118.563 143.339L231.337 253.678L462.673 27.3383L434.733 0ZM27.9419 116.001L0 143.339L103.782 244.917L131.762 217.54L27.9419 116.001Z" fill="#28B379"/></svg>`;
+const LOGOFULL=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block">`;
+const LOGOC=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block;transform:translateX(${(h*2000/254*.028).toFixed(1)}px)">`;
+const ic=(d,s=20,c='currentColor',w=1.8,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block">${d}</svg>`;
+const I={
+ help:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',s,c),
+ panel:(s,c)=>ic('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9 3.5v17M15.5 9.5L13 12l2.5 2.5"/>',s,c),
+ chats:(s,c)=>ic('<path d="M20 11.5a8 8 0 1 1-3.4-6.5"/><path d="M4.2 17.5L3 21l3.6-1.1"/><circle cx="16.5" cy="15.5" r="3"/><path d="M18.7 17.7L21 20"/>',s,c),
+ chevD:(s,c)=>ic('<path d="M6 9l6 6 6-6"/>',s,c),
+ chevU:(s,c)=>ic('<path d="M6 15l6-6 6 6"/>',s,c),
+ user:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3"/>',s,c),
+ stop:(s,c,w)=>ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18 6.5l1.4-1.4"/>',s,c,w||1.8),
+ unas:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3M5.6 5.6l12.8 12.8"/>',s,c),
+ search:(s,c)=>ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',s,c),
+ check:(s,c)=>ic('<path d="M4.5 12.5l5 5L19.5 7"/>',s,c),
+ tag:(s,c)=>ic('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4"/>',s,c),
+ chkc:(s,c)=>ic('<path d="M20.5 12a8.5 8.5 0 1 1-4-7.2"/><path d="M8.5 11.5l3 3 5-5.5"/><path d="M4 20.5l1.8-3.2"/>',s,c),
+ kebab:(s,c)=>ic('<circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',s,c,2.2),
+ smile:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',s,c),
+ sum:(s,c)=>ic('<path d="M4 6h16M4 11h6.5M4 16h6.5"/><path d="M16 9.6l1.05 2.75 2.75 1.05-2.75 1.05L16 17.2l-1.05-2.75-2.75-1.05 2.75-1.05z"/><path d="M20.3 17.6l.75.75-.75.75-.75-.75z"/>',s,c,1.7),
+ wand:(s,c)=>ic('<path d="M4 20L15 9M13 7l4 4"/><path d="M18 2.5v3M16.5 4h3M20.5 8v2M19.5 9h2M9 3v2M8 4h2"/>',s,c),
+ clip:(s,c)=>ic('<path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',s,c),
+ send:(s,c)=>ic('<path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',s,c),
+ bubble:(s,c)=>ic('<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',s,c),
+ cast:(s,c)=>ic('<circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',s,c,1.6),
+ alert:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/>',s,c,2),
+ group:(s,c)=>ic('<circle cx="12" cy="8.3" r="2.6"/><circle cx="5.6" cy="10.2" r="2"/><circle cx="18.4" cy="10.2" r="2"/><path d="M7.6 18.5c0-2.6 2-4.4 4.4-4.4s4.4 1.8 4.4 4.4z"/><path d="M2.2 17.6c0-1.9 1.4-3.2 3.3-3.2.7 0 1.3.2 1.8.5M21.8 17.6c0-1.9-1.4-3.2-3.3-3.2-.7 0-1.3.2-1.8.5"/>',s,c,1.5),
+};
+const DTICK=(c='#53BDEB',s=16)=>`<svg width="${s}" height="${s*.7}" viewBox="0 0 16 11" style="flex:none"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.9.9L14 2" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// WhatsApp bubble tails (fill hides the bubble's own border where they meet; stroke only on the outer edges)
+const TAIL=(side,fill,w=11,h=15)=>side==='in'
+ ?`<svg width="${w+1}" height="${h+1}" style="position:absolute;left:-${w}px;top:-1px"><path d="M${w+1} 1L3 1Q0 1 2 3.6L${w+1} ${h}Z" fill="${fill}"/><path d="M${w+.5} 1.5L3 1.5Q0.5 1.5 2.3 3.8L${w} ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`
+ :`<svg width="${w+1}" height="${h+1}" style="position:absolute;right:-${w}px;top:-1px"><path d="M0 1L${w-2} 1Q${w+1} 1 ${w-1} 3.6L0 ${h}Z" fill="${fill}"/><path d="M.5 1.5L${w-2} 1.5Q${w+.5} 1.5 ${w-1.3} 3.8L1 ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`;
+// animated blue-grid avatar of the DoubleTick AI agent
+const GAV=s=>`<span class="gav" style="width:${s}px;height:${s}px;padding:${s*.16}px">${Array.from({length:16},(_,i)=>`<i data-g="${i}"></i>`).join('')}</span>`;
+
+const S=[];
+function scene(i,build,update,opt={}){const r=el('div','scene','',null,root);const sc={i,start:B[i],end:B[i+1],root:r,update,...opt};build(r,sc);S.push(sc);return sc}
+
+// ---------- shared builders ----------
+function header(parent){return el('div','logo abs','left:64px;top:52px',LOGOFULL(30),parent)}
+function logoPlain(parent,dark){return el('div','logo abs','left:64px;top:52px',dark?LOGOFULL(30).replace('dt_logo.svg','dt_logo_w.svg'):LOGOFULL(30),parent)}
+const STEPS=[['Ticket goes Pending','Pending with customer'],['WhatsApp notification','Triggered automatically'],['Customer taps a reply','Confirm or Do not confirm'],['Zendesk updated','Response synced back'],['6-hour reminders','Until the customer replies']];
+function tracker(parent){const t=el('div','trk','',null,parent);el('div','abs',`left:19px;top:40px;width:2px;height:${86*(STEPS.length-1)}px;background:#DAD6CE`,null,t);
+  const fill=el('div','abs',`left:19px;top:40px;width:2px;height:0;background:${G}`,null,t);
+  const rows=STEPS.map(([a,b],i)=>el('div','st',`top:${i*86}px`,`<div class="dot">${i+1}</div><div><div class="stt">${a}</div><div class="sts">${b}</div></div>`,t));
+  return {t,rows,fill}}
+function setTracker(tr,act,lt){tr.t.style.opacity=eo(p(lt,.1,.5));tr.t.style.transform=`translateX(${(1-eo5(p(lt,.1,.6)))*-30}px)`;
+  tr.fill.style.height=(86*Math.max(0,act-1))+'px';
+  tr.rows.forEach((r,i)=>{const d=r.children[0],tt=r.querySelector('.stt'),ss=r.querySelector('.sts');const on=i+1===act,done=i+1<act;
+    const k=on?eo5(p(lt,.25,.6)):1;
+    d.style.background=on||done?G:'#E3DFD7';d.style.color=on||done?'#fff':'#A8A49B';d.style.transform=`scale(${on?lerp(.6,1.12,back(k)):1})`;d.style.boxShadow=on?`0 0 0 ${8*k}px rgba(31,168,85,.14)`:'none';
+    tt.style.color=on?'#1C1F1D':done?TG:'#B3AFA6';tt.style.fontWeight=on?700:600;ss.style.color=on?'#6F756F':'#C2BEB5';r.style.transform=`translateX(${on?10*k:0}px)`})}
+
+// real WhatsApp (iOS, light) inside an iPhone frame
+function phone(parent,x,y,o){const f=el('div','phone',`left:${x}px;top:${y}px;transform-origin:50% 100%`,null,parent);
+  const s=el('div','scr','',null,f);el('div','isl','',null,f);
+  el('div','sb','',`<span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 0 0-4.6 0zM3.4 6.6a6.6 6.6 0 0 1 9.2 0l1.4-1.6a8.8 8.8 0 0 0-12 0zM.6 3.6a10.8 10.8 0 0 1 14.8 0L16 2.9A12 12 0 0 0 0 2.9z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".4"/></svg></span>`,s);
+  el('div','wah','',`<svg width="13" height="22" viewBox="0 0 13 22" style="flex:none;margin-left:6px"><path d="M11 2L2 11l9 9" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:#007AFF;font-size:16px;margin-left:-2px">${o.back||''}</span><div class="av" style="background:${o.avbg||'#DFE5E7'}">${o.av||I.group(24,'#fff')}</div><div style="min-width:0;flex:1"><div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.name}</div><div style="font-size:12.5px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.sub}</div></div>${ic('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>',26,'#007AFF',1.7)}${ic('<path d="M5 3.5h3.4l1.8 4.6-2.4 1.6a11 11 0 0 0 6.5 6.5l1.6-2.4 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',22,'#007AFF',1.7)}`,s);
+  const bg=el('div','wabg','',null,s);
+  el('div','wain','',`${ic('<path d="M12 5v14M5 12h14"/>',26,'#007AFF',2)}<div class="fld">${ic('<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 14.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/><circle cx="9.5" cy="10" r=".6" fill="#007AFF"/><circle cx="14.5" cy="10" r=".6" fill="#007AFF"/>',20,'#007AFF',1.6)}</div>${ic('<path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',26,'#007AFF',1.6)}${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',26,'#007AFF',1.6)}`,s);
+  el('div','abs','left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:6',null,s);
+  return {f,s,bg}}
+function wbub(parent,side,html,time,o={}){const fill=side==='in'?'#fff':'#D9FDD3';
+  return el('div','wb '+side,`${side==='in'?'left:16px':'right:16px'};top:0;${o.style||''}`,`${o.name?`<div class="wn" style="color:${o.nc}">${o.name}</div>`:''}${html}<span class="wt">${time}${side==='out'?DTICK():''}</span>${TAIL(side,fill,8,12)}`,parent)}
+
+// footage slot: real frames if provided (footage/<id>/0001.jpg…), otherwise a soft animated stand-in
+function footage(parent,id,pal){const w=el('div','abs','inset:0;overflow:hidden',null,parent);
+  const sb=el('div','abs',`inset:-60px;background:${pal.bg}`,null,w);
+  pal.blobs.forEach(([x,y,wd,ht,c,bl])=>el('div','abs',`left:${x}px;top:${y}px;width:${wd}px;height:${ht}px;border-radius:40px;background:${c};filter:blur(${bl}px)`,null,sb));
+  const bok=[];for(let i=0;i<26;i++){const r=20+hash(i+id.length)*90;bok.push(el('div','abs',`left:${hash(i*3+1)*2000}px;top:${hash(i*7+2)*1100}px;width:${r}px;height:${r}px;border-radius:50%;background:${pal.bok};opacity:${.12+hash(i)*.25};filter:blur(${2+hash(i*5)*6}px)`,null,sb))}
+  const img=el('img','abs','inset:0;width:100%;height:100%;object-fit:cover;display:none',null,w);
+  el('div','abs','inset:0;background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 70%),linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 55%)',null,w);
+  return {w,sb,bok,img,id,n:FOOT[id]||0}}
+async function footUpdate(f,lt){const s=1.06+lt*.006;f.sb.style.transform=`scale(${s}) translateX(${-lt*6}px)`;
+  f.bok.forEach((b,i)=>{b.style.transform=`translate(${Math.sin(lt*.4+i)*14}px,${-lt*(4+i%5)}px)`});
+  if(f.n){const k=Math.min(f.n,Math.floor(lt*30)+1);const src=`footage/${f.id}/${String(k).padStart(4,'0')}.jpg`;f.img.style.display='block';if(!f.img.src.endsWith(src)){f.img.src=src;try{await f.img.decode()}catch(e){}}}}
+function lowerThird(parent,ebColor,ebText,titles){const lt=el('div','lt','',null,parent);const eb=el('div','eb',`color:${ebColor}`,`<i style="background:${ebColor}"></i>${ebText}`,lt);
+  const tw=el('div','abs','left:0;top:44px;width:1100px',null,lt);const ts=titles.map(t=>el('div','tt abs','left:0;top:0;width:1100px',t,tw));return {lt,eb,ts}}
+function ltUpdate(L,lt,beats,dur){L.eb.style.opacity=eo(p(lt,.2,.4));L.eb.style.transform=`translateX(${(1-eo5(p(lt,.2,.6)))*-24}px)`;
+  L.ts.forEach((t,i)=>{const a=beats[i],b=beats[i+1]??dur+1;const kin=eo5(p(lt,a,.7)),kout=eio(p(lt,b-.35,.35));
+    t.style.opacity=kin*(1-kout);t.style.transform=`translateY(${(1-kin)*40-kout*20}px)`;t.style.clipPath=`inset(${(1-kin)*100}% 0 -20% 0)`})}
+
+// ---------- DoubleTick web inbox, laid out exactly like the reference screen ----------
+const GROUPS=[
+ ['Mehta Textiles <> DT Support','Can you share the tracking link?',3,''],
+ ['Orbit Logistics <> DT Support','GST invoice corrected, thanks',1,'Chat_csat_Great'],
+ ['Sunrise Pharma <> DT Support','Order received in full',2,''],
+ ['Kapoor Retail <> DT Support','Any update on the replacement?',1,''],
+ ['Nova Electronics <> DT Support','Need the renewal quote',4,''],
+ ['Greenfield Foods <> DT Support','Thanks for the quick fix',1,''],
+ ['Apex Motors <> DT Support','Delivery confirmed',2,'']];
+const ROWTOP=(()=>{let y=120,a=[];GROUPS.forEach(g=>{a.push(y);y+=g[3]?172:127});return a})();
+function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${1758*s}px;height:${1176*s}px;${o.crop?`overflow:hidden;width:${1082*s}px;border-radius:${18*s}px;border:1.5px solid rgba(19,19,22,.16)`:''}`,null,parent);
+  const W=el('div','dtw',`transform:scale(${s}) ${o.crop?'translateX(-676px);border:none;border-radius:0;top:-1px':''}`,null,wrap);
+  el('div','abs','left:0;right:0;top:0;height:73px;border-bottom:1px solid #EEEEF3;background:#fff',
+    `<div class="abs" style="left:40px;top:25px">${LOGOFULL(24)}</div>
+     <div class="abs" style="left:1100px;top:18px;width:443px;height:44px;border-radius:6px;background:#F8EEDF;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;font-size:19px;font-weight:600;color:#2D2D2D">${I.alert(22,'#E8A33D')}Your wallet balance is low<span style="margin-left:10px;color:#3F906D;text-decoration:underline;text-underline-offset:4px">Recharge now</span></div>
+     <div class="abs" style="left:1556px;top:15px;width:46px;height:46px;border:1px solid #E3E3E3;border-radius:6px;display:flex;align-items:center;justify-content:center">${I.wand(22,'#2D2D2D')}</div>
+     <div class="abs" style="left:1620px;top:24px;display:flex;align-items:center;gap:8px;font-size:19px;color:#2D2D2D">${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-3"/>',24,'#7A7A7A',1.7)}Support</div>`,W);
+  const side=el('div','dside','',null,W);
+  el('div','abs','left:18px;top:24px;font-size:19px;font-weight:600',`Inbox`,side);
+  el('div','abs','left:201px;top:25px;color:#616161',I.help(22),side);el('div','abs','left:245px;top:25px;color:#616161',I.panel(22),side);
+  el('div','dsec','top:73px',`${I.chats(22)}All chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','abs',`left:4px;width:286px;top:123px;height:42px;background:#EAF3F0`,null,side);
+  el('div','dsi','top:122px;left:60px;color:#3F906D;font-weight:600',`All<span class="dcnt" id="${o.id}all" style="background:#3F906D;color:#fff;font-weight:600">400</span>`,side);
+  [['Awaiting reply',o.c?.[0]??3],['Unread',o.c?.[1]??5],['Read',392],['Open',12],['Expired',0],['Resolved',388],['Unresolved',12,1]].forEach(([n,c,b],i)=>
+    el('div','dsi',`top:${165+i*43.4}px;left:60px`,`${n}<span class="dcnt">${c}</span>${b?'<span class="dcnt" style="background:#FFE8A7;color:#A07600;margin-left:10px">Beta</span>':''}`,side));
+  el('div','dsec','top:472px',`${I.user(22)}My chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','dsec','top:526px',`${I.stop(22)}SLA breached<span id="${o.id}sla" class="dcnt" style="margin-left:0;display:none;background:#FDECEC;color:#D92D20;font-weight:700">0</span><span class="cv">${I.chevU(20)}</span>`,side);
+  el('div','dsec','top:580px',`${I.unas(22)}Unassigned<span class="cv">${I.chevD(20)}</span>`,side);
+  [['Team member','All',647],['Tags','Please select a tag',751],['WABAs','Please select a WABA',854]].forEach(([l,v,t])=>{el('div','dlab',`top:${t}px`,l,side);el('div','dsel',`top:${t+39}px`,`${v}<span class="cv" style="color:#616161">${I.chevD(18)}</span>`,side)});
+  const list=el('div','dlist','',null,W);
+  el('div','abs','left:22px;top:24px;font-size:19px;font-weight:600','All chats - All',list);
+  el('div','abs','left:293px;top:24px',I.search(24),list);el('div','abs','left:336px;top:24px',I.check(24),list);
+  const rows=(o.rows||GROUPS).map((g,i)=>{const r=el('div','drow',`top:${ROWTOP[i]}px`,
+    `<div class="ga">${I.group(26,'#5E9C7C')}</div><div class="nm">${g[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="sw" style="right:56px"></div><div class="bd">${g[2]}</div>
+     <div class="sn">${I.cast(16,'#2D2D2D')}DoubleTick Support</div><div class="pv"><span class="al"></span><span style="overflow:hidden;text-overflow:ellipsis">${g[1]}</span></div><div class="dt">${o.date||'Today'}</div>
+     ${g[3]?`<div class="tg" style="${g[3]==='Mumbai'?'background:#E1EFF2;color:#4D7680':'background:#EBF0DD;color:#5E7A33'}">${g[3]}</div>`:''}`,list);return r});
+  el('div','abs','left:206px;bottom:23px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
+  const chat=el('div','dchat','',null,W);
+  const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:913px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs sumi" style="left:949px;top:32px;padding:7px;border-radius:6px;color:#2D2D2D">${I.sum(24)}</div><div class="abs" style="left:999px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1042px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
+  el('div','dcomp','',`${I.smile(26,'#616161')}<span class="ph" style="flex:1;white-space:nowrap;overflow:hidden">Type your message here</span><span class="wd" style="display:flex;padding:5px;margin:-5px;border-radius:6px">${WAND(30)}</span>${I.clip(26,'#616161')}`,chat);
+  el('div','dsend','',I.send(26,'#616161'),chat);
+  return {wrap,W,list,rows,chat,hd,s}}
+function dIn(chat,html,time,top){return el('div','db in',`top:${top}px`,`${html}<div class="dm">${time}</div>${TAIL('in','#fff')}`,chat)}
+function dOut(chat,name,html,time,top,bot){return el('div','db out',`top:${top}px`,`${bot?`<div class="bh">${GAV(30)}${name}</div>`:`<div class="dn">${name}</div>`}${html}<div class="dm">${time}${DTICK('#53BDEB',19)}</div>${TAIL('out','#E5FFEF')}`,chat)}
+const BOT='DoubleTick AI Agent · v4';
+// the magic wand from the supplied magic_wand.svg (cropped to its ink)
+const WAND=(s,c='#616161')=>`<svg width="${s}" height="${s}" viewBox="6 5.5 12 12" fill="none" stroke="${c}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3106 11.4442C11.6441 11.0694 12.2182 11.0359 12.593 11.3694C12.9677 11.7028 13.0012 12.2769 12.6678 12.6517L8.63763 17.0958C8.30419 17.4706 7.73008 17.5041 7.35532 17.1706C6.98056 16.8372 6.94706 16.2631 7.2805 15.8884L11.3106 11.4442Z"/><path d="M14.485 10.0886L14.4173 9.90521C14.1619 9.21384 13.6176 8.66874 12.9272 8.41291L12.7441 8.34507L12.9272 8.27722C13.6176 8.0214 14.1619 7.4763 14.4173 6.78493L14.485 6.60156L14.5528 6.78493C14.8083 7.4763 15.3526 8.0214 16.0429 8.27722L16.2261 8.34507L16.0429 8.41291C15.3526 8.66874 14.8083 9.21384 14.5528 9.90521L14.485 10.0886Z"/><path d="M9.80057 9.79428C9.67128 9.36885 9.33884 9.0359 8.91406 8.90642C9.33884 8.77693 9.67128 8.44398 9.80057 8.01855C9.92987 8.44398 10.2623 8.77693 10.6871 8.90642C10.2623 9.0359 9.92987 9.36885 9.80057 9.79428Z"/><path d="M16.2242 13.3442C16.1186 12.9967 15.847 12.7247 15.5 12.6189C15.847 12.5131 16.1186 12.2411 16.2242 11.8936C16.3299 12.2411 16.6014 12.5131 16.9484 12.6189C16.6014 12.7247 16.3299 12.9967 16.2242 13.3442Z"/><path d="M10.5234 12.3604L11.8468 13.5377"/><path d="M14.2786 15.2119H14.2734"/></svg>`;
+const PURP='#A64DF0';
+const SPARK=(s,c=PURP)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M10 4.5l1.6 4.4 4.4 1.6-4.4 1.6L10 16.5l-1.6-4.4L4 10.5l4.4-1.6z" fill="${c}"/><path d="M17.5 14.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="${c}"/></svg>`;
+// AI chat summary side pane (natural units, 460 x 1103), loading + done states from the supplied SVGs
+function aiPane(parent,s){const P=el('div','abs',`left:${1082*s}px;top:0;width:${460*s}px;height:${1176*s}px;overflow:hidden`,null,parent);
+  const n=el('div','abs',`left:0;top:0;width:460px;height:1176px;transform:scale(${s});transform-origin:0 0;border-left:1px solid #ECECEC`,null,P);
+  el('div','abs','left:0;right:0;top:0;height:73px;background:#fff;border-bottom:1px solid #EEEEF3',null,n);
+  const b=el('div','abs','left:0;right:0;top:73px;bottom:0;background:linear-gradient(165deg,#EEF5F0 0%,#fff 16%)',null,n);
+  el('div','abs','left:28px;top:30px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;color:#2D2D2D',`${SPARK(24)}AI chat summary`,b);
+  el('div','abs','right:28px;top:32px',ic('<path d="M6 6l12 12M18 6L6 18"/>',26,'#111',1.8),b).className='abs px';
+  const load=el('div','abs','left:84px;top:430px;width:310px',`<div style="text-align:center;margin-bottom:22px">${SPARK(34)}</div><div style="font-size:24px;font-weight:600;line-height:1.35;color:#2D2D2D">Summarising December 1 to December 15…</div>${[236,154,186].map(w=>`<div class="sk" style="width:${w}px;height:15px;border-radius:6px;margin-top:17px;background:linear-gradient(90deg,#E0E0EA 0%,#EEEEF5 50%,#E0E0EA 100%) 0 0/300px 100%"></div>`).join('')}`,b);
+  const done=el('div','abs','left:0;right:0;top:96px',null,b);
+  const sec=(chip,top,items)=>{const g=el('div','abs',`left:0;right:0;top:${top}px`,null,done);
+    el('div','abs','left:31px;top:30px;width:2px;bottom:-10px;background:#E6E6EE',null,g);
+    el('div','abs','left:24px;top:22px;width:16px;height:16px;border-radius:50%;background:#3F906D',null,g);
+    el('div','abs','left:56px;top:6px;padding:9px 14px;border-radius:6px;background:#EAF3EF;color:#3F906D;font-size:20px',chip,g);
+    let y=74;return [g,...items.map(([h,d,r])=>{const it=el('div','abs',`left:56px;right:22px;top:${y}px`,`<div style="font-size:21px;font-weight:600;color:#2D2D2D;line-height:1.3">${h}</div><div style="font-size:19px;color:#7A7A7A;line-height:1.45;margin-top:4px">${d}</div><div style="font-size:18px;color:#0B95D9;margin-top:4px">${r}</div>`,g);y+=176;return it})]};
+  const s1=sec('This week (8 Dec - 15 Dec)',0,[['PO-2291 shipment delayed by 2 days','Anil reported the delay and asked for a tracking link. Logistics escalated.','[1] [2] [3]'],['Tracking shared, parcel delivered','Karan shared tracking. Anil confirmed delivery and thanked the team.','[4] [5]']]);
+  const s2=sec('Last week (1 Dec - 7 Dec)',440,[['GST invoice corrected','Invoice reissued with the right GST number within a day.','[6] [7]']]);
+  const btn=el('div','abs','left:96px;top:740px;padding:13px 20px;border:1px solid #DADADA;border-radius:6px;font-size:20px;color:#2D2D2D;background:#fff',`Load previous week’s summary`,done);
+  return {P,load,done,items:[s1[0],s1[1],s1[2],s2[0],s2[1],btn],sk:[...load.querySelectorAll('.sk')],x:n.querySelector('.px')}}
+
+const WAICON=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M8.6 7.2c.3-.2.7-.2.9.1l1.1 1.7c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.2.6-.3.9-.1l1.7 1.1c.3.2.3.6.1.9-.6.9-1.6 1.3-2.6 1-2.7-.8-4.8-2.9-5.6-5.6-.3-1 .1-2 1-2.6z" fill="#fff"/></svg>`;
+function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px`,null,parent);
+  // chrome = the supplied wa_screen_01.svg with only its name, picture and messages removed
+  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;background:url(assets/wa_chrome.svg) 0 0/497px 938px;color:#000;font-family:Inter,"Noto Color Emoji",sans-serif`,null,f);
+  el('img','abs','left:59px;top:27.5px;width:48px;height:48px;border-radius:24px',null,n).src=o.logo;
+  el('div','abs','left:115px;top:26px;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:500;line-height:26px;letter-spacing:-.01em;white-space:nowrap',`${o.name}<img src="assets/wa_badge.svg" style="width:24px;height:24px;margin-top:4px">`,n);
+  const bg=el('div','abs','left:3px;top:92px;width:491px;height:766px;overflow:hidden',null,n);
+  return {f,n,bg}}
+const WTAIL=(side,fill)=>side==='in'?`<svg width="10.4" height="12" viewBox="9.6 139 10.4 12" style="position:absolute;left:-6.4px;top:0"><path d="M10.0485 141.049C9.29257 140.293 9.82797 139 10.8971 139H20V151L10.0485 141.049Z" fill="${fill}"/></svg>`:`<svg width="10.9" height="12" viewBox="477.98 383.36 10.9 12" style="position:absolute;right:-6.9px;top:0"><path d="M487.932 385.408C488.688 384.652 488.152 383.359 487.083 383.359H477.98V395.359L487.932 385.408Z" fill="${fill}"/></svg>`;
+function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E7FFD9';
+  return el('div','abs',`${side==='in'?'left:13px':'right:12px'};top:${top}px;max-width:${o.w||350}px;background:${fill};border-radius:8px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:8px 10px 6px;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15));${o.style||''}`,
+   `${html}<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>${WTAIL(side,fill)}`,parent)}
+const viewTag=(parent,cx,top,icon,txt)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,txt,parent);
+// ===== Story: WhatsApp-powered Zendesk ticket follow-ups =====
+const CUST='Neha Sharma',AGENCY='Skyline Travels',TKT='#58214',BKG='HS-48213',HOTEL='The Grand Palm Resort';
+const BLUE='#2F6BFF',ZB={NEW:'#FFB648',OPEN:'#E34F32',PENDING:'#3091EC',SOLVED:'#87929D',CLOSED:'#5C6970'};
+const glowBg=(r,cols)=>cols.map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle,${c} 0%,transparent 68%)`,null,r));
+const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.3+i*1.3)*40}px) scale(${1+.08*Math.sin(t*.5+i)})`});
+const tick=(s=22,c=G)=>`<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',s*.62,'#fff',3)}</span>`;
+const cardHd=(icon,title,sub)=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:16px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div></div>`;
+const MAIL=(s,c='#5F6B7A',w=1.8)=>ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',s,c,w);
+const ZMARK=(s,c='#03363D')=>`<svg width="${s}" height="${s*.75}" viewBox="0 0 32 24" style="flex:none"><path d="M0 1h14A7 7 0 0 1 0 1z" fill="${c}"/><path d="M17 1h15L17 12z" fill="${c}"/><path d="M0 23h15L0 12z" fill="${c}"/><path d="M18 23a7 7 0 0 1 14 0z" fill="${c}"/></svg>`;
+const iconBox=(html,bg)=>`<span style="width:44px;height:44px;border-radius:11px;background:${bg};display:flex;align-items:center;justify-content:center;flex:none">${html}</span>`;
+const vlabel=(parent,cx,top,a,b)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,`${a} <span style="color:#8E948F;font-weight:500">· ${b}</span>`,parent);
+
+// ---------- Zendesk agent workspace: one ticket ----------
+function zdTicket(parent,x,y,w,h){const z=el('div','zd',`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,null,parent);
+  const nav=el('div','abs','left:0;top:0;bottom:0;width:58px;background:#03363D',null,z);
+  el('div','abs','left:13px;top:16px',ZMARK(32,'#fff'),nav);
+  [['<path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/>',0],['<path d="M4 6h16M4 12h16M4 18h10"/>',1],['<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',0],['<path d="M4 20V8l6-3v15M10 9h10v11M13 12h4M13 16h4"/>',0],['<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>',0]].forEach(([d,on],i)=>el('div','abs',`left:9px;top:${70+i*50}px;width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;${on?'background:rgba(255,255,255,.14)':''}`,ic(d,22,on?'#fff':'rgba(255,255,255,.62)',1.7),nav));
+  const top=el('div','abs','left:58px;right:0;top:0;height:50px;border-bottom:1px solid #D8DCDE;background:#F8F9F9',null,z);
+  el('div','abs','left:10px;top:9px;width:310px;height:42px;background:#fff;border:1px solid #D8DCDE;border-bottom:none;border-radius:6px 6px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13.5px',`<span class="ztd" style="width:9px;height:9px;border-radius:2px;background:${ZB.OPEN};flex:none"></span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600">Date change · ${BKG}</span><span style="color:#68737D;font-size:12px">${TKT}</span><span style="color:#68737D">×</span>`,top);
+  el('div','abs','right:14px;top:10px;display:flex;gap:16px;align-items:center',`${ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',20,'#68737D')}<span style="width:30px;height:30px;border-radius:50%;background:#5EB0B0;color:#03363D;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">AM</span>`,top);
+  el('div','abs','left:58px;right:0;top:50px;height:46px;border-bottom:1px solid #D8DCDE;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13.5px;color:#49545C',`<span style="border:1px solid #D8DCDE;border-radius:4px;padding:3px 9px">${AGENCY}</span>›<span style="border:1px solid #D8DCDE;border-radius:4px;padding:3px 9px">${CUST}</span>›<span style="border:1px solid #D8DCDE;border-radius:4px;padding:3px 9px;display:flex;gap:7px;align-items:center"><span class="zbdg zb" style="color:#fff;background:${ZB.OPEN}">OPEN</span>Ticket ${TKT}</span>`,z);
+  const pr=el('div','abs','left:58px;top:96px;bottom:56px;width:236px;background:#F8F9F9;border-right:1px solid #D8DCDE;padding:16px 14px',null,z);
+  pr.innerHTML=`<div class="zfl">Requester</div><div class="zfv"><span style="width:20px;height:20px;border-radius:50%;background:#C77B12;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">NS</span>${CUST}</div>
+   <div class="zfl">Assignee</div><div class="zfv">Stays support / Arjun M.</div>
+   <div class="zfl">Ticket status</div><div class="zfv zst" style="gap:8px;white-space:nowrap"><span class="zsd" style="width:10px;height:10px;border-radius:2px;background:${ZB.OPEN}"></span><span class="zsn">Open</span><span class="cv">${I.chevD(14,'#68737D')}</span></div>
+   <div class="zfl">Tags</div><div class="zfv ztg" style="gap:5px;padding:0 6px;height:auto;min-height:34px;flex-wrap:wrap;padding:5px 6px"><span class="ztag">date_change</span><span class="ztag">b2b</span></div>
+   <div style="display:flex;gap:10px"><div style="flex:1"><div class="zfl">Type</div><div class="zfv">Task</div></div><div style="flex:1"><div class="zfl">Priority</div><div class="zfv">Normal</div></div></div>`;
+  const cv=el('div','abs','left:294px;right:0;top:96px;bottom:56px;padding:18px 22px;overflow:hidden',`<div style="font-size:20px;font-weight:600;color:#2F3941">Date change · ${BKG}</div><div style="font-size:12.5px;color:#68737D;margin-top:4px;display:flex;align-items:center;gap:6px">${MAIL(14,'#68737D')} Via email · ${AGENCY}</div>`,z);
+  const ev=(av,avc,name,meta,body,top,note)=>el('div','abs',`left:22px;right:22px;top:${top}px;display:flex;gap:12px;${note?'background:#FFF8E5;border:1px solid #F5D88A;border-radius:6px;padding:12px':''}`,`<span style="width:34px;height:34px;border-radius:50%;background:${avc};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${av}</span><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;font-size:14px"><b style="font-weight:600">${name}</b><span style="color:#68737D;font-size:12.5px;display:flex;align-items:center;gap:5px">${meta}</span></div><div style="font-size:15px;line-height:1.45;margin-top:5px;color:#2F3941">${body}</div></div>`,cv);
+  const bar=el('div','abs','left:58px;right:0;bottom:0;height:56px;border-top:1px solid #D8DCDE;background:#F8F9F9;display:flex;align-items:center;padding:0 14px;gap:10px;font-size:13.5px;color:#49545C',`<span>Close tab ▾</span><span style="margin-left:auto;border:1px solid #D8DCDE;border-radius:4px;padding:7px 12px;background:#fff">Apply macro</span><span class="zsub" style="display:flex;align-items:center;border-radius:4px;background:#03363D;color:#fff;font-weight:600;overflow:hidden"><span style="padding:9px 14px;display:flex;align-items:center;gap:8px">Submit as <span class="zsb">Open</span></span><span style="padding:9px 10px;border-left:1px solid rgba(255,255,255,.25)">▾</span></span>`,z);
+  const setStatus=(key,label)=>{const c=ZB[key];z.querySelector('.zb').textContent=key;z.querySelector('.zb').style.background=c;z.querySelector('.ztd').style.background=c;z.querySelector('.zsd').style.background=c;z.querySelector('.zsn').textContent=label;z.querySelector('.zsb').textContent=label.split(' ')[0]};
+  return {z,cv,ev,setStatus,st:z.querySelector('.zst'),tags:z.querySelector('.ztg'),sub:z.querySelector('.zsub')}}
+const AGENT_MSG=`Hi Neha, the hotel can move booking ${BKG} to 18–20 Mar at no extra cost. Please confirm so we can update it.`;
+// WhatsApp template from the business, with quick-reply buttons (styled like the supplied WhatsApp screen)
+function waTpl(parent,top,time){const b=el('div','abs',`left:13px;top:${top}px;width:350px;background:#fff;border-radius:8px;border-top-left-radius:0;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15))`,
+  `<div style="padding:8px 10px 6px"><div style="font-weight:600">Action needed on request ${TKT}</div><div style="margin-top:4px">Hi Neha 👋 The hotel can move booking ${BKG} (${HOTEL}) to 18–20 Mar at no extra cost. Please confirm.</div><div style="font-size:13px;color:rgba(0,0,0,.45);margin-top:4px">Horizon Stays Support</div><div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;line-height:15px">${time}</div></div>
+   <div class="bt1" style="border-top:1px solid rgba(0,0,0,.12);height:40px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0096DE;font-weight:500">${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',18,'#0096DE',2)}Confirm</div>
+   <div class="bt2" style="border-top:1px solid rgba(0,0,0,.12);height:40px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0096DE;font-weight:500">${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',18,'#0096DE',2)}Do not confirm</div>${WTAIL('in','#fff')}`,parent);return b}
+const STAT=(c,s)=>`<span style="display:inline-flex;align-items:center;gap:6px;color:${c};font-weight:600;font-size:${s||16}px">`;
+
+// ===== 0 · The problem =====
+const TYPES=[['Insurance confirmation','<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',6.5],['Date changes','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',7.3],['New bookings','<path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18M7 9V6h4v3"/>',8.6],['Amendments','<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',9.9]];
+scene(0,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1350,520,1300,'rgba(229,72,77,.22)'],[300,980,1100,'rgba(214,92,60,.12)'],[1700,40,900,'rgba(229,72,77,.11)']]);
+  header(r);
+  sc.L=lowerThird(r,RED,'The problem',['Tickets stuck<br>waiting on customers.','Customers miss<br>the email.']);
+  sc.L.lt.style.top='420px';sc.L.ts.forEach(x=>x.style.color='#1C1F1D');
+  sc.st=el('div','card','left:1000px;top:170px;width:840px;height:250px;padding:40px 38px',
+   `<div style="display:flex;gap:40px;align-items:center"><div style="flex:none;width:400px"><div style="font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap"><span id="n1">0</span>–<span id="n2">0</span>%</div><div style="font-size:21px;color:#3C403D;margin-top:16px;line-height:1.35">of stay-related support tickets are <b style="color:#B4690E">waiting for a customer response</b></div></div>
+    <div class="grid" style="display:grid;grid-template-columns:repeat(10,26px);gap:9px">${Array.from({length:50},(_,i)=>`<i style="display:block;width:26px;height:26px;border-radius:6px;background:#ECE8E0"></i>`).join('')}</div></div>`,r);
+  sc.ty=TYPES.map(([n,d],i)=>el('div','card',`left:${1000+(i%2)*430}px;top:${450+((i/2)|0)*84}px;width:410px;height:70px;padding:0 20px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600`,`${iconBox(ic(d,24,'#B4690E',1.8),'#FDF1E2')}${n}<span style="margin-left:auto;width:10px;height:10px;border-radius:50%;background:${AMB}"></span>`,r));
+  sc.em=el('div','card','left:1000px;top:640px;width:840px;height:270px;overflow:hidden',
+   `<div style="display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid #EEECE7">${iconBox(MAIL(24,'#5F6B7A'),'#EEF1F4')}<div><div style="font-size:19px;font-weight:700">Inbox</div><div style="font-size:16px;color:#8E948F">neha@skylinetravels.in</div></div><span class="pill" style="margin-left:auto;background:#FDECEC;color:${RED};font-size:16px;padding:7px 14px">1,284 unread</span></div>
+    ${[['Supplier invoices · March batch','09:02',0],[`Horizon Stays Support · Re: Date change ${BKG}`,'08:15',1],['Weekly fare alerts','Yesterday',0]].map(([s,tm,h])=>`<div class="${h?'er':''}" style="display:flex;align-items:center;gap:14px;height:58px;padding:0 24px;border-bottom:1px solid #F1EFEA;font-size:18px;${h?'font-weight:700;':'color:#6F756F;'}"><span style="width:9px;height:9px;border-radius:50%;background:${BLUE};flex:none"></span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s}</span>${h?`<span class="miss pill" style="background:${RED};color:#fff;font-size:14px;opacity:0">Not opened</span>`:''}<span style="font-size:15px;color:#8E948F;font-weight:500">${tm}</span></div>`).join('')}`,r);
+},(sc,t)=>{glowUp(sc.glow,t);ltUpdate(sc.L,t,[.3,14.6],B[1]-B[0]);
+  ap(sc.st,t,.6,.6,30,.96);const k=eio(p(t,1.1,1.5));$('n1').textContent=Math.round(16*k);$('n2').textContent=Math.round(20*k);
+  sc.st.querySelectorAll('.grid i').forEach((c,i)=>{const on=[3,8,14,21,27,33,38,44,49].indexOf(i);const kk=on<0?0:eo(p(t,4.2+on*.12,.3));c.style.background=kk>0?`rgba(232,163,61,${kk})`:'#ECE8E0';c.style.transform=`scale(${on<0?1:lerp(1,1.12,Math.sin(Math.PI*clamp(kk)))})`});
+  sc.ty.forEach((c,i)=>ap(c,t,TYPES[i][2],.5,24,.96));
+  ap(sc.em,t,14.6,.6,40,.96);const er=sc.em.querySelector('.er');const m=eo(p(t,16.2,.4));er.style.background=`rgba(229,72,77,${.07*m})`;er.querySelector('.miss').style.opacity=m});
+
+// ===== 1 · Today's process: email every 6 h, auto-close at 48 h =====
+scene(1,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1350,520,1200,'rgba(232,163,61,.18)'],[300,980,1100,'rgba(214,92,60,.10)']]);
+  header(r);
+  sc.L=lowerThird(r,'#B4690E',"Today's process",['Email every 6 hours.<br>Auto-close at 48.','B2B bookers rarely<br>check email.']);
+  sc.L.lt.style.top='420px';sc.L.ts.forEach(x=>x.style.color='#1C1F1D');
+  sc.tl=el('div','card','left:1000px;top:160px;width:840px;height:330px;overflow:hidden',
+   `${cardHd(iconBox(ZMARK(26),'#E9F1F2'),'Zendesk follow-up cycle',`Ticket ${TKT} · Pending`)}
+    <div style="position:absolute;left:60px;right:60px;top:190px;height:4px;border-radius:2px;background:#ECE8E0"></div><div class="tlf" style="position:absolute;left:60px;top:190px;height:4px;border-radius:2px;background:#B4690E;width:0"></div>
+    ${Array.from({length:9},(_,i)=>{const x=60+i*90;const last=i===8;return `<div class="tn" style="position:absolute;left:${x-22}px;top:170px;width:44px;height:44px;border-radius:50%;background:${last?'#fff':'#fff'};border:2px solid ${last?'#D6D2CA':'#D6D2CA'};display:flex;align-items:center;justify-content:center">${last?ic('<path d="M6 6l12 12M18 6L6 18"/>',20,'#B3AFA6',2.4):MAIL(20,'#B3AFA6')}</div><div style="position:absolute;left:${x-30}px;top:226px;width:60px;text-align:center;font-size:15px;color:#8E948F;font-weight:600">${i*6}h</div>`}).join('')}
+    <div class="cl" style="position:absolute;right:30px;top:262px;opacity:0" class="pill">${STAT(RED,17)}${ic('<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',18,RED,2)}Auto-closed at 48h · unresolved</span></div>
+    <div class="no" style="position:absolute;left:40px;top:262px;opacity:0;font-size:16px;color:#8E948F">8 email reminders · 0 opened</div>`,r);
+  sc.ib=el('div','card','left:1000px;top:530px;width:840px;height:400px;overflow:hidden',
+   `<div style="display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid #EEECE7"><span style="width:44px;height:44px;border-radius:50%;background:#E3E6F6;color:#5560C2;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px">NS</span><div><div style="font-size:19px;font-weight:700">${CUST} · B2B booker</div><div style="font-size:16px;color:#8E948F">${AGENCY} · lives on WhatsApp, not email</div></div><span class="pill" style="margin-left:auto;background:#FDECEC;color:${RED};font-size:16px;padding:7px 14px"><span id="unr">1,276</span>&nbsp;unread</span></div>
+    ${['Reminder 3 · Your request '+TKT+' is awaiting your reply','Reminder 2 · Your request '+TKT+' is awaiting your reply','Reminder 1 · Your request '+TKT+' is awaiting your reply'].map((s,i)=>`<div class="rm" style="display:flex;align-items:center;gap:14px;height:62px;padding:0 24px;border-bottom:1px solid #F1EFEA;font-size:18px;font-weight:700"><span style="width:9px;height:9px;border-radius:50%;background:${BLUE};flex:none"></span>${MAIL(20,'#5F6B7A')}<span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s}</span><span style="font-size:15px;color:#8E948F;font-weight:500">${['18h ago','24h ago','30h ago'][i]}</span></div>`).join('')}
+    <div class="un" style="position:absolute;left:24px;bottom:22px;opacity:0">${STAT(RED,18)}${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',20,RED,2.2)}Request unanswered</span></div>
+    <div class="cy" style="position:absolute;right:24px;bottom:16px;opacity:0"><span class="pill" style="background:#FDF1E2;color:#B4690E;font-size:17px;padding:9px 16px">${ic('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5"/>',18,'#B4690E',2)} Stuck in the follow-up cycle</span></div>`,r);
+},(sc,t)=>{glowUp(sc.glow,t);ltUpdate(sc.L,t,[.3,7.1],B[2]-B[1]);
+  ap(sc.tl,t,.5,.6,30,.96);const pr=eio(p(t,1.8,4.3));sc.tl.querySelector('.tlf').style.width=(720*pr)+'px';
+  sc.tl.querySelectorAll('.tn').forEach((n,i)=>{const on=pr*8>=i-.001&&t>1.8;const last=i===8;n.style.borderColor=on?(last?RED:'#B4690E'):'#D6D2CA';n.style.background=on&&last?'#FDECEC':'#fff';
+    n.innerHTML=last?ic('<path d="M6 6l12 12M18 6L6 18"/>',20,on?RED:'#B3AFA6',2.4):MAIL(20,on?'#B4690E':'#B3AFA6');n.style.transform=`scale(${on?lerp(1.25,1,eo(p(t,1.8+4.3*(i/8),.35))):1})`});
+  sc.tl.querySelector('.cl').style.opacity=eo(p(t,6.1,.4));sc.tl.querySelector('.no').style.opacity=eo(p(t,4.0,.4));
+  ap(sc.ib,t,7.0,.6,40,.96);$('unr').textContent=Math.round(lerp(1276,1284,eio(p(t,7.4,2)))).toLocaleString('en-IN');
+  sc.ib.querySelectorAll('.rm').forEach((x,i)=>ap(x,t,7.6+i*.35,.4,12,1));
+  ap(sc.ib.querySelector('.un'),t,9.7,.4,10,1);ap(sc.ib.querySelector('.cy'),t,11.9,.45,10,1);
+  const cy=sc.ib.querySelector('.cy svg');if(cy)cy.style.transform=`rotate(${t>11.9?(t-11.9)*180:0}deg)`});
+
+// ===== Tracker steps (scenes 2–5) =====
+// ===== 2 · Ticket goes Pending → WhatsApp notification =====
+scene(2,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.Z=zdTicket(r,470,150,800,760);vlabel(r,870,104,'Agent view','Zendesk');
+  sc.e1=sc.Z.ev('AM','#5EB0B0','Arjun M.','Public reply · Today 10:04',AGENT_MSG,86);
+  sc.e2=sc.Z.ev('DT','#1FA855','DoubleTick',`Internal note · ${WAICON(13)} Today 10:10`,`WhatsApp notification sent to ${CUST} (+91 98765 43210) with Confirm / Do not confirm buttons.`,206,1);
+  sc.e2.querySelector('span').innerHTML=`<img src="assets/dt_logo.svg" style="height:13px;width:${13*2000/254}px;object-fit:cover;object-position:0 0;clip-path:inset(0 85% 0 0)">`;sc.e2.querySelector('span').style.background='#fff';sc.e2.querySelector('span').style.border='1px solid #E2E5E8';
+  sc.dd=el('div','abs','left:0;top:0;width:220px;background:#fff;border:1px solid #D8DCDE;border-radius:6px;overflow:hidden;font-size:14px;color:#2F3941',[['OPEN','Open'],['PENDING','Pending with customer'],['SOLVED','Solved']].map(([k,l])=>`<div class="ddi" style="display:flex;align-items:center;gap:9px;height:36px;padding:0 12px"><span style="width:10px;height:10px;border-radius:2px;background:${ZB[k]}"></span>${l}</div>`).join(''),sc.Z.z);
+  sc.dd.style.left='72px';sc.dd.style.top='292px';
+  sc.P=waA(r,1440,150,.8,{name:'Horizon Stays',logo:'assets/horizon.png'});vlabel(r,1639,104,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);sc.tp=waTpl(sc.in,47,'10.10 AM');
+  sc.nt=el('div','abs','left:14px;right:14px;top:10px;background:#fff;border-radius:18px;border:1px solid rgba(19,19,22,.14);padding:12px 14px;display:flex;gap:12px;align-items:center;font-family:Inter,sans-serif;z-index:5',`${WAICON(34)}<div style="min-width:0"><div style="font-size:15px;color:#555">WhatsApp · now</div><div style="font-size:17px;font-weight:600">Horizon Stays</div><div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Action needed on request ${TKT}</div></div>`,sc.P.n);
+  sc.br=el('div','abs','left:1282px;top:470px;width:146px;display:flex;flex-direction:column;align-items:center;gap:10px',`<div class="dtb" style="width:84px;height:84px;border-radius:22px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:center"><span style="width:52px;height:34px;overflow:hidden;display:block"><img src="assets/dt_logo.svg" style="height:34px;display:block"></span></div><div style="font-size:16px;font-weight:600;color:#3C403D;text-align:center;line-height:1.25">DoubleTick<br><span style="color:#8E948F;font-weight:500">trigger</span></div>`,r);
+  sc.ln=el('div','abs','left:1270px;top:510px;width:170px;height:4px',`<div style="position:absolute;inset:0;background-image:linear-gradient(90deg,${TG} 50%,transparent 0);background-size:12px 4px;opacity:.5"></div><i class="pk" style="position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:${TG};opacity:0"></i>`,r);sc.ln.style.zIndex=0;
+},(sc,t)=>{const a2=t>8.2;setTracker(sc.tr,a2?2:1,a2?t-8.2+.9:t);if(a2){sc.tr.t.style.opacity=1;sc.tr.t.style.transform='none'}
+  ap(sc.Z.z,t,.2,.7,50,.97);ap(sc.P.f,t,.6,.8,60,.96);ap(sc.br,t,1.0,.5,20,.95);sc.ln.style.opacity=eo(p(t,1.4,.5));
+  ap(sc.e1,t,.9,.4,10,1);
+  const ddk=t>5.0&&t<6.6;sc.dd.style.display=ddk?'block':'none';sc.dd.style.opacity=eo(p(t,5.0,.2));sc.dd.querySelectorAll('.ddi').forEach((d,i)=>d.style.background=i===1&&t>5.6?'#EDF7FF':'transparent');
+  const pend=t>6.0;sc.Z.setStatus(pend?'PENDING':'OPEN',pend?'Pending with customer':'Open');
+  sc.Z.st.style.outline=t>4.8&&t<7.6?`2px solid ${ZB.PENDING}`:'none';
+  ap(sc.e2,t,9.6,.45,12,1);
+  const pk=sc.ln.querySelector('.pk');const pp=p(t,8.4,.9);pk.style.opacity=pp>0&&pp<1?1:0;pk.style.left=(pp*158)+'px';
+  sc.br.querySelector('.dtb').style.borderColor=t>8.3&&t<9.6?TG:'rgba(19,19,22,.16)';
+  const nk=eio(p(t,9.0,.45))*(1-eio(p(t,10.9,.4)));sc.nt.style.opacity=nk;sc.nt.style.transform=`translateY(${(1-nk)*-40}px)`;
+  ap(sc.tp,t,10.0,.5,16,.97);sc.tp.style.outline=t>11.8&&t<13.6?`2px solid rgba(0,150,222,${.5+.3*Math.sin(t*6)})`:'none';sc.tp.style.outlineOffset='3px'});
+
+// ===== 3 · One-tap replies on WhatsApp =====
+scene(3,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:'Horizon Stays',logo:'assets/horizon.png'});vlabel(r,774,96,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);sc.tp=waTpl(sc.in,47,'10.10 AM');
+  sc.rp=waB(sc.in,'out',`<div style="background:rgba(0,0,0,.05);border-left:4px solid #06CF9C;border-radius:6px;padding:5px 8px;margin:-2px -4px 6px;font-size:14px;line-height:19px"><div style="color:#06CF9C;font-weight:600">Horizon Stays</div><div style="color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px">Action needed on request ${TKT}</div></div>Confirm`,'10.12 AM',360,{w:260});
+  sc.tap=el('div','abs','left:0;top:0;width:64px;height:64px;border-radius:50%;background:rgba(0,150,222,.25);opacity:0',null,sc.in);
+  sc.cd=el('div','card','left:1110px;top:250px;width:730px;height:480px;overflow:hidden',
+   `${cardHd(iconBox(ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',24,TG,2),'#E8F6EE'),'A simple way to respond','Reply buttons inside the WhatsApp message')}
+    <div style="padding:22px 28px">
+     <div class="cmp" style="display:flex;align-items:center;gap:16px;height:72px;border-bottom:1px solid #F1EFEA">${iconBox(MAIL(24,'#8E948F'),'#F1EFEA')}<div style="flex:1"><div class="st1" style="font-size:20px;font-weight:600;color:#6F756F;position:relative;display:inline-block">Email: open, find the thread, type a reply<i class="strk" style="position:absolute;left:0;top:50%;height:2px;background:${RED};width:0"></i></div></div></div>
+     <div class="cmp" style="display:flex;align-items:center;gap:16px;height:72px">${iconBox(WAICON(26),'#E8F6EE')}<div style="font-size:20px;font-weight:700">WhatsApp: tap one button</div><span style="margin-left:auto">${tick(26)}</span></div>
+     <div style="display:flex;gap:18px;margin-top:26px">
+      <div class="op op1" style="flex:1;height:170px;border-radius:16px;border:2px solid #E3DFD7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><span style="width:56px;height:56px;border-radius:50%;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',30,TG,2.6)}</span><div style="font-size:24px;font-weight:700">Confirm</div></div>
+      <div class="op op2" style="flex:1;height:170px;border-radius:16px;border:2px solid #E3DFD7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><span style="width:56px;height:56px;border-radius:50%;background:#FDECEC;display:flex;align-items:center;justify-content:center">${ic('<path d="M7 7l10 10M17 7L7 17"/>',28,RED,2.6)}</span><div style="font-size:24px;font-weight:700">Do not confirm</div></div></div>
+     <div class="fw" style="margin-top:30px;opacity:0;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#3C403D">${tick(26,TG)} Reply received · ticket ${TKT} moves forward</div>
+    </div>`,r);
+},(sc,t)=>{setTracker(sc.tr,3,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.cd,t,.5,.6,40,.96);
+  sc.cd.querySelectorAll('.cmp').forEach((c,i)=>ap(c,t,[.9,2.6][i],.45,12,1));sc.cd.querySelector('.strk').style.width=(100*eio(p(t,2.2,.5)))+'%';
+  const o1=sc.cd.querySelector('.op1'),o2=sc.cd.querySelector('.op2');pop(o1,t,6.6,.45);pop(o2,t,7.4,.45);
+  const sel=t>10.3;o1.style.borderColor=sel?TG:'#E3DFD7';o1.style.background=sel?'#F2FAF5':'#fff';
+  const b1=sc.tp.querySelector('.bt1'),b2=sc.tp.querySelector('.bt2');b1.style.background=t>6.6&&t<8.0||t>10.0&&t<10.6?'rgba(0,150,222,.08)':'transparent';b2.style.background=t>7.4&&t<8.6?'rgba(0,150,222,.08)':'transparent';
+  const tk=p(t,10.0,.6);sc.tap.style.left=(175-32)+'px';sc.tap.style.top=(47+b1.offsetTop+20-32)+'px';sc.tap.style.opacity=tk>0&&tk<1?(1-tk):0;sc.tap.style.transform=`scale(${lerp(.3,1.4,tk)})`;
+  ap(sc.rp,t,10.6,.4,12,.97);ap(sc.cd.querySelector('.fw'),t,12.6,.45,12,1)});
+
+// ===== 4 · Response synced back to Zendesk =====
+scene(4,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.Z=zdTicket(r,470,150,960,760);vlabel(r,950,104,'Agent view','Zendesk');sc.Z.setStatus('PENDING','Pending with customer');
+  sc.e1=sc.Z.ev('AM','#5EB0B0','Arjun M.','Public reply · Today 10:04',AGENT_MSG,86);
+  sc.e2=sc.Z.ev('DT','#1FA855','DoubleTick',`Internal note · ${WAICON(13)} Today 10:10`,`WhatsApp notification sent to ${CUST}.`,206,1);
+  sc.e3=sc.Z.ev('NS','#C77B12',CUST,`${WAICON(13)} via WhatsApp · Today 10:12`,`<span style="display:inline-flex;align-items:center;gap:8px;background:#E7FFD9;border-radius:6px;padding:4px 10px;font-weight:600">${ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',16,'#2F3941',2)}Confirm</span>`,300);
+  sc.e4=sc.Z.ev('DT','#1FA855','DoubleTick',`Internal note · Today 10:12`,`Customer confirmed on WhatsApp. Status set to <b>Open</b>, tag <b>wa_confirmed</b> added.`,396,1);
+  [sc.e2,sc.e4].forEach(e=>{const a=e.querySelector('span');a.innerHTML=`<span style="width:22px;height:15px;overflow:hidden;display:block"><img src="assets/dt_logo.svg" style="height:15px;display:block"></span>`;a.style.background='#fff';a.style.border='1px solid #E2E5E8'});
+  sc.tg=el('span','ztag','background:#E8F6EE;color:#1F7A4D','wa_confirmed',sc.Z.tags);
+  sc.oc=[['If confirmed','Ticket reopened for the agent · tag wa_confirmed',TG,'#E8F6EE','<path d="M5 12.5l4.5 4.5L19 7.5"/>'],['If declined','Ticket reopened · tag wa_declined · agent follows up',RED,'#FDECEC','<path d="M7 7l10 10M17 7L7 17"/>']].map(([a,b,c,bg,d],i)=>el('div','card',`left:1470px;top:${250+i*230}px;width:370px;height:200px;padding:26px`,`${iconBox(ic(d,24,c,2.6),bg)}<div style="font-size:23px;font-weight:700;margin-top:16px">${a}</div><div style="font-size:17px;color:#6F756F;margin-top:6px;line-height:1.4">${b}</div>`,r));
+  sc.mn=el('div','abs','left:1470px;top:740px',`<span class="pill" style="background:#E8F6EE;color:${TG};font-size:18px;padding:9px 16px;border:1px solid rgba(31,168,85,.25)">${tick(20)} 0 manual updates</span>`,r);
+  sc.sy=el('div','abs','left:1470px;top:180px;font-size:18px;font-weight:600;color:#3C403D;display:flex;align-items:center;gap:10px',`${WAICON(24)}<span style="color:${TG}">→</span>${ZMARK(26)} Synced automatically`,r);
+},(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.Z.z,t,.2,.7,50,.97);ap(sc.sy,t,1.6,.45,12,1);
+  ap(sc.e3,t,1.9,.45,14,.97);sc.e3.style.background=t>1.9&&t<4.0?`rgba(37,211,102,${.08*(1-p(t,3.2,.8))})`:'transparent';
+  sc.oc.forEach((c,i)=>{ap(c,t,[4.6,6.0][i],.5,30,.96);c.style.borderColor=i===0&&t>6.8?TG:'rgba(19,19,22,.16)'});
+  const up=t>6.9;sc.Z.setStatus(up?'OPEN':'PENDING',up?'Open':'Pending with customer');sc.Z.st.style.outline=t>6.7&&t<8.6?`2px solid ${TG}`:'none';
+  pop(sc.tg,t,7.3,.4);ap(sc.e4,t,7.8,.45,12,1);ap(sc.mn,t,11.2,.45,12,1)});
+
+// ===== 5 · Six-hour WhatsApp reminders =====
+const RMD=[['10:10 AM','Notification sent','Ticket moved to Pending',.6],['4:10 PM','Reminder 1 · 6 hours later','No reply yet',2.4],['10:10 PM','Reminder 2 · 12 hours later','Read · replying now',3.4],['10:14 PM','Customer replied: Confirm','Synced back to Zendesk',8.4]];
+scene(5,(r,sc)=>{el('div','stage','',null,r);header(r);sc.tr=tracker(r);
+  sc.P=waA(r,540,140,.86,{name:'Horizon Stays',logo:'assets/horizon.png'});vlabel(r,754,96,'Customer view','WhatsApp');
+  sc.in=el('div','abs','left:0;right:0;top:0',null,sc.P.bg);sc.tp=waTpl(sc.in,47,'10.10 AM');
+  const rem=(txt,tm,top)=>waB(sc.in,'in',`<span style="font-weight:600">Reminder</span> · ${txt}`,tm,top,{w:330});
+  sc.r1=rem(`Request ${TKT} is still waiting for your confirmation.`,'4.10 PM',360);sc.r2=rem(`Please confirm the new dates for ${BKG} so we can update it.`,'10.10 PM',468);
+  sc.rp=waB(sc.in,'out','Confirm','10.14 PM',578,{w:200});
+  sc.cd=el('div','card','left:1090px;top:150px;width:750px;height:640px;overflow:hidden',
+   `${cardHd(iconBox(ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/>',24,TG,2),'#E8F6EE'),'If there is no reply','Automated WhatsApp reminder every 6 hours')}
+    <div style="position:relative;padding:14px 30px">
+     <div style="position:absolute;left:51px;top:46px;width:2px;height:330px;background:#E3DFD7"></div><div class="vf" style="position:absolute;left:51px;top:46px;width:2px;height:0;background:${G}"></div>
+     ${RMD.map(([tm,a,b],i)=>`<div class="rr" style="position:relative;display:flex;align-items:center;gap:20px;height:110px"><span class="rd" style="width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #E3DFD7;display:flex;align-items:center;justify-content:center;z-index:1;flex:none">${i===3?ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',22,'#fff',3):WAICON(26)}</span><div style="flex:1"><div style="font-size:21px;font-weight:700">${a}</div><div style="font-size:17px;color:#8E948F;margin-top:3px">${b}</div></div><span style="font-size:17px;color:#6F756F;font-weight:600">${tm}</span></div>`).join('')}
+    </div>
+    <div class="rpl" style="position:absolute;left:30px;right:30px;bottom:24px;height:70px;border-radius:14px;background:#F7F5F1;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:19px;color:#6F756F">${MAIL(24,'#B3AFA6')}<span style="position:relative">Email nudge every 6 hours<i class="strk" style="position:absolute;left:0;top:50%;height:2px;background:${RED};width:0"></i></span><span style="margin-left:auto;color:${TG};font-weight:700;display:flex;align-items:center;gap:8px">${WAICON(22)} Replaced by WhatsApp</span></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.cd,t,.5,.6,40,.96);
+  ap(sc.r1,t,2.5,.45,14,.97);ap(sc.r2,t,3.5,.45,14,.97);ap(sc.rp,t,8.5,.45,14,.97);
+  const rows=[...sc.cd.querySelectorAll('.rr')];let last=-1;rows.forEach((x,i)=>{const on=t>RMD[i][3];if(on)last=i;x.style.opacity=on?1:.35;const d=x.querySelector('.rd');d.style.borderColor=on?(i===3?G:'#25D366'):'#E3DFD7';d.style.background=on&&i===3?G:'#fff';if(on)d.style.transform=`scale(${lerp(.6,1,back(p(t,RMD[i][3],.4)))})`});
+  sc.cd.querySelector('.vf').style.height=(110*Math.max(0,last)*1+0)+'px';
+  ap(sc.cd.querySelector('.rpl'),t,5.6,.45,14,1);sc.cd.querySelector('.rpl .strk').style.width=(100*eio(p(t,6.1,.5)))+'%'});
+
+// ===== 6 · Closing =====
+const PIL=[['WhatsApp automation','Notifications, reply buttons, reminders',3.6],['Zendesk integration','Responses synced back to the ticket',5.0],['Faster resolution','Fewer tickets stuck in follow-up',9.9]];
+scene(6,(r,sc)=>{el('div','stage','',null,r);header(r);
+  sc.h=el('div','abs','left:0;right:0;top:220px;text-align:center;font-size:60px;font-weight:800;letter-spacing:-.025em;line-height:1.12',`From pending tickets<br><span class="g">to customer confirmations.</span>`,r);
+  sc.fl=el('div','abs','left:0;right:0;top:420px;display:flex;justify-content:center;align-items:center;gap:18px',['Pending ticket','WhatsApp notification','One-tap reply','Zendesk updated','6h reminders'].map((x,i)=>`<span class="fs pill" style="background:#fff;border:1px solid rgba(19,19,22,.16);font-size:18px;padding:10px 18px;color:#3C403D">${x}</span>${i<4?`<span class="fa" style="color:${TG};font-size:22px">→</span>`:''}`).join(''),r);
+  sc.pl=PIL.map(([a,b],i)=>el('div','card',`left:${300+i*450}px;top:540px;width:420px;height:200px;padding:30px`,`<div style="width:54px;height:54px;border-radius:14px;background:#E8F6EE;display:flex;align-items:center;justify-content:center">${[WAICON(32),ZMARK(32,'#03363D'),ic('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',28,TG)][i]}</div><div style="font-size:26px;font-weight:700;margin-top:20px">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:6px">${b}</div>`,r));
+  sc.ek=el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,r);
+  sc.lg=el('div','abs','left:0;right:0;top:300px;display:flex;justify-content:center',LOGOC(76),sc.ek);
+  sc.ln=['Fewer missed responses.','Faster ticket resolutions.','Seamless customer follow-ups.'].map((x,i)=>el('div','abs',`left:0;right:0;top:${470+i*84}px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.02em;color:${i==0?IG:'#1C1F1D'}`,x,sc.ek));
+},(sc,t)=>{ap(sc.h,t,.2,.7,30,.97);
+  sc.fl.querySelectorAll('.fs').forEach((x,i)=>pop(x,t,.6+i*.32,.4));sc.fl.querySelectorAll('.fa').forEach((x,i)=>{x.style.opacity=eo(p(t,.8+i*.32,.3))});
+  sc.pl.forEach((c,i)=>ap(c,t,PIL[i][2],.55,40,.95));
+  const ek=eio(p(t,11.5,.7));sc.ek.style.opacity=ek;sc.ek.style.display=ek>0?'block':'none';
+  ap(sc.lg,t,11.8,.7,20,.96);sc.ln.forEach((x,i)=>ap(x,t,12.3+i*.45,.6,30,.97))});
+
+// ---------- master ----------
+const GCELLS=[...document.querySelectorAll('.gav i')];
+// subtitles: one line, ≤8 words, on a translucent black box
+const SUB=el('div','abs','left:50%;bottom:60px;z-index:100;white-space:nowrap;font-size:22px;font-weight:500;line-height:30px;color:#fff;background:rgba(0,0,0,.5);padding:5px 14px;border-radius:6px;transform:translateX(-50%)',null,root);
+// ===== Intro title card (plays before scene 0; everything else is offset by INTRO) =====
+const INTRO=window.__INTRO||0;
+const IN=el('div','scene','',null,root);
+el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,IN);
+const INk=el('div','abs','inset:0',null,IN);
+el('div','abs','left:0;right:0;top:330px;display:flex;justify-content:center',LOGOC(76),INk);
+el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:84px;color:#1C1F1D',`From a pending Zendesk ticket<br>to a confirmed reply on <span style="color:${IG}">WhatsApp</span>`,INk);
+// new voiceover timeline: scene i runs NB[i]..NB[i+1]; its animation clock is mapped piecewise onto the original authored timing
+const NB=window.__NB||B, SMAP=window.__SM||[];
+function smap(i,x){const a=SMAP[i];if(!a)return x;for(let k=1;k<a.length;k++){const [n0,o0]=a[k-1],[n1,o1]=a[k];if(x<=n1||k===a.length-1)return o0+(x-n0)*(o1-o0)/(n1-n0)}return x}
+window.render=async function(T0){
+  const T=T0-INTRO;
+  IN.style.display=T<0?'block':'none';
+  if(T<0){const lt=T0,o=eio(p(lt,INTRO-.45,.45));IN.style.opacity=1-o;IN.style.filter=o>0?`blur(${o*10}px)`:'none';INk.style.transform=`scale(${lerp(1,1.025,lt/INTRO)*(1+o*.04)})`;}
+  let jobs=[];
+  S.forEach((sc,i)=>{const st=NB[i],dur=NB[i+1]-st,lt=T-st;const vis=T>=0&&lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
+    const ti=(i===0&&!INTRO)?1:eo5(p(lt,0,.6)),to=i===S.length-1?0:eio(p(lt,dur-.45,.45));
+    sc.root.style.opacity=Math.min(ti,1-to);sc.root.style.transform=`scale(${lerp(1.035,1,ti)*(1+to*.04)})`;sc.root.style.filter=(ti<1||to>0)?`blur(${(1-ti)*10+to*10}px)`:'none';
+    jobs.push(sc.update(sc,smap(i,lt)))});
+  const cp=(window.__CAP||[]).find(c=>T>=c[0]&&T<c[1]);SUB.style.display=cp?'block':'none';if(cp&&SUB.textContent!==cp[2])SUB.textContent=cp[2];
+  // AI agent avatar: a blue grid that ripples diagonally
+  GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
+  await Promise.all(jobs);
+};
+window.__ready=Promise.all([document.fonts.load('600 20px Geist'),document.fonts.load('400 20px Geist'),document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>window.render(0)).then(()=>true);
+</script></body></html>
