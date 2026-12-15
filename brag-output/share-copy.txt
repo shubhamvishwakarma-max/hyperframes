@@ -1,0 +1,1 @@
+400 Platinum customers used to share one WhatsApp group, so every complaint, phone number and price was visible to everyone. Now each customer gets a private group on one shared support number, every message becomes a Zendesk ticket, and AI agents, SLA alerts and voice-note insights do the rest.

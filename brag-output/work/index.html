@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0A1020;font-family:Inter,"Noto Color Emoji",sans-serif;color:#EAF0FA;-webkit-font-smoothing:antialiased}
+#root{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#bg{position:absolute;inset:0}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px);background-size:36px 36px}
+.panel{position:absolute;background:#101A2E;border:1px solid rgba(255,255,255,.08);border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+.hdr{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:16px;padding:0 24px;background:#1A2733;border-bottom:1px solid rgba(255,255,255,.06)}
+.av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#0A1020;flex:none}
+.ht{font-size:22px;font-weight:700;line-height:1.15}
+.hs{font-size:16px;color:#8FA3B8;font-weight:500}
+.chatbg{position:absolute;left:0;right:0;top:84px;bottom:0;background:#0E1A24;overflow:hidden}
+.bub{position:absolute;max-width:78%;padding:12px 16px 12px;border-radius:16px;font-size:20px;line-height:1.35;background:#1F2C34;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.bub.out{background:#005C4B}
+.bub .nm{font-size:16px;font-weight:700;margin-bottom:3px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.02em}
+.card{position:absolute;background:#141F36;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.lbl{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.big{font-size:26px;font-weight:700;margin-top:6px}
+.sm{font-size:19px;color:#A9B8CC;margin-top:6px;line-height:1.4}
+#cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);max-width:1560px;padding:16px 34px;border-radius:18px;background:rgba(6,10,20,.78);border:1px solid rgba(255,255,255,.08);font-size:33px;font-weight:600;line-height:1.3;text-align:center;letter-spacing:-.005em;white-space:nowrap}
+#head{position:absolute;left:80px;top:56px}
+#eyebrow{font-size:17px;font-weight:800;letter-spacing:.2em;color:#25D366}
+#title{font-size:42px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+#brand{position:absolute;right:80px;top:66px;font-size:17px;font-weight:700;letter-spacing:.16em;color:#62738C;text-transform:uppercase}
+.scene{position:absolute;inset:0}
+.tile{position:absolute;border-radius:6px}
+.zd{background:#03363D}
+</style></head>
+<body><div id="root">
+<div id="bg"><div class="dots"></div><div id="spot" class="abs" style="inset:0"></div><div id="vig" class="abs" style="inset:0"></div></div>
+<div id="stage"></div>
+<svg id="chr" class="abs" width="600" height="620" viewBox="0 0 600 620" style="left:20px;top:330px;overflow:visible">
+ <defs>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#25D366" stop-opacity=".55"/><stop offset="1" stop-color="#25D366" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse id="lightpool" cx="290" cy="300" rx="300" ry="260" fill="url(#glow)"/>
+ <!-- chair -->
+ <rect x="160" y="160" width="260" height="320" rx="46" fill="#18223B"/>
+ <!-- hair back -->
+ <g id="headg">
+  <circle cx="290" cy="190" r="80" fill="#2A1B17"/>
+  <circle id="bun" cx="290" cy="104" r="32" fill="#2A1B17"/>
+ </g>
+ <!-- neck & torso -->
+ <rect x="268" y="248" width="44" height="66" rx="12" fill="#B87D5F"/>
+ <path d="M150 480 Q150 330 236 304 L344 304 Q430 330 430 480 Z" fill="#2B3A67"/>
+ <path d="M262 304 L290 352 L318 304 Z" fill="#E8EEF7"/>
+ <path d="M236 304 L272 380 L262 304 Z" fill="#22305A"/><path d="M344 304 L308 380 L318 304 Z" fill="#22305A"/>
+ <!-- badge -->
+ <rect x="350" y="360" width="34" height="22" rx="5" fill="#25D366" opacity=".9"/>
+ <!-- head front -->
+ <g id="faceg">
+  <ellipse cx="290" cy="200" rx="62" ry="72" fill="#C98E6E"/>
+  <ellipse id="facelight" cx="290" cy="228" rx="58" ry="44" fill="#25D366" opacity=".07"/>
+  <path d="M226 196 Q228 122 290 120 Q354 122 354 192 Q336 150 290 148 Q244 150 226 196Z" fill="#2A1B17"/>
+  <ellipse cx="228" cy="208" rx="9" ry="14" fill="#B87D5F"/><ellipse cx="352" cy="208" rx="9" ry="14" fill="#B87D5F"/>
+  <g id="eyes"><ellipse cx="268" cy="206" rx="6" ry="8" fill="#1B1414"/><ellipse cx="312" cy="206" rx="6" ry="8" fill="#1B1414"/></g>
+  <line id="browL" x1="256" y1="188" x2="278" y2="186" stroke="#2A1B17" stroke-width="5" stroke-linecap="round"/>
+  <line id="browR" x1="302" y1="186" x2="324" y2="188" stroke="#2A1B17" stroke-width="5" stroke-linecap="round"/>
+  <ellipse id="blushL" cx="252" cy="232" rx="11" ry="6" fill="#E8836F" opacity="0"/>
+  <ellipse id="blushR" cx="328" cy="232" rx="11" ry="6" fill="#E8836F" opacity="0"/>
+  <path id="mouth" d="M274 244 Q290 252 306 244" stroke="#6B2E2A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path id="sweat" d="M362 160 Q370 176 362 184 Q354 176 362 160Z" fill="#8FD3FF" opacity="0"/>
+  <g id="stress" opacity="0" stroke="#F04452" stroke-width="4" stroke-linecap="round"><line x1="370" y1="120" x2="384" y2="104"/><line x1="380" y1="136" x2="398" y2="128"/><line x1="358" y1="112" x2="362" y2="94"/></g>
+ </g>
+ <!-- arms -->
+ <g id="armL"><path d="M178 360 Q150 420 196 470" stroke="#2B3A67" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="204" cy="472" r="17" fill="#C98E6E"/></g>
+ <g id="armR"><path d="M402 360 Q430 420 384 470" stroke="#2B3A67" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="376" cy="472" r="17" fill="#C98E6E"/></g>
+ <!-- desk -->
+ <rect x="-40" y="484" width="660" height="22" rx="6" fill="#2C3448"/>
+ <rect x="-20" y="506" width="620" height="110" fill="#161D2E"/>
+ <!-- laptop -->
+ <rect x="206" y="364" width="168" height="120" rx="10" fill="#C9D2E3"/>
+ <circle id="lapdot" cx="290" cy="420" r="12" fill="#25D366"/>
+ <rect x="190" y="478" width="200" height="8" rx="4" fill="#9AA6BB"/>
+ <!-- mug -->
+ <g id="mug"><rect x="70" y="436" width="44" height="50" rx="8" fill="#E8EEF7"/><path d="M114 448 Q134 452 114 472" stroke="#E8EEF7" stroke-width="7" fill="none"/>
+  <g id="steam" opacity="0" stroke="#AFC0D6" stroke-width="4" fill="none" stroke-linecap="round"><path id="st1" d="M84 426 Q76 412 84 398"/><path id="st2" d="M100 426 Q108 410 100 394"/></g></g>
+ <!-- plant -->
+ <rect x="-6" y="440" width="44" height="46" rx="6" fill="#3A4766"/>
+ <path d="M16 440 Q-10 400 6 380 Q18 410 16 440 Q30 396 48 388 Q40 420 16 440" fill="#1F9D57"/>
+ <!-- phone on stand -->
+ <g id="phone"><rect x="452" y="392" width="56" height="92" rx="9" fill="#0B0F17"/><rect x="457" y="400" width="46" height="74" rx="5" fill="#16314A"/>
+  <g id="pbadge"><circle cx="506" cy="394" r="17" fill="#F04452"/><text id="pcount" x="506" y="400" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">0</text></g></g>
+</svg>
+<div id="head"><div id="eyebrow"></div><div id="title"></div></div>
+<div id="brand">Platinum Customer Support</div>
+<div id="cap"></div>
+</div>
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+function el(tag,cls,style,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!=null)e.innerHTML=html;(parent||document.body).appendChild(e);return e}
+function svgEl(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function hash(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+// appear: opacity + translate + scale
+function ap(node,t,a,d=.45,dy=18,s0=1){const k=eo(p(t,a,d));node.style.opacity=k;node.style.transform=`translateY(${(1-k)*dy}px) scale(${lerp(s0,1,back(p(t,a,d)))})`;return k}
+function popIn(node,t,a,d=.45){const k=p(t,a,d);node.style.opacity=eo(k);node.style.transform=`scale(${lerp(.6,1,back(k))})`;return k}
+function mix(c1,c2,k){const a=c1.match(/\w\w/g).map(h=>parseInt(h,16)),b=c2.match(/\w\w/g).map(h=>parseInt(h,16));return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],k)).toString(16).padStart(2,'0')).join('')}
+const G='#25D366',AMB='#F5A524',RED='#F04452',VIO='#7C5CFF',TEAL='#03363D';
+const stage=$('stage');
+
+// ---------- scenes ----------
+const S=[];
+function scene(start,end,eyebrow,title,build,update){const root=el('div','scene','',null,stage);const sc={start,end,eyebrow,title,root,update};build(root,sc);S.push(sc);return sc}
+
+// ===== Scene 1: the problem =====
+scene(0,12,'01 / 07','The problem',(r,sc)=>{
+  const win=el('div','panel','left:690px;top:160px;width:760px;height:720px',null,r);sc.win=win;
+  el('div','hdr','',`<div class="av" style="background:#8FA3B8">PC</div><div><div class="ht">Platinum Customers</div><div class="hs" id="s1members">400 participants</div></div>`,win);
+  const body=el('div','chatbg','',null,win);
+  const msgs=[
+   ['Mehta Textiles','#F5A524','Our shipment for PO-2291 is 2 days late.',0.5],
+   ['Orbit Logistics','#7CC4FF','The invoice shows the wrong GST number.',1.5],
+   ['Sunrise Pharma','#FF8FB1','Same delay here. Any update?',2.4],
+   ['Kapoor Retail','#B69CFF','Please call me on +91 98765 43210, it\'s urgent.',3.2,'exposed'],
+   ['Orbit Logistics','#7CC4FF','Why can everyone see our complaints?',5.0],
+   ['Greenfield Foods','#25D366','Is anyone from support here??',5.8],
+   ['Nova Electronics','#FFD166','We agreed ₹4.2L for the annual plan, right?',6.5,'exposed2'],
+   ['Mehta Textiles','#F5A524','Still waiting… escalating this.',7.9],
+   ['Sunrise Pharma','#FF8FB1','+1',8.4],
+   ['Greenfield Foods','#25D366','Hello??',8.8],
+   ['Kapoor Retail','#B69CFF','This is unacceptable.',9.2],
+   ['Nova Electronics','#FFD166','Escalating to management.',9.6],
+  ];
+  sc.msgs=msgs.map(([n,c,txt,a,flag])=>{
+    const b=el('div','bub',`left:22px;top:0`,`<div class="nm" style="color:${c}">${n}</div><div>${txt}</div>`,body);
+    let tag=null;if(flag){tag=el('div','pill',`background:rgba(240,68,82,.18);color:#FF6B78;border:1px solid rgba(240,68,82,.5);margin-top:10px;opacity:0`,flag=='exposed'?'● Phone number visible to all 400':'● Pricing visible to all 400',b)}
+    return {b,a,tag};
+  });
+  sc.body=body;
+  // escalation meter
+  const m=el('div','card','left:1500px;top:250px;width:330px;height:460px;padding:26px',`<div class="lbl" style="color:#8FA3B8">Escalation risk</div><div id="s1lvl" class="big" style="font-size:40px;margin-top:10px">Low</div>`,r);
+  sc.meter=m;
+  const track=el('div','', 'position:absolute;left:26px;right:26px;bottom:30px;height:280px;border-radius:14px;background:rgba(255,255,255,.06);overflow:hidden',null,m);
+  sc.fill=el('div','','position:absolute;left:0;right:0;bottom:0;border-radius:14px',null,track);
+  sc.unread=el('div','card',`left:1500px;top:740px;width:330px;padding:18px 26px`,`<div class="lbl" style="color:#8FA3B8">Unread</div><div class="big" id="s1unread" style="font-size:40px">0</div>`,r);
+},(sc,t)=>{
+  ap(sc.win,t,0,.5,30,.96);
+  let y=16;const H=sc.body.clientHeight||636;
+  const lay=sc.msgs.map(m=>{const k=eo(p(t,m.a,.35));const h=m.b.offsetHeight+12;const top=y;y+=h*k;return{m,k,top}});
+  const scroll=Math.max(0,y-H+8);
+  lay.forEach(({m,k,top})=>{m.b.style.opacity=k;m.b.style.transform=`translateY(${top-scroll+(1-k)*20}px) scale(${lerp(.92,1,k)})`;if(m.tag)m.tag.style.opacity=eo(p(t,m.a+.5,.3))});
+  const lv=eio(p(t,.5,9.5));
+  sc.fill.style.height=(8+lv*92)+'%';
+  sc.fill.style.background=`linear-gradient(0deg,${G},${mix('25D366','F5A524',clamp(lv*2))},${mix('F5A524','F04452',clamp(lv*2-1))})`;
+  $('s1lvl').textContent=lv<.3?'Low':lv<.62?'Rising':lv<.9?'High':'Critical';
+  $('s1lvl').style.color=lv<.3?G:lv<.62?AMB:RED;
+  const un=Math.min(Math.round(Math.pow(clamp(t/10),1.6)*400),400);$('s1unread').textContent=un>=400?'400+':un;
+  ap(sc.meter,t,.3,.5);ap(sc.unread,t,.5,.5);
+  const sh=t>10.2?Math.sin(t*70)*4*p(t,10.2,.3)*(1-p(t,11.4,.4)):0;sc.win.style.transform+=` translateX(${sh}px)`;
+});
+
+// ===== Scene 2: the transformation =====
+scene(12,24,'02 / 07','The transformation',(r,sc)=>{
+  sc.old=el('div','panel','left:690px;top:160px;width:760px;height:720px;background:#0E1A24',null,r);
+  const gx=700,gy=210,ts=20,gap=7;sc.tiles=[];
+  for(let i=0;i<400;i++){const c=i%20,rw=Math.floor(i/20);const t=el('div','tile',`left:${gx+c*(ts+gap)}px;top:${gy+rw*(ts+gap)}px;width:${ts}px;height:${ts}px;background:#1E6B4A`,null,r);
+    const d=Math.hypot(c-9.5,rw-9.5);t._a=1.0+d*.13+hash(i)*.35;sc.tiles.push(t)}
+  sc.hl=sc.tiles[9*20+12];
+  sc.count=el('div','',`left:${gx}px;top:770px;width:533px;text-align:center;font-size:30px;font-weight:800`,`<span id="s2n" style="color:${G}">0</span> private groups`,r);sc.count.classList.add('abs');
+  const svg=svgEl('svg',{width:1920,height:1080,style:'position:absolute;left:0;top:0;overflow:visible'},r);sc.svg=svg;
+  sc.lines=[];for(let k=0;k<9;k++){const y0=230+k*62;const d=`M1236 ${y0} C1320 ${y0} 1330 490 1400 490`;const pth=svgEl('path',{d,stroke:G,'stroke-width':2.5,fill:'none',opacity:.7},svg);sc.lines.push(pth)}
+  sc.zl=svgEl('path',{d:'M1490 490 L1640 490',stroke:'#3FD0C9','stroke-width':3,fill:'none'},svg);
+  sc.dots=[];for(let k=0;k<14;k++){sc.dots.push(svgEl('circle',{r:5,fill:'#BFFFD8',opacity:0},svg))}
+  sc.phone=el('div','',`left:1350px;top:400px;width:180px;text-align:center`,`<div style="width:100px;height:100px;margin:0 auto;border-radius:50%;background:${G};display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(37,211,102,.5)"><svg width="48" height="48" viewBox="0 0 24 24"><path fill="#0A1020" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div><div style="font-size:22px;font-weight:800;margin-top:16px;line-height:1.2">1 shared<br>support number</div>`,r);sc.phone.classList.add('abs');
+  sc.zd=el('div','',`left:1610px;top:400px;width:210px;text-align:center`,`<div class="zd" style="width:100px;height:100px;margin:0 auto;border-radius:26px;display:flex;align-items:center;justify-content:center;border:2px solid #3FD0C9;font-size:40px;font-weight:900;color:#3FD0C9">Z</div><div style="font-size:22px;font-weight:800;margin-top:16px;line-height:1.2">Zendesk</div>`,r);sc.zd.classList.add('abs');
+  sc.zoom=el('div','card',`left:780px;top:330px;width:440px;padding:0;overflow:hidden`,`
+   <div style="background:#1A2733;padding:18px 22px;display:flex;gap:14px;align-items:center"><div class="av" style="background:#F5A524">MT</div><div><div class="ht" style="font-size:20px">Mehta Textiles · Platinum</div><div class="hs">Private support group</div></div></div>
+   <div style="padding:18px 22px;font-size:19px;line-height:2">
+    <div><span style="color:#F5A524;font-weight:700">●</span>&nbsp; Anil · Mehta Textiles</div>
+    <div><span style="color:${G};font-weight:700">●</span>&nbsp; Platinum Support</div>
+    <div class="pill" style="background:rgba(37,211,102,.15);color:${G};margin-top:8px">Private · 2 participants</div></div>`,r);
+},(sc,t)=>{
+  const o=p(t,0,.9);sc.old.style.opacity=1-eo(o);sc.old.style.transform=`scale(${lerp(1,.5,eio(o))})`;
+  sc.tiles.forEach((n,i)=>{const k=p(t,n._a,.4);n.style.opacity=eo(k);n.style.transform=`scale(${back(k)})`;
+    const lit=(t>9.6&&n===sc.hl)?1:0;n.style.background=lit?G:mix('1E6B4A','25D366',.35*(0.5+0.5*Math.sin(t*2+i*.7))*eo(p(t,8,1)));n.style.boxShadow=lit?'0 0 24px #25D366':'none'});
+  $('s2n').textContent=Math.round(400*eio(p(t,1.0,2.6)));ap(sc.count,t,1,.5);
+  sc.lines.forEach((l,k)=>{const L=l.getTotalLength();l.setAttribute('stroke-dasharray',L);l.setAttribute('stroke-dashoffset',L*(1-eio(p(t,4+k*.06,1))))});
+  popIn(sc.phone,t,4.8,.5);
+  const L2=150;sc.zl.setAttribute('stroke-dasharray',L2);sc.zl.setAttribute('stroke-dashoffset',L2*(1-eio(p(t,6.4,.7))));
+  popIn(sc.zd,t,6.9,.5);
+  sc.dots.forEach((d,k)=>{if(t<7.4){d.setAttribute('opacity',0);return}const ph=((t-7.4)*.55+k/14)%1;const line=k<9?sc.lines[k]:null;
+    let x,y;if(line&&ph<.75){const L=line.getTotalLength();const pt=line.getPointAtLength(L*ph/.75);x=pt.x;y=pt.y}else{const q=line?(ph-.75)/.25:ph;x=1490+150*q;y=490}
+    d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('opacity',.9*p(t,7.4,.4)*(1-p(t,9.6,.4)*.6))});
+  const zk=popIn(sc.zoom,t,9.9,.55);sc.zoom.style.transformOrigin='70% 40%';
+});
+
+// ===== Scene 3: Zendesk integration =====
+function waFrame(parent,left,top,w,h,title,sub,abbr,col){const f=el('div','panel',`left:${left}px;top:${top}px;width:${w}px;height:${h}px`,null,parent);
+  el('div','hdr','',`<div class="av" style="background:${col}">${abbr}</div><div><div class="ht">${title}</div><div class="hs">${sub}</div></div>`,f);
+  const b=el('div','chatbg','',null,f);return{f,b}}
+scene(24,39,'03 / 07','Zendesk, built in',(r,sc)=>{
+  sc.wa=waFrame(r,690,160,450,700,'Mehta Textiles · Platinum','Anil, Platinum Support','MT','#F5A524');
+  sc.m1=el('div','bub','left:20px;top:24px',`<div class="nm" style="color:#F5A524">Anil · Mehta Textiles</div>PO-2291 is delayed by 2 days. Can you check?`,sc.wa.b);
+  sc.m2=el('div','bub out','right:20px;top:200px',`<div class="nm" id="attr" style="color:#7DFFB5;display:inline-block;padding:2px 8px;margin-left:-8px;border-radius:8px">Karan · Support Team</div><div>Checked with logistics. It ships today, tracking link by 4 PM.</div>`,sc.wa.b);
+  sc.m2pill=el('div','pill',`position:absolute;right:20px;top:392px;background:rgba(37,211,102,.14);color:${G}`,'✓ Sent from the shared support number',sc.wa.b);
+  // zendesk
+  const z=el('div','panel','left:1250px;top:160px;width:590px;height:700px;background:#F3F5F7;color:#18242E',null,r);sc.z=z;
+  el('div','',`position:absolute;left:0;right:0;top:0;height:70px;background:${TEAL};display:flex;align-items:center;padding:0 24px;gap:14px;color:#fff`,`<div style="width:36px;height:36px;border-radius:9px;background:#3FD0C9;color:${TEAL};font-weight:900;display:flex;align-items:center;justify-content:center">Z</div><div style="font-weight:800;font-size:21px">Zendesk Support</div>`,z);
+  sc.tk=el('div','',`position:absolute;left:24px;right:24px;top:92px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(0,0,0,.08)`,`
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:22px">Ticket #48213</div><div id="tstat" class="pill" style="background:#FFE7B3;color:#8A5A00">New</div></div>
+    <div style="font-size:17px;color:#5B6B78;margin-top:6px">Mehta Textiles · Platinum · via WhatsApp group</div>
+    <div style="font-size:19px;margin-top:14px;padding:14px 16px;background:#F3F5F7;border-radius:12px;line-height:1.4"><b>Anil:</b> PO-2291 is delayed by 2 days. Can you check?</div>`,z);
+  sc.rep=el('div','',`position:absolute;left:24px;right:24px;top:340px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(0,0,0,.08)`,`
+    <div style="display:flex;gap:12px;align-items:center"><div class="av" style="background:#3FD0C9;width:42px;height:42px;font-size:16px">KS</div><div><div style="font-weight:800;font-size:19px">Karan S.</div><div style="font-size:15px;color:#5B6B78">Public reply</div></div></div>
+    <div id="rtxt" style="font-size:19px;margin-top:14px;min-height:84px;line-height:1.4;padding:12px 14px;border:2px solid #D5DCE2;border-radius:12px"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px"><div id="sendb" style="background:${TEAL};color:#fff;font-weight:800;font-size:18px;padding:10px 22px;border-radius:10px">Send</div></div>`,z);
+  sc.zpill=el('div','pill',`position:absolute;left:24px;top:640px;background:#DDF6E8;color:#0D7A43`,'✓ Delivered to the Mehta Textiles group',z);
+  sc.pk=el('div','',`left:0;top:0;width:54px;height:54px;border-radius:50%;background:${G};box-shadow:0 0 30px ${G};display:flex;align-items:center;justify-content:center;font-weight:900;color:#0A1020;font-size:22px`,'✉',r);sc.pk.classList.add('abs');
+},(sc,t)=>{
+  ap(sc.wa.f,t,0,.5,30);ap(sc.z,t,.2,.5,30);
+  ap(sc.m1,t,1.2,.4);
+  ap(sc.tk,t,3.3,.45);
+  const reply='Checked with logistics. It ships today, tracking link by 4 PM.';
+  ap(sc.rep,t,4.6,.45);
+  const n=Math.floor(reply.length*p(t,5.2,2.6));$('rtxt').innerHTML=reply.slice(0,n)+(t>5.1&&t<8.2&&Math.floor(t*3)%2?'<span style="color:#3FD0C9">|</span>':'');
+  const press=t>8.2&&t<8.45;$('sendb').style.transform=`scale(${press?.92:1})`;
+  // status
+  const st=t<4.8?['New','#FFE7B3','#8A5A00']:t<11?['Open','#FFD9DC','#B0202E']:['Pending','#DCE6FF','#2B4BB0'];
+  const ts=$('tstat');ts.textContent=st[0];ts.style.background=st[1];ts.style.color=st[2];
+  ap(sc.m2,t,9.4,.45);sc.m2pill.style.opacity=eo(p(t,10.6,.4));sc.zpill.style.opacity=eo(p(t,9.5,.4));
+  const at=$('attr');const hk=p(t,10.2,.5)*(1-p(t,13.5,.6));at.style.background=`rgba(125,255,181,${.22*eo(hk)})`;at.style.boxShadow=`0 0 0 ${2*eo(hk)}px rgba(125,255,181,.6)`;
+  // packet flights
+  let k=-1,x0,y0,x1,y1;
+  if(t>1.8&&t<3.4){k=p(t,1.9,1.3);x0=1100;y0=300;x1=1290;y1=220}
+  else if(t>8.3&&t<9.6){k=p(t,8.35,1.1);x0=1290;y0=640;x1=1100;y1=420}
+  if(k>=0){const e=eio(k);const x=lerp(x0,x1,e),y=lerp(y0,y1,e)-Math.sin(e*Math.PI)*120;sc.pk.style.opacity=Math.sin(Math.min(k,1)*Math.PI)*1.6>1?1:Math.sin(k*Math.PI)*1.6;sc.pk.style.transform=`translate(${x-27}px,${y-27}px)`}else sc.pk.style.opacity=0;
+});
+
+// ===== Scene 4: AI automation =====
+scene(39,53,'04 / 07','AI agents on every group',(r,sc)=>{
+  sc.wa=waFrame(r,690,160,450,700,'Mehta Textiles · Platinum','Anil, Platinum Support','MT','#F5A524');
+  const B=sc.wa.b;
+  sc.q=el('div','bub','left:20px;top:20px',`<div class="nm" style="color:#F5A524">Anil · Mehta Textiles</div>What are your support hours?`,B);
+  sc.a=el('div','bub out','right:20px;top:112px',`<div class="nm" style="color:#C9B8FF">AI agent · instant reply</div>Mon–Sat, 9 AM–9 PM. I can answer quick questions anytime.`,B);
+  sc.sys=el('div','pill','position:absolute;left:50%;top:268px;margin-left:-150px;width:300px;justify-content:center;background:#1A2733;color:#9FD9B8','Ticket #48213 solved ✓',B);
+  sc.cs=el('div','bub out','right:20px;top:314px;width:330px',`<div class="nm" style="color:#7DFFB5">Platinum Support</div>How was your support experience?<div id="stars" style="font-size:34px;letter-spacing:6px;margin-top:6px"></div>`,B);
+  sc.xs=el('div','bub out','right:20px;top:482px;width:360px',`<div class="nm" style="color:#7DFFB5">Platinum Support</div>Your plan qualifies for Express Dispatch. Reply YES for details.`,B);
+  // orb
+  sc.orb=el('div','',`left:1150px;top:455px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B9A6FF,${VIO} 55%,#3B228F);box-shadow:0 0 70px rgba(124,92,255,.7);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff`,'AI',r);sc.orb.classList.add('abs');
+  const cards=[
+   ['Summary','Delayed PO-2291 · dispatched today · customer informed of tracking ETA.',3.4],
+   ['Customer record · from backend','Plan: Platinum · Open orders: 3 · Account manager: Neha',5.9],
+   ['Suggested reply for Karan','"Your tracking link is ready. Anything else we can help with?"',8.2]];
+  sc.cards=cards.map(([h,b,a],i)=>{const c=el('div','card',`left:1290px;top:${190+i*200}px;width:550px;height:170px`,`<div class="lbl" style="color:#B9A6FF">${h}</div><div class="sm" style="color:#E3E9F3;font-size:21px">${b}</div>`,r);c._a=a;return c});
+  const svg=svgEl('svg',{width:1920,height:1080,style:'position:absolute;left:0;top:0;overflow:visible;pointer-events:none'},r);
+  sc.beams=cards.map((c,i)=>svgEl('path',{d:`M1240 500 C1265 500 1262 ${275+i*200} 1290 ${275+i*200}`,stroke:VIO,'stroke-width':3,fill:'none'},svg));
+  sc.beamQ=svgEl('path',{d:'M1150 500 C1110 500 1120 230 1100 210',stroke:VIO,'stroke-width':3,fill:'none','stroke-dasharray':'6 8'},svg);
+},(sc,t)=>{
+  ap(sc.wa.f,t,0,.5,30);popIn(sc.orb,t,.4,.5);
+  const pulse=1+.05*Math.sin(t*4);sc.orb.style.transform+=` scale(${pulse})`;
+  ap(sc.q,t,.9,.4);ap(sc.a,t,2.0,.4);
+  sc.beamQ.style.opacity=eo(p(t,1.6,.3))*(1-p(t,3.0,.4));
+  sc.cards.forEach((c,i)=>{ap(c,t,c._a,.5,20);const L=200;sc.beams[i].setAttribute('stroke-dasharray',L);sc.beams[i].setAttribute('stroke-dashoffset',L*(1-eio(p(t,c._a-.35,.4))))});
+  ap(sc.sys,t,9.6,.4);ap(sc.cs,t,10.1,.4);
+  const sf=Math.floor(clamp((t-10.6)/.2,0,5));$('stars').innerHTML='<span style="color:#FFC940">'+'★'.repeat(sf)+'</span><span style="color:#3A5160">'+'★'.repeat(5-sf)+'</span>';
+  ap(sc.xs,t,11.9,.45);
+});
+
+// ===== Scene 5: SLA monitoring =====
+scene(53,64,'05 / 07','Real-time SLA monitoring',(r,sc)=>{
+  const P=el('div','panel','left:690px;top:160px;width:1150px;height:700px',null,r);sc.P=P;
+  el('div','',`position:absolute;left:30px;top:24px;font-size:26px;font-weight:800`,`SLA Monitor <span style="font-size:18px;color:#8FA3B8;font-weight:600;margin-left:12px">400 groups</span> <span id="live" style="font-size:15px;color:${G};font-weight:800;margin-left:12px;letter-spacing:.1em">● LIVE</span>`,P);
+  sc.tiles=[];const cols=25,ts=24,gap=6,gx=30,gy=96;
+  for(let i=0;i<400;i++){const c=i%cols,rw=Math.floor(i/cols);sc.tiles.push(el('div','tile',`left:${gx+c*(ts+gap)}px;top:${gy+rw*(ts+gap)}px;width:${ts}px;height:${ts}px`,null,P))}
+  sc.ev={37:[2.0,8.9],118:[2.6,9.3],251:[3.1,9.7],305:[2.2,8.4]};// amber start, resolve
+  sc.redAt=4.2;sc.redTile=305;
+  const sb=(lbl,col,top,id)=>el('div','',`position:absolute;left:800px;top:${top}px;width:320px;padding:20px 24px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)`,`<div class="lbl" style="color:${col}">${lbl}</div><div id="${id}" style="font-size:52px;font-weight:800;margin-top:4px">0</div>`,P);
+  sc.sb=[sb('On track',G,96,'s5ok'),sb('5-min breach',AMB,276,'s5a'),sb('10-min breach',RED,456,'s5r')];
+  sc.pop=el('div','card',`left:0;top:0;width:360px;padding:18px 20px`,`<div class="lbl" style="color:${RED}">10-min breach</div><div class="big" style="font-size:22px">Nova Electronics</div><div class="sm">No reply for 10:24</div><div id="asg" style="margin-top:12px;background:${G};color:#0A1020;font-weight:800;font-size:18px;padding:10px 16px;border-radius:10px;text-align:center">Assign to Karan →</div>`,P);
+  sc.cur=el('div','',`left:0;top:0;width:40px;height:40px`,`<svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-2.6 1.4-3.6-7.6L4 18z" fill="#fff" stroke="#0A1020" stroke-width="1.2"/></svg>`,r);sc.cur.classList.add('abs');
+  sc.rip=el('div','',`left:0;top:0;width:60px;height:60px;border-radius:50%;border:3px solid #fff`,null,r);sc.rip.classList.add('abs');
+},(sc,t)=>{
+  ap(sc.P,t,0,.5,30);
+  let a=0,rd=0;
+  sc.tiles.forEach((n,i)=>{const k=p(t,.3+(i%25)*.02+Math.floor(i/25)*.03,.3);let col='#1E7A4E',sh='none',s=1;
+    const e=sc.ev[i];if(e&&t>e[0]&&t<e[1]){col=AMB;a++;if(i===sc.redTile&&t>sc.redAt){col=RED;a--;rd++;s=1+.15*Math.abs(Math.sin(t*5));sh='0 0 22px #F04452'}else sh='0 0 14px rgba(245,165,36,.7)'}
+    else if(e&&t>=e[1]&&t<e[1]+.8){col=G;sh='0 0 16px #25D366'}
+    n.style.background=col;n.style.boxShadow=sh;n.style.opacity=eo(k);n.style.transform=`scale(${s*back(k)})`});
+  $('s5ok').textContent=400-a-rd;$('s5a').textContent=a;$('s5r').textContent=rd;
+  $('s5a').style.color=a?AMB:'#EAF0FA';$('s5r').style.color=rd?RED:'#EAF0FA';
+  sc.sb.forEach((b,i)=>ap(b,t,.5+i*.15,.45));
+  $('live').style.opacity=.4+.6*(Math.floor(t*2)%2);
+  // cursor
+  const tile=sc.tiles[sc.redTile];const tx=690+parseFloat(tile.style.left)+12,ty=160+parseFloat(tile.style.top)+12;
+  const btn={x:690+parseFloat(tile.style.left)+40+180,y:160+parseFloat(tile.style.top)-30+150};
+  let cx,cy;const m1=eio(p(t,4.9,1.1)),m2=eio(p(t,6.6,.8));
+  cx=lerp(1700,tx,m1);cy=lerp(960,ty,m1);cx=lerp(cx,btn.x,m2);cy=lerp(cy,btn.y,m2);
+  if(t>8.6){const m3=eio(p(t,8.6,1));cx=lerp(cx,1640,m3);cy=lerp(cy,980,m3)}
+  sc.cur.style.opacity=eo(p(t,4.7,.3))*(1-p(t,9.6,.4));sc.cur.style.transform=`translate(${cx-6}px,${cy-4}px)`;
+  const click=(t>6.0&&t<6.5)?p(t,6.0,.5):(t>7.5&&t<8.0)?p(t,7.5,.5):-1;
+  if(click>=0){sc.rip.style.opacity=1-click;sc.rip.style.transform=`translate(${cx-30}px,${cy-30}px) scale(${.3+click})`}else sc.rip.style.opacity=0;
+  sc.pop.style.left=(parseFloat(tile.style.left)+40)+'px';sc.pop.style.top=(parseFloat(tile.style.top)-30)+'px';
+  const pk=p(t,6.15,.4);sc.pop.style.opacity=eo(pk)*(1-p(t,8.3,.35));sc.pop.style.transform=`scale(${lerp(.8,1,back(pk))})`;sc.pop.style.transformOrigin='0 0';
+  $('asg').style.transform=`scale(${t>7.5&&t<7.75?.94:1})`;$('asg').textContent=t>7.6?'Assigned ✓ Karan is replying':'Assign to Karan →';
+});
+
+// ===== Scene 6: business intelligence =====
+scene(64,80,'06 / 07','From conversations to intelligence',(r,sc)=>{
+  const chipsTxt=[['msg','"Another vendor is cheaper"'],['voice','0:42'],['msg','"Need bulk pricing"'],['csat','CSAT ★★★★☆'],['msg','"Thinking of switching"'],['voice','1:05'],['msg','"Can we upgrade?"'],['msg','"Delivery delayed again"'],['voice','0:18'],['csat','CSAT ★★★★★']];
+  const wave=(n)=>Array.from({length:n},(_,i)=>`<i style="display:inline-block;width:4px;margin-right:3px;border-radius:2px;background:#7DFFB5;height:${8+Math.round(hash(i+3)*20)}px;vertical-align:middle"></i>`).join('');
+  sc.chips=[];for(let i=0;i<30;i++){const [ty,tx]=chipsTxt[i%chipsTxt.length];
+    const html=ty==='voice'?`<span style="color:#7DFFB5;font-weight:800">▶</span> ${wave(12)} <span style="color:#8FA3B8">${tx}</span>`:ty==='csat'?`<span style="color:#FFC940">${tx}</span>`:tx;
+    const c=el('div','',`left:0;top:0;padding:10px 16px;border-radius:14px;background:${ty==='voice'?'#0F3B2C':'#1F2C34'};font-size:18px;white-space:nowrap;font-weight:600`,html,r);c.classList.add('abs');c._s=.1+i*.5;c._y=200+((i*0.618)%1)*600;sc.chips.push(c)}
+  sc.eng=el('div','',`left:1080px;top:430px;width:150px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center`,`<div style="width:110px;height:110px;border-radius:30px;transform:rotate(45deg);background:linear-gradient(135deg,${G},${VIO});box-shadow:0 0 70px rgba(124,92,255,.6)"></div><div style="font-size:18px;font-weight:800;margin-top:30px;letter-spacing:.06em">INSIGHTS</div>`,r);sc.eng.classList.add('abs');
+  const C=[[RED,'Churn risk','Orbit Logistics','3 complaints in 7 days · mentioned switching vendors',2.4],
+   [G,'Upsell opportunity','Mehta Textiles','Asked about bulk pricing twice this month',5.4],
+   [AMB,'Pricing comparison','Nova Electronics','"Another vendor quoted 8% lower"',8.3],
+   [VIO,'Voice note → insight','Sunrise Pharma','',11.2]];
+  sc.cards=C.map(([c,l,n,d,a],i)=>{const k=el('div','card',`left:1290px;top:${160+i*172}px;width:550px;height:156px;padding:18px 24px 18px 34px`,`<div style="position:absolute;left:0;top:0;bottom:0;width:8px;background:${c}"></div><div class="lbl" style="color:${c}">${l}</div><div class="big" style="font-size:24px;margin-top:4px">${n}</div><div class="sm" ${i==3?'id="vtx"':''} style="margin-top:4px">${d}</div>`,r);k._a=a;return k});
+},(sc,t)=>{
+  sc.chips.forEach((c,i)=>{const k=(t-c._s)/2.6;if(k<0||k>1){c.style.opacity=0;return}
+    const e=eio(k);const x=lerp(690,1110,e),y=lerp(c._y,505,e*e);c.style.opacity=Math.min(1,k*5)*(1-p(k,.75,.25));c.style.transform=`translate(${x-(c.offsetWidth*.5*e)}px,${y-20}px) scale(${lerp(1,.4,p(k,.6,.4))})`});
+  popIn(sc.eng,t,.2,.6);const rot=t*20;sc.eng.firstChild.style.transform=`rotate(${45+rot}deg) scale(${1+.04*Math.sin(t*5)})`;
+  sc.cards.forEach(c=>ap(c,t,c._a,.5,20));
+  const vt='"We need faster dispatch before the festive season."';const n=Math.floor(vt.length*p(t,12.2,1.6));
+  $('vtx').innerHTML=t<12.2?`<span style="color:#7DFFB5">▶ transcribing voice note…</span>`:vt.slice(0,n);
+});
+
+// ===== Scene 7: closing =====
+scene(80,90,'07 / 07','One connected ecosystem',(r,sc)=>{
+  const svg=svgEl('svg',{width:1920,height:1080,style:'position:absolute;left:0;top:0'},r);sc.svg=svg;
+  const cx=1265,cy=440,R=250;sc.c={cx,cy};sc.nodes=[];
+  const lg=svgEl('g',{},svg),ng=svgEl('g',{},svg);
+  for(let i=0;i<400;i++){const a=i/400*Math.PI*2-Math.PI/2;const rr=R+((i%4)-1.5)*14;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;
+    const l=svgEl('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:G,'stroke-width':.6,opacity:0},lg);const n=svgEl('circle',{cx:x,cy:y,r:4,fill:G,opacity:0},ng);sc.nodes.push([n,l,i])}
+  sc.hub=el('div','',`left:${cx-60}px;top:${cy-60}px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7DFFB5,${G} 55%,#0D7A43);box-shadow:0 0 90px rgba(37,211,102,.7);display:flex;align-items:center;justify-content:center;font-weight:900;color:#0A1020;font-size:22px;text-align:center;line-height:1.05`,'1<br>number',r);sc.hub.classList.add('abs');
+  const ln=(txt,top,size)=>{const e=el('div','',`left:640px;width:1250px;top:${top}px;text-align:center;font-size:${size}px;font-weight:800;letter-spacing:-.02em`,txt,r);e.classList.add('abs');return e};
+  sc.l1=ln('One connected ecosystem.',760,54);
+  sc.l2=ln(`<span style="color:${G}">400</span> personalised customer experiences.`,760,54);
+  sc.l3=ln('AI-powered support. Complete operational visibility.',760,44);
+  sc.fin=el('div','',`left:640px;width:1250px;top:300px;text-align:center`,`<div class="lbl" style="color:${G};font-size:18px;letter-spacing:.24em">Platinum Customer Support Automation</div>
+    <div style="font-size:84px;font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:22px">Every conversation,<br><span style="color:${G}">an opportunity.</span></div>
+    <div style="font-size:28px;color:#A9B8CC;margin-top:28px;font-weight:600">To deliver better service and drive growth.</div>`,r);sc.fin.classList.add('abs');
+},(sc,t)=>{
+  const out=eio(p(t,6.6,.6));
+  sc.nodes.forEach(([n,l,i])=>{const k=p(t,.2+i/400*2.2,.3);n.setAttribute('opacity',eo(k)*(1-out));l.setAttribute('opacity',.22*eo(p(t,.6+i/400*2.2,.4))*(1-out));
+    n.setAttribute('r',3.5+1.5*Math.max(0,Math.sin(t*3-i*.15)))});
+  const hk=popIn(sc.hub,t,.1,.6);sc.hub.style.opacity=eo(hk)*(1-out);sc.hub.style.transform+=` scale(${1-out*.5})`;
+  const seq=(e,a,b)=>{const k=eo(p(t,a,.45))*(1-eo(p(t,b,.35)));e.style.opacity=k;e.style.transform=`translateY(${(1-eo(p(t,a,.45)))*20}px)`};
+  seq(sc.l1,.4,2.5);seq(sc.l2,2.8,4.6);seq(sc.l3,4.9,6.5);
+  const fk=p(t,7.0,.7);sc.fin.style.opacity=eo(fk);sc.fin.style.transform=`translateY(${(1-eo(fk))*24}px) scale(${lerp(.97,1,eo(fk))})`;
+});
+
+// ---------- captions ----------
+const CAP=[
+ [0,12,['Imagine managing support for 400 Platinum customers through one common WhatsApp group.','Every complaint is visible to everyone.','Customer information is exposed, conversations get cluttered,','and a single issue can quickly become a bigger escalation.']],
+ [12,24,['What if every Platinum customer had their own dedicated WhatsApp support group?','One private channel per customer, connected to a single shared support number','and seamlessly integrated with Zendesk.','No unnecessary participants. Just focused, personalised support.']],
+ [24,39,['Every incoming customer message automatically creates a Zendesk ticket.','Agents can respond directly from Zendesk,','with updates instantly reaching the respective WhatsApp group.','Every response is attributed to the agent handling it,','while customers continue interacting with one shared support number.']],
+ [39,53,["But support doesn't stop at ticket management.",'AI agents answer FAQs, summarise conversations,','retrieve customer information from backend systems, and assist agents in real time.','Once a ticket closes, automated CSAT surveys','and relevant cross-sell messages follow.']],
+ [53,64,['With real-time SLA monitoring across all 400 groups,','support teams can instantly identify delayed responses,','track five- and ten-minute SLA breaches,','and take action before small issues become major escalations.']],
+ [64,80,['Every message, voice note and customer interaction','becomes valuable business intelligence.','Identify churn risks, uncover upsell opportunities,','track pricing comparisons,','and turn voice conversations into actionable customer insights.']],
+];
+const capChunks=[];CAP.forEach(([a,b,lines])=>{const s=a+.35,e=b-.45;const w=lines.map(l=>l.split(' ').length+2);const tot=w.reduce((x,y)=>x+y,0);let c=s;lines.forEach((l,i)=>{const d=(e-s)*w[i]/tot;capChunks.push([c,c+d,l]);c+=d})});
+window.__capChunks=capChunks;
+
+// ---------- character ----------
+function character(T){
+  // mood: stress 0..1, smile -1..1
+  let stress=clamp(T/10)*(1-p(T,12.5,2.5)), smile=T<12?lerp(.1,-1,clamp(T/9)):T<15?lerp(-1,.6,eio(p(T,12.5,2.5))):T<80?.6:lerp(.6,1,p(T,80,1));
+  if(T>=53&&T<64){const x=T-53;stress=Math.max(stress,.55*p(x,4,.5)*(1-p(x,8.2,.6)));smile=lerp(smile,-.3,p(x,4,.5)*(1-p(x,8.2,.6)))}
+  const typing=(T>24&&T<39)||(T>64&&T<78);
+  const bob=typing?Math.sin(T*22)*3:Math.sin(T*1.8)*1.2;
+  $('armL').setAttribute('transform',`translate(0 ${typing?Math.max(0,Math.sin(T*22))*-6:0})`);
+  $('armR').setAttribute('transform',`translate(0 ${typing?Math.max(0,Math.sin(T*22+1.7))*-6:0})`);
+  const lean=T>=80?eio(p(T,80,1.2)):0;
+  $('faceg').setAttribute('transform',`translate(0 ${bob*.4}) rotate(${(T<12?Math.sin(T*1.3)*2*stress:0)-lean*4} 290 230)`);
+  $('headg').setAttribute('transform',$('faceg').getAttribute('transform'));
+  const blink=(T*1000%3700)<120;$('eyes').setAttribute('transform',`translate(0 ${blink?203:0}) scale(1 ${blink?.02:1})`);
+  const br=12*stress;$('browL').setAttribute('transform',`rotate(${-br} 267 187) translate(0 ${-2*stress})`);$('browR').setAttribute('transform',`rotate(${br} 313 187) translate(0 ${-2*stress})`);
+  $('mouth').setAttribute('d',`M${274-smile*3} 246 Q290 ${246+smile*14} ${306+smile*3} 246`);
+  $('blushL').setAttribute('opacity',clamp(smile)*.6);$('blushR').setAttribute('opacity',clamp(smile)*.6);
+  $('sweat').setAttribute('opacity',clamp(stress*1.4-.3));$('sweat').setAttribute('transform',`translate(0 ${(T*30)%30*stress})`);
+  $('stress').setAttribute('opacity',clamp(stress*1.6-.7)*(.6+.4*Math.sin(T*12)));
+  // phone buzzing
+  const buzz=T<11.5?clamp(T/2):Math.max(0,1-p(T,11.5,.8));const un=Math.min(Math.round(Math.pow(clamp(T/10),1.6)*400),400);
+  $('pcount').textContent=un>99?'99+':un;$('pcount').setAttribute('font-size',un>99?11:15);
+  $('pbadge').setAttribute('opacity',T<13?(un>0?1:0)*(1-p(T,12,.6)):0);
+  $('phone').setAttribute('transform',`translate(${buzz*Math.sin(T*80)*2.5*(Math.floor(T*2)%2)} 0)`);
+  // light
+  const red=T<12?clamp(T/8):Math.max(0,1-p(T,12,1.5));const lc=mix('25D366','F04452',red);
+  document.querySelectorAll('#glow stop').forEach(s=>s.setAttribute('stop-color',lc));
+  $('lightpool').setAttribute('opacity',.35+.15*Math.sin(T*2));
+  $('facelight').setAttribute('fill',lc);$('lapdot').setAttribute('fill',lc);
+  // steam
+  $('steam').setAttribute('opacity',T>79?.8*eo(p(T,80,1)):0);
+  $('st1').setAttribute('transform',`translate(${Math.sin(T*2)*3} ${-((T*12)%8)})`);$('st2').setAttribute('transform',`translate(${Math.sin(T*2+1)*3} ${-((T*12+4)%8)})`);
+  // background tint
+  $('spot').style.background=`radial-gradient(900px 700px at 320px 640px, ${lc}22, transparent 70%), radial-gradient(1200px 900px at 1300px 500px, #13234A 0%, transparent 70%)`;
+  $('vig').style.background=`radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)${T>10&&T<12.5?`, radial-gradient(ellipse at center, transparent 40%, rgba(240,68,82,${.25*p(T,10,1)*(1-p(T,12,.5))}) 100%)`:''}`;
+}
+
+// ---------- master render ----------
+window.render=function(T){
+  character(T);
+  let hdr=null;
+  S.forEach((sc,i)=>{const dur=sc.end-sc.start;const lt=T-sc.start;
+    const visible=lt>=-0.01&&lt<dur+0.01;sc.root.style.display=visible?'block':'none';if(!visible)return;
+    const fin=i===0?1:eo(p(lt,0,.5));const fout=i===S.length-1?1:1-eio(p(lt,dur-.45,.45));
+    sc.root.style.opacity=Math.min(fin,fout);
+    sc.update(sc,lt);hdr={sc,lt,dur,i};
+  });
+  if(hdr){const {sc,lt,dur,i}=hdr;$('eyebrow').textContent=sc.eyebrow;$('title').textContent=sc.title;
+    const k=Math.min(eo(p(lt,.1,.5)),i===S.length-1?1:1-eio(p(lt,dur-.45,.4)));$('head').style.opacity=k;$('head').style.transform=`translateX(${(1-k)*-20}px)`}
+  const c=capChunks.find(([a,b])=>T>=a&&T<b);const cap=$('cap');
+  if(c){cap.textContent=c[2];const k=Math.min(p(T,c[0],.2),1-p(T,c[1]-.18,.18));cap.style.opacity=k;cap.style.display='block'}else cap.style.display='none';
+};
+window.__ready=document.fonts.ready.then(()=>{window.render(0);return true});
+</script></body></html>
