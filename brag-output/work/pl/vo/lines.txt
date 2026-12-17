@@ -6,7 +6,7 @@ Each interest is routed to the right team, with two-way Zoho sync, from the firs
 A PMS campaign journey qualifies the lead, shares the brochure, and books a call with an expert.
 Leads who aren't ready yet get nurture content matched to their interest and language, including Gujarati.
 A virtual RM, an AI agent, reactivates dormant accounts, answers service and market questions within compliance, and hands over to a human RM.
-Each RM also gets their own WhatsApp number for personal follow-up: confirming the call, opening the account, helping with the first trade, and reviewing the portfolio for PMS. And when the RM is busy, the virtual RM picks up.
+Then the RM takes over the same chat for follow-up: confirming the call, opening the account, helping with the first trade, and reviewing the portfolio for PMS. And when the RM is busy, the virtual RM picks up.
 Channel partners onboard right on WhatsApp, and funnel reporting shows every source, campaign and business.
 To begin, we need a few inputs from your team: qualifying questions for each business, Zoho API access, the rule for dormant accounts, your research content and languages, the partner process, and the WhatsApp numbers to use. Later, we can add RM governance, post-sales journeys, and your mutual fund launch.
 We'll start with four or five priority use cases, review them as mockups with your team, run a pilot, then expand. Every lead answered, routed and tracked, on WhatsApp.
