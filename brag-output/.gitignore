@@ -32,3 +32,8 @@ work/tq/vo/*.wav
 work/tq/stills/
 work/tq/render.log
 work/tq/vo11/*.wav
+work/pl/*.mp4
+work/pl/*.wav
+work/pl/vo/*.wav
+work/pl/stills/
+work/pl/render.log

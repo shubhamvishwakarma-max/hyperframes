@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NotoGu;src:url(assets/NotoSansGujarati.ttf);font-weight:100 900}
+@font-face{font-family:Geist;src:url(assets/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F2EFE9;font-family:Geist,NotoGu,"Noto Color Emoji",sans-serif;color:#1C1F1D;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+#root{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity,filter}
+.stage{position:absolute;inset:0;background:radial-gradient(1200px 800px at 55% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.trk{position:absolute;left:64px;top:300px;width:400px}
+.st{position:absolute;left:0;display:flex;gap:18px;align-items:flex-start}
+.dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.stt{font-size:22px;font-weight:600;line-height:1.2;margin-top:2px}
+.sts{font-size:17px;margin-top:4px;color:#8E948F}
+.lbl{font-size:15px;font-weight:700;letter-spacing:.16em;color:#6F756F;text-transform:uppercase}
+.g{color:#007A5A}
+.card{position:absolute;background:#fff;border-radius:20px;border:1px solid rgba(19,19,22,.16)}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.lt{position:absolute;left:64px;top:690px;width:1000px}
+.eb{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.eb i{display:block;width:6px;height:28px;border-radius:2px}
+.tt{font-size:70px;font-weight:800;letter-spacing:-.025em;line-height:1.06;color:#fff;margin-top:14px}
+
+/* ---------- iPhone + real WhatsApp (iOS, light) ---------- */
+.phone{position:absolute;width:420px;height:860px;border-radius:64px;background:#101010;padding:13px;border:1px solid rgba(19,19,22,.2)}
+.scr{position:absolute;inset:13px;border-radius:52px;overflow:hidden;background:#fff}
+.isl{position:absolute;left:50%;top:24px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000;z-index:6}
+.sb{position:absolute;left:0;right:0;top:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:12px 34px 0 44px;font-weight:600;font-size:16px;z-index:5;color:#000;background:#F6F6F6}
+.wah{position:absolute;left:0;right:0;top:54px;height:62px;display:flex;align-items:center;gap:9px;padding:0 12px 0 6px;z-index:4;background:#F6F6F6;border-bottom:1px solid rgba(19,19,22,.12);color:#000}
+.wah .av{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wabg{position:absolute;left:0;right:0;top:116px;bottom:84px;overflow:hidden;background:#EFE9E0 url(assets/doodle.png) 0 0/850px 824px}
+.wain{position:absolute;left:0;right:0;bottom:0;height:84px;background:#F6F6F6;border-top:1px solid rgba(19,19,22,.12);display:flex;align-items:flex-start;gap:12px;padding:9px 12px 0;z-index:4}
+.wain .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:1px solid rgba(19,19,22,.16);display:flex;align-items:center;justify-content:flex-end;padding:0 10px}
+.wb{position:absolute;max-width:290px;padding:6px 9px 7px 9px;border-radius:8px;font-size:15.5px;line-height:20px;color:#111B21;border:1px solid rgba(19,19,22,.12)}
+.wb.in{background:#fff;border-top-left-radius:0}
+.wb.out{background:#D9FDD3;border-top-right-radius:0}
+.wb .wn{font-size:13px;font-weight:600;line-height:18px}
+.wb .wt{float:right;font-size:11px;color:#667781;margin:7px 0 -5px 10px;line-height:14px;display:flex;align-items:center;gap:3px}
+.wdate{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:4px 12px;font-size:12.5px;color:#54656F;font-weight:500}
+
+/* ---------- DoubleTick web inbox (built at the reference's 1758x1176 px, then scaled) ---------- */
+.dtw{position:absolute;left:0;top:0;width:1758px;height:1176px;background:#fff;border-radius:18px;overflow:hidden;border:2px solid rgba(19,19,22,.16);transform-origin:0 0;color:#2D2D2D}
+.dside{position:absolute;left:0;top:73px;width:290px;bottom:0;border-right:1px solid #ECECEC}
+.dsi{position:absolute;left:0;right:0;height:43px;display:flex;align-items:center;font-size:17px;color:#616161}
+.dsec{position:absolute;left:24px;right:28px;height:46px;display:flex;align-items:center;gap:12px;font-size:17px;color:#4A4A4A}
+.dsec .cv{margin-left:auto}
+.dcnt{margin-left:10px;background:#ECECEC;color:#616161;border-radius:6px;font-size:14px;padding:2px 7px;line-height:18px}
+.dlab{position:absolute;left:24px;font-size:17px;color:#616161}
+.dsel{position:absolute;left:23px;width:249px;height:48px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:16px;color:#2D2D2D}
+.dsel .cv{margin-left:auto}
+.dlist{position:absolute;left:290px;top:73px;width:386px;bottom:0;overflow:hidden}
+.drow{position:absolute;left:0;right:0;height:127px}
+.drow .ga{position:absolute;left:21px;top:0;width:50px;height:50px;border-radius:50%;background:#DDE8E2;display:flex;align-items:center;justify-content:center}
+.drow .nm{position:absolute;left:96px;top:-12px;width:228px;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:24px}
+.drow .sn{position:absolute;left:96px;top:20px;font-size:15px;color:#2D2D2D;display:flex;align-items:center;gap:8px}
+.drow .pv{position:absolute;left:96px;top:46px;width:190px;font-size:17px;color:#616161;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.drow .dt{position:absolute;right:22px;top:51px;font-size:13px;color:#7A7A7A}
+.drow .bd{position:absolute;right:21px;top:-12px;height:24px;min-width:24px;border-radius:12px;background:#3F906D;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.drow .sw{position:absolute;top:-10px}
+.drow .tg{position:absolute;left:91px;top:80px;height:32px;border-radius:16px;padding:0 12px;font-size:15px;display:flex;align-items:center}
+.dchat{position:absolute;left:676px;right:0;top:73px;bottom:0;background:#F2EEE5 url(assets/doodle.png) 0 0/1701px 1648px;overflow:hidden}
+.dhd{position:absolute;left:0;right:0;top:0;height:100px;background:#fff;border-bottom:1px solid #ECECEC;z-index:3}
+.dhd .av{position:absolute;left:16px;top:27px;width:48px;height:48px;border-radius:50%;background:#E5E5E5;display:flex;align-items:center;justify-content:center}
+.dhd .nm{position:absolute;left:78px;top:38px;font-size:19px;font-weight:600}
+.dhd .asg{position:absolute;left:701px;top:31px;width:191px;height:42px;border:1px solid #DADADA;border-radius:4px;display:flex;align-items:center;padding:0 14px 0 15px;font-size:17px;gap:8px}
+.dhd .asg .cv{margin-left:auto}
+.dcomp{position:absolute;left:17px;right:96px;bottom:19px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;padding:0 22px 0 22px;gap:12px;font-size:21px;color:#9B9B9B;z-index:3}
+.dsend{position:absolute;right:22px;bottom:19px;width:58px;height:62px;background:#fff;border:1px solid #E3E3E3;border-radius:4px;display:flex;align-items:center;justify-content:center;z-index:3}
+.db{position:absolute;min-width:250px;max-width:560px;padding:12px 16px 9px 12px;border-radius:8px;font-size:21px;line-height:30px;color:#2D2D2D;border:1px solid rgba(19,19,22,.12)}
+.db.in{left:24px;background:#fff;border-top-left-radius:0}
+.db.out{right:27px;background:#E5FFEF;border-top-right-radius:0}
+.db .dn{font-size:17px;font-weight:600;color:#2A6D50;margin-bottom:8px;line-height:22px}
+.db .dm{font-size:15px;color:#9B9B9B;text-align:right;line-height:18px;margin-top:4px;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.db .bh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#2D2D2D;margin-bottom:8px;line-height:24px}
+.dsys{position:absolute;left:50%;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.12);border-radius:8px;padding:8px 18px;font-size:16px;color:#616161;white-space:nowrap}
+.dalert{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;border:1px solid rgba(19,19,22,.14);border-radius:999px;padding:11px 24px;font-size:18px;font-weight:600;color:#D92D20;display:flex;align-items:center;gap:10px;white-space:nowrap;z-index:3}
+.gav{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:1.5px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#6FB8FF 0%,#2F6BFF 55%,#1B3FD1 100%);flex:none}
+.gav i{display:block;background:#fff;border-radius:1px}
+
+/* ---------- Zendesk Agent Workspace ---------- */
+.zd{position:absolute;background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(19,19,22,.16);font-family:Geist,"Noto Color Emoji",sans-serif;color:#2F3941}
+.zfl{font-size:12.5px;font-weight:600;color:#2F3941;margin-bottom:5px}
+.zfv{height:34px;border:1px solid #D8DCDE;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 10px;font-size:14px;gap:8px;margin-bottom:14px}
+.zfv .cv{margin-left:auto}
+.zbdg{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.ztag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#E9EBED;font-size:12.5px;color:#49545C}
+</style></head>
+<body><div id="root"></div>
+<script src="timing.js"></script>
+<script src="captions.js"></script>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eo5=x=>1-Math.pow(1-clamp(x),5);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+function el(tag,cls,style,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!=null)e.innerHTML=html;(parent||document.body).appendChild(e);return e}
+function ap(n,t,a,d=.55,dy=26,s0=.97){const k=p(t,a,d);n.style.opacity=eo(k);n.style.transform=`translateY(${(1-eo5(k))*dy}px) scale(${lerp(s0,1,eo5(k))})`;return k}
+function pop(n,t,a,d=.5){const k=p(t,a,d);n.style.opacity=eo(k*1.4);n.style.transform=`scale(${lerp(.82,1,back(k))})`;return k}
+const TG='#007A5A',IG=TG,G='#007A5A',GD='#007A5A',RED='#E5484D',AMB='#E8A33D',VIO='#2F6BFF',DTG='#3F906D';
+const B=window.__B, FOOT=window.__FOOT||{};
+const root=$('root');
+
+// ---------- brand + icons ----------
+const MARK=(h=34)=>`<svg height="${h}" width="${h*463/254}" viewBox="0 0 463 254"><path d="M316.168 0L200.809 112.866L228.751 140.207L344.112 27.3383L316.168 0ZM434.733 0L231.337 198.999L146.507 116.001L118.563 143.339L231.337 253.678L462.673 27.3383L434.733 0ZM27.9419 116.001L0 143.339L103.782 244.917L131.762 217.54L27.9419 116.001Z" fill="#28B379"/></svg>`;
+const LOGOFULL=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block">`;
+const LOGOC=h=>`<img src="assets/dt_logo.svg" style="height:${h}px;width:${h*2000/254}px;display:block;transform:translateX(${(h*2000/254*.028).toFixed(1)}px)">`;
+const ic=(d,s=20,c='currentColor',w=1.8,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block">${d}</svg>`;
+const I={
+ help:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',s,c),
+ panel:(s,c)=>ic('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9 3.5v17M15.5 9.5L13 12l2.5 2.5"/>',s,c),
+ chats:(s,c)=>ic('<path d="M20 11.5a8 8 0 1 1-3.4-6.5"/><path d="M4.2 17.5L3 21l3.6-1.1"/><circle cx="16.5" cy="15.5" r="3"/><path d="M18.7 17.7L21 20"/>',s,c),
+ chevD:(s,c)=>ic('<path d="M6 9l6 6 6-6"/>',s,c),
+ chevU:(s,c)=>ic('<path d="M6 15l6-6 6 6"/>',s,c),
+ user:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3"/>',s,c),
+ stop:(s,c,w)=>ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18 6.5l1.4-1.4"/>',s,c,w||1.8),
+ unas:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.2c1.3-2 3.2-3 5.4-3s4.1 1 5.4 3M5.6 5.6l12.8 12.8"/>',s,c),
+ search:(s,c)=>ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',s,c),
+ check:(s,c)=>ic('<path d="M4.5 12.5l5 5L19.5 7"/>',s,c),
+ tag:(s,c)=>ic('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4"/>',s,c),
+ chkc:(s,c)=>ic('<path d="M20.5 12a8.5 8.5 0 1 1-4-7.2"/><path d="M8.5 11.5l3 3 5-5.5"/><path d="M4 20.5l1.8-3.2"/>',s,c),
+ kebab:(s,c)=>ic('<circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',s,c,2.2),
+ smile:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',s,c),
+ sum:(s,c)=>ic('<path d="M4 6h16M4 11h6.5M4 16h6.5"/><path d="M16 9.6l1.05 2.75 2.75 1.05-2.75 1.05L16 17.2l-1.05-2.75-2.75-1.05 2.75-1.05z"/><path d="M20.3 17.6l.75.75-.75.75-.75-.75z"/>',s,c,1.7),
+ wand:(s,c)=>ic('<path d="M4 20L15 9M13 7l4 4"/><path d="M18 2.5v3M16.5 4h3M20.5 8v2M19.5 9h2M9 3v2M8 4h2"/>',s,c),
+ clip:(s,c)=>ic('<path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',s,c),
+ send:(s,c)=>ic('<path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/>',s,c),
+ bubble:(s,c)=>ic('<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',s,c),
+ cast:(s,c)=>ic('<circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',s,c,1.6),
+ alert:(s,c)=>ic('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/>',s,c,2),
+ group:(s,c)=>ic('<circle cx="12" cy="8.3" r="2.6"/><circle cx="5.6" cy="10.2" r="2"/><circle cx="18.4" cy="10.2" r="2"/><path d="M7.6 18.5c0-2.6 2-4.4 4.4-4.4s4.4 1.8 4.4 4.4z"/><path d="M2.2 17.6c0-1.9 1.4-3.2 3.3-3.2.7 0 1.3.2 1.8.5M21.8 17.6c0-1.9-1.4-3.2-3.3-3.2-.7 0-1.3.2-1.8.5"/>',s,c,1.5),
+};
+const DTICK=(c='#53BDEB',s=16)=>`<svg width="${s}" height="${s*.7}" viewBox="0 0 16 11" style="flex:none"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.9.9L14 2" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// WhatsApp bubble tails (fill hides the bubble's own border where they meet; stroke only on the outer edges)
+const TAIL=(side,fill,w=11,h=15)=>side==='in'
+ ?`<svg width="${w+1}" height="${h+1}" style="position:absolute;left:-${w}px;top:-1px"><path d="M${w+1} 1L3 1Q0 1 2 3.6L${w+1} ${h}Z" fill="${fill}"/><path d="M${w+.5} 1.5L3 1.5Q0.5 1.5 2.3 3.8L${w} ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`
+ :`<svg width="${w+1}" height="${h+1}" style="position:absolute;right:-${w}px;top:-1px"><path d="M0 1L${w-2} 1Q${w+1} 1 ${w-1} 3.6L0 ${h}Z" fill="${fill}"/><path d="M.5 1.5L${w-2} 1.5Q${w+.5} 1.5 ${w-1.3} 3.8L1 ${h-.5}" fill="none" stroke="rgba(19,19,22,.12)"/></svg>`;
+// animated blue-grid avatar of the DoubleTick AI agent
+const GAV=s=>`<span class="gav" style="width:${s}px;height:${s}px;padding:${s*.16}px">${Array.from({length:16},(_,i)=>`<i data-g="${i}"></i>`).join('')}</span>`;
+
+const S=[];
+function scene(i,build,update,opt={}){const r=el('div','scene','',null,root);const sc={i,start:B[i],end:B[i+1],root:r,update,...opt};build(r,sc);S.push(sc);return sc}
+
+// ---------- shared builders ----------
+function header(parent){return el('div','logo abs','left:64px;top:52px',LOGOFULL(30),parent)}
+function logoPlain(parent,dark){return el('div','logo abs','left:64px;top:52px',dark?LOGOFULL(30).replace('dt_logo.svg','dt_logo_w.svg'):LOGOFULL(30),parent)}
+const STEPS=[['Every source on WhatsApp','QR, website, ads, links'],['Quick WhatsApp form','Interests, language, qualifiers'],['Routed, synced to Zoho','Right team, two-way sync'],['Book a call or nurture','PMS journey, Gujarati content'],['Virtual RM','AI agent + human hand-off']];
+function tracker(parent){const t=el('div','trk','',null,parent);el('div','abs',`left:19px;top:40px;width:2px;height:${86*(STEPS.length-1)}px;background:#DAD6CE`,null,t);
+  const fill=el('div','abs',`left:19px;top:40px;width:2px;height:0;background:${G}`,null,t);
+  const rows=STEPS.map(([a,b],i)=>el('div','st',`top:${i*86}px`,`<div class="dot">${i+1}</div><div><div class="stt">${a}</div><div class="sts">${b}</div></div>`,t));
+  return {t,rows,fill}}
+function setTracker(tr,act,lt){tr.t.style.opacity=eo(p(lt,.1,.5));tr.t.style.transform=`translateX(${(1-eo5(p(lt,.1,.6)))*-30}px)`;
+  tr.fill.style.height=(86*Math.max(0,act-1))+'px';
+  tr.rows.forEach((r,i)=>{const d=r.children[0],tt=r.querySelector('.stt'),ss=r.querySelector('.sts');const on=i+1===act,done=i+1<act;
+    const k=on?eo5(p(lt,.25,.6)):1;
+    d.style.background=on||done?G:'#E3DFD7';d.style.color=on||done?'#fff':'#A8A49B';d.style.transform=`scale(${on?lerp(.7,1.08,eo5(k)):1})`;d.style.boxShadow=on?`0 0 0 ${8*k}px rgba(0,122,90,.14)`:'none';
+    tt.style.color=on?'#1C1F1D':done?TG:'#B3AFA6';tt.style.fontWeight=on?700:600;ss.style.color=on?'#6F756F':'#C2BEB5';r.children[1].style.transform=`translateX(${on?10*k:0}px)`})}
+
+// real WhatsApp (iOS, light) inside an iPhone frame
+function phone(parent,x,y,o){const f=el('div','phone',`left:${x}px;top:${y}px;transform-origin:50% 100%`,null,parent);
+  const s=el('div','scr','',null,f);el('div','isl','',null,f);
+  el('div','sb','',`<span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.3 3.3 0 0 0-4.6 0zM3.4 6.6a6.6 6.6 0 0 1 9.2 0l1.4-1.6a8.8 8.8 0 0 0-12 0zM.6 3.6a10.8 10.8 0 0 1 14.8 0L16 2.9A12 12 0 0 0 0 2.9z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".4"/></svg></span>`,s);
+  el('div','wah','',`<svg width="13" height="22" viewBox="0 0 13 22" style="flex:none;margin-left:6px"><path d="M11 2L2 11l9 9" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:#007AFF;font-size:16px;margin-left:-2px">${o.back||''}</span><div class="av" style="background:${o.avbg||'#DFE5E7'}">${o.av||I.group(24,'#fff')}</div><div style="min-width:0;flex:1"><div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.name}</div><div style="font-size:12.5px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.sub}</div></div>${ic('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>',26,'#007AFF',1.7)}${ic('<path d="M5 3.5h3.4l1.8 4.6-2.4 1.6a11 11 0 0 0 6.5 6.5l1.6-2.4 4.6 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',22,'#007AFF',1.7)}`,s);
+  const bg=el('div','wabg','',null,s);
+  el('div','wain','',`${ic('<path d="M12 5v14M5 12h14"/>',26,'#007AFF',2)}<div class="fld">${ic('<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 14.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/><circle cx="9.5" cy="10" r=".6" fill="#007AFF"/><circle cx="14.5" cy="10" r=".6" fill="#007AFF"/>',20,'#007AFF',1.6)}</div>${ic('<path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',26,'#007AFF',1.6)}${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',26,'#007AFF',1.6)}`,s);
+  el('div','abs','left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:6',null,s);
+  return {f,s,bg}}
+function wbub(parent,side,html,time,o={}){const fill=side==='in'?'#fff':'#D9FDD3';
+  return el('div','wb '+side,`${side==='in'?'left:16px':'right:16px'};top:0;${o.style||''}`,`${o.name?`<div class="wn" style="color:${o.nc}">${o.name}</div>`:''}${html}<span class="wt">${time}${side==='out'?DTICK():''}</span>${TAIL(side,fill,8,12)}`,parent)}
+
+// footage slot: real frames if provided (footage/<id>/0001.jpg…), otherwise a soft animated stand-in
+function footage(parent,id,pal){const w=el('div','abs','inset:0;overflow:hidden',null,parent);
+  const sb=el('div','abs',`inset:-60px;background:${pal.bg}`,null,w);
+  pal.blobs.forEach(([x,y,wd,ht,c,bl])=>el('div','abs',`left:${x}px;top:${y}px;width:${wd}px;height:${ht}px;border-radius:40px;background:${c};filter:blur(${bl}px)`,null,sb));
+  const bok=[];for(let i=0;i<26;i++){const r=20+hash(i+id.length)*90;bok.push(el('div','abs',`left:${hash(i*3+1)*2000}px;top:${hash(i*7+2)*1100}px;width:${r}px;height:${r}px;border-radius:50%;background:${pal.bok};opacity:${.12+hash(i)*.25};filter:blur(${2+hash(i*5)*6}px)`,null,sb))}
+  const img=el('img','abs','inset:0;width:100%;height:100%;object-fit:cover;display:none',null,w);
+  el('div','abs','inset:0;background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 70%),linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 55%)',null,w);
+  return {w,sb,bok,img,id,n:FOOT[id]||0}}
+async function footUpdate(f,lt){const s=1.06+lt*.006;f.sb.style.transform=`scale(${s}) translateX(${-lt*6}px)`;
+  f.bok.forEach((b,i)=>{b.style.transform=`translate(${Math.sin(lt*.4+i)*14}px,${-lt*(4+i%5)}px)`});
+  if(f.n){const k=Math.min(f.n,Math.floor(lt*30)+1);const src=`footage/${f.id}/${String(k).padStart(4,'0')}.jpg`;f.img.style.display='block';if(!f.img.src.endsWith(src)){f.img.src=src;try{await f.img.decode()}catch(e){}}}}
+function lowerThird(parent,ebColor,ebText,titles){const lt=el('div','lt','',null,parent);const eb=el('div','eb',`color:${ebColor}`,`<i style="background:${ebColor}"></i>${ebText}`,lt);
+  const tw=el('div','abs','left:0;top:44px;width:1100px',null,lt);const ts=titles.map(t=>el('div','tt abs','left:0;top:0;width:1100px',t,tw));return {lt,eb,ts}}
+function ltUpdate(L,lt,beats,dur){L.eb.style.opacity=eo(p(lt,.2,.4));L.eb.style.transform=`translateX(${(1-eo5(p(lt,.2,.6)))*-24}px)`;
+  L.ts.forEach((t,i)=>{const a=beats[i],b=beats[i+1]??dur+1;const kin=eo5(p(lt,a,.7)),kout=eio(p(lt,b-.35,.35));
+    t.style.opacity=kin*(1-kout);t.style.transform=`translateY(${(1-kin)*40-kout*20}px)`;t.style.clipPath=`inset(${(1-kin)*100}% 0 -20% 0)`})}
+
+// ---------- DoubleTick web inbox, laid out exactly like the reference screen ----------
+const GROUPS=[
+ ['Mehta Textiles <> DT Support','Can you share the tracking link?',3,''],
+ ['Orbit Logistics <> DT Support','GST invoice corrected, thanks',1,'Chat_csat_Great'],
+ ['Sunrise Pharma <> DT Support','Order received in full',2,''],
+ ['Kapoor Retail <> DT Support','Any update on the replacement?',1,''],
+ ['Nova Electronics <> DT Support','Need the renewal quote',4,''],
+ ['Greenfield Foods <> DT Support','Thanks for the quick fix',1,''],
+ ['Apex Motors <> DT Support','Delivery confirmed',2,'']];
+const ROWTOP=(()=>{let y=120,a=[];GROUPS.forEach(g=>{a.push(y);y+=g[3]?172:127});return a})();
+function dtInbox(parent,x,y,s,o){const wrap=el('div','abs',`left:${x}px;top:${y}px;width:${1758*s}px;height:${1176*s}px;${o.crop?`overflow:hidden;width:${1082*s}px;border-radius:${18*s}px;border:1.5px solid rgba(19,19,22,.16)`:''}`,null,parent);
+  const W=el('div','dtw',`transform:scale(${s}) ${o.crop?'translateX(-676px);border:none;border-radius:0;top:-1px':''}`,null,wrap);
+  el('div','abs','left:0;right:0;top:0;height:73px;border-bottom:1px solid #EEEEF3;background:#fff',
+    `<div class="abs" style="left:40px;top:25px">${LOGOFULL(24)}</div>
+     <div class="abs" style="left:1100px;top:18px;width:443px;height:44px;border-radius:6px;background:#F8EEDF;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;font-size:19px;font-weight:600;color:#2D2D2D">${I.alert(22,'#E8A33D')}Your wallet balance is low<span style="margin-left:10px;color:#3F906D;text-decoration:underline;text-underline-offset:4px">Recharge now</span></div>
+     <div class="abs" style="left:1556px;top:15px;width:46px;height:46px;border:1px solid #E3E3E3;border-radius:6px;display:flex;align-items:center;justify-content:center">${I.wand(22,'#2D2D2D')}</div>
+     <div class="abs" style="left:1620px;top:24px;display:flex;align-items:center;gap:8px;font-size:19px;color:#2D2D2D">${ic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-3"/>',24,'#7A7A7A',1.7)}Support</div>`,W);
+  const side=el('div','dside','',null,W);
+  el('div','abs','left:18px;top:24px;font-size:19px;font-weight:600',`Inbox`,side);
+  el('div','abs','left:201px;top:25px;color:#616161',I.help(22),side);el('div','abs','left:245px;top:25px;color:#616161',I.panel(22),side);
+  el('div','dsec','top:73px',`${I.chats(22)}All chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','abs',`left:4px;width:286px;top:123px;height:42px;background:#EAF3F0`,null,side);
+  el('div','dsi','top:122px;left:60px;color:#3F906D;font-weight:600',`All<span class="dcnt" id="${o.id}all" style="background:#3F906D;color:#fff;font-weight:600">400</span>`,side);
+  [['Awaiting reply',o.c?.[0]??3],['Unread',o.c?.[1]??5],['Read',392],['Open',12],['Expired',0],['Resolved',388],['Unresolved',12,1]].forEach(([n,c,b],i)=>
+    el('div','dsi',`top:${165+i*43.4}px;left:60px`,`${n}<span class="dcnt">${c}</span>${b?'<span class="dcnt" style="background:#FFE8A7;color:#A07600;margin-left:10px">Beta</span>':''}`,side));
+  el('div','dsec','top:472px',`${I.user(22)}My chats<span class="cv">${I.chevD(20)}</span>`,side);
+  el('div','dsec','top:526px',`${I.stop(22)}SLA breached<span id="${o.id}sla" class="dcnt" style="margin-left:0;display:none;background:#FDECEC;color:#D92D20;font-weight:700">0</span><span class="cv">${I.chevU(20)}</span>`,side);
+  el('div','dsec','top:580px',`${I.unas(22)}Unassigned<span class="cv">${I.chevD(20)}</span>`,side);
+  [['Team member','All',647],['Tags','Please select a tag',751],['WABAs','Please select a WABA',854]].forEach(([l,v,t])=>{el('div','dlab',`top:${t}px`,l,side);el('div','dsel',`top:${t+39}px`,`${v}<span class="cv" style="color:#616161">${I.chevD(18)}</span>`,side)});
+  const list=el('div','dlist','',null,W);
+  el('div','abs','left:22px;top:24px;font-size:19px;font-weight:600','All chats - All',list);
+  el('div','abs','left:293px;top:24px',I.search(24),list);el('div','abs','left:336px;top:24px',I.check(24),list);
+  const rows=(o.rows||GROUPS).map((g,i)=>{const r=el('div','drow',`top:${ROWTOP[i]}px`,
+    `<div class="ga">${I.group(26,'#5E9C7C')}</div><div class="nm">${g[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="sw" style="right:56px"></div><div class="bd">${g[2]}</div>
+     <div class="sn">${I.cast(16,'#2D2D2D')}DoubleTick Support</div><div class="pv"><span class="al"></span><span style="overflow:hidden;text-overflow:ellipsis">${g[1]}</span></div><div class="dt">${o.date||'Today'}</div>
+     ${g[3]?`<div class="tg" style="${g[3]==='Mumbai'?'background:#E1EFF2;color:#4D7680':'background:#EBF0DD;color:#5E7A33'}">${g[3]}</div>`:''}`,list);return r});
+  el('div','abs','left:206px;bottom:23px;width:164px;height:54px;border-radius:6px;background:#3F906D;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px',`${I.bubble(22,'#fff')}New Chat`,list);
+  const chat=el('div','dchat','',null,W);
+  const hd=el('div','dhd','',`<div class="av">${I.group(26,'#fff')}</div><div class="nm"></div><div class="asg"><span class="an">Jwalin Raval</span><span class="cv" style="color:#616161">${I.chevD(20)}</span></div><div class="abs" style="left:913px;top:39px;color:#2D2D2D">${I.tag(24)}</div><div class="abs sumi" style="left:949px;top:32px;padding:7px;border-radius:6px;color:#2D2D2D">${I.sum(24)}</div><div class="abs" style="left:999px;top:39px;color:#2D2D2D">${I.chkc(24)}</div><div class="abs" style="left:1042px;top:39px;color:#2D2D2D">${I.kebab(24)}</div>`,chat);
+  el('div','dcomp','',`${I.smile(26,'#616161')}<span class="ph" style="flex:1;white-space:nowrap;overflow:hidden">Type your message here</span><span class="wd" style="display:flex;padding:5px;margin:-5px;border-radius:6px">${WAND(30)}</span>${I.clip(26,'#616161')}`,chat);
+  el('div','dsend','',I.send(26,'#616161'),chat);
+  return {wrap,W,list,rows,chat,hd,s}}
+function dIn(chat,html,time,top){return el('div','db in',`top:${top}px`,`${html}<div class="dm">${time}</div>${TAIL('in','#fff')}`,chat)}
+function dOut(chat,name,html,time,top,bot){return el('div','db out',`top:${top}px`,`${bot?`<div class="bh">${GAV(30)}${name}</div>`:`<div class="dn">${name}</div>`}${html}<div class="dm">${time}${DTICK('#53BDEB',19)}</div>${TAIL('out','#E5FFEF')}`,chat)}
+const BOT='DoubleTick AI Agent · v4';
+// the magic wand from the supplied magic_wand.svg (cropped to its ink)
+const WAND=(s,c='#616161')=>`<svg width="${s}" height="${s}" viewBox="6 5.5 12 12" fill="none" stroke="${c}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3106 11.4442C11.6441 11.0694 12.2182 11.0359 12.593 11.3694C12.9677 11.7028 13.0012 12.2769 12.6678 12.6517L8.63763 17.0958C8.30419 17.4706 7.73008 17.5041 7.35532 17.1706C6.98056 16.8372 6.94706 16.2631 7.2805 15.8884L11.3106 11.4442Z"/><path d="M14.485 10.0886L14.4173 9.90521C14.1619 9.21384 13.6176 8.66874 12.9272 8.41291L12.7441 8.34507L12.9272 8.27722C13.6176 8.0214 14.1619 7.4763 14.4173 6.78493L14.485 6.60156L14.5528 6.78493C14.8083 7.4763 15.3526 8.0214 16.0429 8.27722L16.2261 8.34507L16.0429 8.41291C15.3526 8.66874 14.8083 9.21384 14.5528 9.90521L14.485 10.0886Z"/><path d="M9.80057 9.79428C9.67128 9.36885 9.33884 9.0359 8.91406 8.90642C9.33884 8.77693 9.67128 8.44398 9.80057 8.01855C9.92987 8.44398 10.2623 8.77693 10.6871 8.90642C10.2623 9.0359 9.92987 9.36885 9.80057 9.79428Z"/><path d="M16.2242 13.3442C16.1186 12.9967 15.847 12.7247 15.5 12.6189C15.847 12.5131 16.1186 12.2411 16.2242 11.8936C16.3299 12.2411 16.6014 12.5131 16.9484 12.6189C16.6014 12.7247 16.3299 12.9967 16.2242 13.3442Z"/><path d="M10.5234 12.3604L11.8468 13.5377"/><path d="M14.2786 15.2119H14.2734"/></svg>`;
+const PURP='#A64DF0';
+const SPARK=(s,c=PURP)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M10 4.5l1.6 4.4 4.4 1.6-4.4 1.6L10 16.5l-1.6-4.4L4 10.5l4.4-1.6z" fill="${c}"/><path d="M17.5 14.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="${c}"/></svg>`;
+// AI chat summary side pane (natural units, 460 x 1103), loading + done states from the supplied SVGs
+function aiPane(parent,s){const P=el('div','abs',`left:${1082*s}px;top:0;width:${460*s}px;height:${1176*s}px;overflow:hidden`,null,parent);
+  const n=el('div','abs',`left:0;top:0;width:460px;height:1176px;transform:scale(${s});transform-origin:0 0;border-left:1px solid #ECECEC`,null,P);
+  el('div','abs','left:0;right:0;top:0;height:73px;background:#fff;border-bottom:1px solid #EEEEF3',null,n);
+  const b=el('div','abs','left:0;right:0;top:73px;bottom:0;background:linear-gradient(165deg,#EEF5F0 0%,#fff 16%)',null,n);
+  el('div','abs','left:28px;top:30px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;color:#2D2D2D',`${SPARK(24)}AI chat summary`,b);
+  el('div','abs','right:28px;top:32px',ic('<path d="M6 6l12 12M18 6L6 18"/>',26,'#111',1.8),b).className='abs px';
+  const load=el('div','abs','left:84px;top:430px;width:310px',`<div style="text-align:center;margin-bottom:22px">${SPARK(34)}</div><div style="font-size:24px;font-weight:600;line-height:1.35;color:#2D2D2D">Summarising December 1 to December 15…</div>${[236,154,186].map(w=>`<div class="sk" style="width:${w}px;height:15px;border-radius:6px;margin-top:17px;background:linear-gradient(90deg,#E0E0EA 0%,#EEEEF5 50%,#E0E0EA 100%) 0 0/300px 100%"></div>`).join('')}`,b);
+  const done=el('div','abs','left:0;right:0;top:96px',null,b);
+  const sec=(chip,top,items)=>{const g=el('div','abs',`left:0;right:0;top:${top}px`,null,done);
+    el('div','abs','left:31px;top:30px;width:2px;bottom:-10px;background:#E6E6EE',null,g);
+    el('div','abs','left:24px;top:22px;width:16px;height:16px;border-radius:50%;background:#3F906D',null,g);
+    el('div','abs','left:56px;top:6px;padding:9px 14px;border-radius:6px;background:#EAF3EF;color:#3F906D;font-size:20px',chip,g);
+    let y=74;return [g,...items.map(([h,d,r])=>{const it=el('div','abs',`left:56px;right:22px;top:${y}px`,`<div style="font-size:21px;font-weight:600;color:#2D2D2D;line-height:1.3">${h}</div><div style="font-size:19px;color:#7A7A7A;line-height:1.45;margin-top:4px">${d}</div><div style="font-size:18px;color:#0B95D9;margin-top:4px">${r}</div>`,g);y+=176;return it})]};
+  const s1=sec('This week (8 Dec - 15 Dec)',0,[['PO-2291 shipment delayed by 2 days','Anil reported the delay and asked for a tracking link. Logistics escalated.','[1] [2] [3]'],['Tracking shared, parcel delivered','Karan shared tracking. Anil confirmed delivery and thanked the team.','[4] [5]']]);
+  const s2=sec('Last week (1 Dec - 7 Dec)',440,[['GST invoice corrected','Invoice reissued with the right GST number within a day.','[6] [7]']]);
+  const btn=el('div','abs','left:96px;top:740px;padding:13px 20px;border:1px solid #DADADA;border-radius:6px;font-size:20px;color:#2D2D2D;background:#fff',`Load previous week’s summary`,done);
+  return {P,load,done,items:[s1[0],s1[1],s1[2],s2[0],s2[1],btn],sk:[...load.querySelectorAll('.sk')],x:n.querySelector('.px')}}
+
+const WAICON=s=>`<img src="assets/wa_logo.svg" style="width:${s}px;height:${s}px;flex:none;display:inline-block;vertical-align:middle">`;
+function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;width:${497*s}px;height:${938*s}px`,null,parent);
+  // chrome = the supplied wa_screen_01.svg with only its name, picture and messages removed
+  const n=el('div','abs',`left:0;top:0;width:497px;height:938px;transform:scale(${s});transform-origin:0 0;background:url(assets/wa_chrome.svg) 0 0/497px 938px;color:#000;font-family:Inter,NotoGu,"Noto Color Emoji",sans-serif`,null,f);
+  el('img','abs','left:59px;top:27.5px;width:48px;height:48px;border-radius:24px',null,n).src=o.logo;
+  el('div','abs','left:115px;top:26px;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:500;line-height:26px;letter-spacing:-.01em;white-space:nowrap',`${o.name}<img src="assets/wa_badge.svg" style="width:24px;height:24px;margin-top:4px">`,n);
+  const bg=el('div','abs','left:3px;top:92px;width:491px;height:766px;overflow:hidden',null,n);
+  return {f,n,bg}}
+const WTAIL=(side,fill)=>side==='in'?`<svg width="10.4" height="12" viewBox="9.6 139 10.4 12" style="position:absolute;left:-6.4px;top:0"><path d="M10.0485 141.049C9.29257 140.293 9.82797 139 10.8971 139H20V151L10.0485 141.049Z" fill="${fill}"/></svg>`:`<svg width="10.9" height="12" viewBox="477.98 383.36 10.9 12" style="position:absolute;right:-6.9px;top:0"><path d="M487.932 385.408C488.688 384.652 488.152 383.359 487.083 383.359H477.98V395.359L487.932 385.408Z" fill="${fill}"/></svg>`;
+function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E7FFD9';
+  return el('div','abs',`${side==='in'?'left:13px':'right:12px'};top:${top}px;max-width:${o.w||350}px;background:${fill};border-radius:8px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:8px 10px 6px;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15));${o.style||''}`,
+   `${html}<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>${WTAIL(side,fill)}`,parent)}
+const viewTag=(parent,cx,top,icon,txt)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,txt,parent);
+const glowBg=(r,cols)=>cols.map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle,${c} 0%,transparent 68%)`,null,r));
+const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.3+i*1.3)*40}px) scale(${1+.08*Math.sin(t*.5+i)})`});
+const tick=(s=22,c=G)=>`<span style="width:${s}px;height:${s}px;border-radius:50%;background:${c};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',s*.62,'#fff',3)}</span>`;
+const cardHd=(icon,title,sub,right='')=>`<div style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;border-bottom:1px solid #EEECE7">${icon}<div><div style="font-size:19px;font-weight:700">${title}</div>${sub?`<div style="font-size:16px;color:#8E948F;margin-top:2px">${sub}</div>`:''}</div>${right}</div>`;
+const MAIL=(s,c='#5F6B7A',w=1.8)=>ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',s,c,w);
+const iconBox=(html,bg)=>`<span style="width:44px;height:44px;border-radius:11px;background:${bg};display:flex;align-items:center;justify-content:center;flex:none">${html}</span>`;
+const vlabel=(parent,cx,top,a,b)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,`${a} <span style="color:#8E948F;font-weight:500">· ${b}</span>`,parent);
+const STAT=(c,s)=>`<span style="display:inline-flex;align-items:center;gap:6px;color:${c};font-weight:600;font-size:${s||16}px">`;
+const DTM=s=>`<span style="width:${s*1.55}px;height:${s}px;overflow:hidden;display:block;flex:none"><img src="assets/dt_logo.svg" style="height:${s}px;display:block"></span>`;
+const thumb=(src,w,h,r=10)=>`<img src="assets/${src}" style="width:${w}px;height:${h}px;object-fit:cover;border-radius:${r}px;display:block;flex:none">`;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const P_={hotel:'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01M8 13h.01M16 13h.01"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8.2 5 2 5 5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',route:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/>',rule:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.5"/><circle cx="14" cy="18" r="2.5"/>'};
+// stack chat bubbles top-down with an even gap (only the ones already on screen)
+function stack(list,top,gap=16){let y=top;list.forEach(b=>{b.style.top=y+'px';y+=b.offsetHeight+gap})}
+const BTN=(txt,ico)=>`<div style="border-top:1px solid rgba(0,0,0,.12);height:40px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0096DE;font-weight:500">${ic(ico||'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',18,'#0096DE',2)}${txt}</div>`;
+
+// ===== Story: DoubleTick × PL Capital — WhatsApp lead generation, nurture & virtual RM =====
+const NAVY='#0000A0',PLG='#1FB15A',WAG='#1DAA61',CUST='Riya Shah',DP='assets/pl_dp.png';
+const PLLOGO=h=>`<img src="assets/pl_logo.svg" style="height:${h}px;width:${h*247.2/85}px;display:block">`;
+// co-branded header: DoubleTick × PL Capital
+function header2(parent){return el('div','abs','left:64px;top:44px;display:flex;align-items:center;gap:22px',`${LOGOFULL(30)}<span style="font-size:26px;color:#A8A49B;font-weight:300">×</span>${PLLOGO(46)}`,parent)}
+const G_={qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+ store:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3"/><path d="M10 20v-5h4v5"/>',
+ walk:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l3-7 3 3v4M7 12l3-4 4 1 3 4M12 14l-1-4"/>',
+ card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 13h4"/><circle cx="17" cy="11.5" r="1.6"/>',
+ sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ ad:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l2.5-6L12 15M7.8 13h3.4M15 9v6M15 9h1.5a3 3 0 0 1 0 6H15"/>',
+ sync:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',
+ handoff:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2.2-5 5-5s5 2 5 5"/>',
+ zzz:'<path d="M4 4h6l-6 7h6M13 10h7l-7 9h7"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>'};
+const QR=(s,seed=3)=>{let d='';const N=21,c=s/N;const fz=(x,y)=>(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(fz(x,y))continue;if(hash(x*31+y*17+seed)>.52)d+=`M${x*c} ${y*c}h${c}v${c}h-${c}z`}
+  const f=(x,y)=>`<rect x="${x*c+c/2}" y="${y*c+c/2}" width="${6*c}" height="${6*c}" fill="none" stroke="#111" stroke-width="${c}"/><rect x="${x*c+2*c}" y="${y*c+2*c}" width="${3*c}" height="${3*c}" fill="#111"/>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="display:block;flex:none"><path d="${d}" fill="#111"/>${f(0,0)}${f(14,0)}${f(0,14)}</svg>`};
+// chat flow inside a waA screen: items appear at their time, stack top-down with an even gap and scroll up when the screen fills
+function flow(items,t,top=46,H=748,gap=10){let y=top;const L=items.map(m=>{const on=m.until==null||t<m.until;const k=on?eo5(p(t,m.a,.45)):0;const h=m.e.offsetHeight+gap;const tp=y;y+=h*k;return{m,k,tp}});
+  const sc=Math.max(0,y-H);L.forEach(({m,k,tp})=>{m.e.style.top='0px';m.e.style.opacity=k;m.e.style.transform=`translateY(${tp-sc+(1-k)*14}px)`;m.e.style.display=k>0?'block':'none'})}
+const AIHD=`<div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:${NAVY};margin-bottom:4px">${GAV(18)}Virtual RM · AI agent</div>`;
+const DOCB=(name,meta)=>`<div style="display:flex;align-items:center;gap:10px;background:#F5F6F6;border-radius:6px;padding:9px 10px;margin:-2px -4px 6px"><span style="width:34px;height:40px;border-radius:4px;background:#E5484D;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;flex:none">PDF</span><div style="min-width:0"><div style="font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div><div style="font-size:12px;color:#667781;margin-top:2px">${meta}</div></div></div>`;
+const IMGH=(a,b,bg=`linear-gradient(135deg,${NAVY},#3B3BD6)`)=>`<div style="height:132px;margin:-4px -6px 8px;border-radius:6px;background:${bg};color:#fff;padding:16px 16px;position:relative;overflow:hidden"><div style="font-size:12px;letter-spacing:.12em;opacity:.75;font-weight:600">PL CAPITAL RESEARCH</div><div style="font-size:21px;font-weight:700;margin-top:8px;line-height:1.2">${a}</div><div style="font-size:13px;opacity:.8;margin-top:6px">${b}</div><svg width="150" height="60" viewBox="0 0 150 60" style="position:absolute;right:10px;bottom:10px;opacity:.55"><path d="M0 50L20 42L38 46L58 30L78 34L98 18L120 22L150 6" fill="none" stroke="${PLG}" stroke-width="3"/></svg></div>`;
+const stepRow=(ico,a,b,cls='rw')=>`<div class="${cls}" style="display:flex;align-items:center;gap:16px;padding:0 26px;height:92px;border-bottom:1px solid #F1EFEA"><span class="ib" style="width:46px;height:46px;border-radius:12px;background:#EEF1EF;display:flex;align-items:center;justify-content:center;flex:none">${ic(ico,24,'#8E948F')}</span><div style="flex:1;min-width:0"><div style="font-size:21px;font-weight:700">${a}</div><div style="font-size:16.5px;color:#8E948F;margin-top:3px">${b}</div></div><span class="ok" style="opacity:0">${tick(30,TG)}</span></div>`;
+function lightRow(r,t,a){const k=eo(p(t,a,.45));r.style.opacity=.32+.68*k;const ib=r.querySelector('.ib');if(ib){ib.style.background=k>.5?'#E3F1EC':'#EEF1EF';ib.querySelector('svg').setAttribute('stroke',k>.5?TG:'#8E948F')}const ok=r.querySelector('.ok');if(ok){ok.style.opacity=eo(p(t,a+.15,.35));ok.style.transform=`scale(${lerp(.5,1,back(p(t,a+.15,.4)))})`}}
+const chip=(txt,on)=>`<span style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid ${on?WAG:'#D1D7DB'};background:${on?'#E7F8EE':'#fff'};font-size:15px;color:${on?'#0B6B3A':'#3B4A54'};font-weight:${on?600:500}">${on?ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,WAG,3):''}${txt}</span>`;
+
+const MAILP='<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>';
+// ===== 0 · Today: leads arrive from everywhere, then get lost =====
+const SRC=[['Events','Head-office events & kiosks',G_.store,2.9],['Website','Lead form → Zoho → call centre',G_.globe,3.7],['Franchisees','60–70% of the business',G_.handoff,4.5],['Field','Feet-on-street teams',G_.walk,5.6]];
+scene(0,(r,sc)=>{el('div','stage','',null,r);sc.glow=glowBg(r,[[1350,560,1300,'rgba(229,72,77,.18)'],[300,980,1100,'rgba(214,92,60,.10)'],[1700,40,900,'rgba(232,163,61,.12)']]);
+  header2(r);
+  sc.L=lowerThird(r,RED,'Today',['Leads come from<br>everywhere.','Most land on cards<br>and Excel sheets.','30–40% of new<br>accounts never trade.']);
+  sc.L.lt.style.top='420px';sc.L.ts.forEach(x=>{x.style.color='#1C1F1D';x.style.fontSize='66px'});
+  sc.src=SRC.map(([a,b,d],i)=>el('div','card',`left:${1000+i*212}px;top:150px;width:198px;height:178px;padding:20px 18px`,`${iconBox(ic(d,24,NAVY,1.8),'#ECECFA')}<div style="font-size:21px;font-weight:700;margin-top:16px">${a}</div><div style="font-size:15px;color:#8E948F;margin-top:4px;line-height:1.3">${b}</div>`,r));
+  sc.vc=el('div','abs','left:1010px;top:384px;width:360px;height:206px;background:#FFFDF6;border:1px solid rgba(19,19,22,.16);border-radius:10px;padding:24px 26px;transform-origin:50% 50%',
+   `<div style="font-size:23px;font-weight:700;font-family:Georgia,serif">Riya Shah</div><div style="font-size:15px;color:#6F756F;margin-top:4px">Investor Meet · Ahmedabad</div><div style="margin-top:22px;font-size:16px;color:#3C403D;line-height:1.6">+91 98250 4•••• <br><span style="font-family:'Comic Sans MS',cursive;color:#2F55C9;font-size:17px">interested in PMS?? call back</span></div>`,r);
+  sc.xl=el('div','card','left:1420px;top:380px;width:420px;height:220px;overflow:hidden;border-radius:10px',
+   `<div style="height:38px;background:#1D6F42;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;padding:0 14px">${ic(G_.sheet,18,'#fff')}event_leads_final_v3.xlsx</div>
+    <div style="display:grid;grid-template-columns:40px 1.3fr 1.3fr 1fr;font-size:14px">${['','Name','Phone','Interest','1','Riya Shah','98250 4…','PMS?','2','Amit P.','—','Broking','3','K. Desai','99099 …','?','4','','',''].map((c,i)=>`<div style="height:36px;border-right:1px solid #E4E4E4;border-bottom:1px solid #E4E4E4;padding:0 8px;display:flex;align-items:center;${i<4?'background:#F3F3F3;font-weight:600;color:#555':''}${i%4==0?';color:#999;justify-content:center;background:#F3F3F3':''}">${c}</div>`).join('')}</div>`,r);
+  sc.ho=el('div','abs','left:1000px;top:626px;width:840px;display:flex;align-items:center;gap:12px',`<span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:16px;padding:8px 16px">${I.alert(18,RED)} Manual hand-offs</span><span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:16px;padding:8px 16px">No real-time follow-up</span><span class="pill" style="background:#fff;color:${RED};border:1px solid rgba(229,72,77,.35);font-size:16px;padding:8px 16px">Leads leak between teams</span>`,r);
+  sc.st=el('div','card','left:1000px;top:700px;width:840px;height:200px;padding:26px 32px;display:flex;align-items:center;gap:34px',
+   `<div style="font-size:92px;font-weight:800;letter-spacing:-.04em;color:${RED};font-variant-numeric:tabular-nums;width:330px;flex:none;white-space:nowrap;font-size:80px"><span id="pct">0</span>%</div><div style="flex:1"><div style="font-size:24px;font-weight:700;line-height:1.3">of newly opened accounts<br>never place a trade</div><div style="display:flex;gap:8px;margin-top:18px">${Array.from({length:10},(_,i)=>`<i class="ac" style="display:block;flex:1;height:12px;border-radius:6px;background:#D6D2CA"></i>`).join('')}</div></div>`,r);
+},(sc,t)=>{glowUp(sc.glow,t);ltUpdate(sc.L,t,[.3,6.4,11.1],B[1]-B[0]);
+  sc.src.forEach((c,i)=>ap(c,t,SRC[i][3],.55,30,.96));
+  const kv=ap(sc.vc,t,7.5,.6,30,.94);sc.vc.style.transform+=` rotate(${lerp(-9,-4,eo5(kv))}deg)`;ap(sc.xl,t,8.5,.6,30,.96);ap(sc.ho,t,9.8,.5,14,1);
+  [...sc.ho.children].forEach((c,i)=>{c.style.opacity=eo(p(t,9.8+i*.35,.4))});
+  ap(sc.st,t,11.2,.6,30,.96);const v=Math.round(lerp(0,40,eio(p(t,11.5,1.4))));$('pct').textContent=v<30?v:'30–'+v;
+  sc.st.querySelectorAll('.ac').forEach((a,i)=>{const k=p(t,11.9+i*.09,.3);a.style.background=i<6?(k>0?TG:'#D6D2CA'):(k>0?RED:'#D6D2CA')})});
+
+// ===== 1 · Every lead source onto WhatsApp =====
+const ENT=[['Event QR codes','Investor Meet · Ahmedabad kiosk',3.6,'qr'],['Website WhatsApp button','On every product page',4.9,'web'],['Click-to-WhatsApp ads','Free 72-hour messaging window',6.1,'ad'],['Campaign links','LinkedIn · newspaper QR · broadcasts',7.6,'link']];
+const ENTV={qr:QR(92,5),
+ web:`<div style="width:120px;height:86px;border-radius:8px;border:1px solid #DADADA;overflow:hidden;background:#fff"><div style="height:18px;background:#F1F1F1;font-size:9px;color:#888;display:flex;align-items:center;padding-left:8px">plindia.com</div><div style="padding:8px"><div style="height:6px;width:70px;border-radius:3px;background:#E3E3EE"></div><div style="height:6px;width:50px;border-radius:3px;background:#E3E3EE;margin-top:5px"></div><div style="margin-top:10px;height:22px;border-radius:11px;background:${WAG};color:#fff;font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap">${WAICON(10)}Chat on WhatsApp</div></div></div>`,
+ ad:`<div style="width:120px;height:86px;border-radius:8px;border:1px solid #DADADA;overflow:hidden;background:#fff"><div style="height:52px;background:linear-gradient(135deg,${NAVY},#3B3BD6);color:#fff;font-size:12px;font-weight:700;padding:8px">PL Capital<br><span style="font-weight:500;opacity:.8;font-size:10px">PMS · Sponsored</span></div><div style="height:34px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:700;color:${WAG}">${WAICON(12)}Send message</div></div>`,
+ link:`<div style="width:120px;height:86px;display:flex;align-items:center;justify-content:center;gap:10px"><span style="width:44px;height:44px;border-radius:9px;background:#0A66C2;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;font-family:Arial">in</span><span style="width:44px;height:44px;border-radius:9px;background:#EEF1EF;display:flex;align-items:center;justify-content:center">${ic(G_.doc,24,'#3C403D')}</span></div>`};
+const PX1=1360,PY1=150,PS1=.84;
+scene(1,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,PX1,PY1,PS1,{name:'PL Capital',logo:DP});sc.vl=vlabel(r,PX1+497*PS1/2,104,'Customer view','WhatsApp');
+  sc.svg=el('div','abs','left:0;top:0;width:1920px;height:1080px;pointer-events:none',`<svg width="1920" height="1080">${ENT.map((e,i)=>`<path id="ep${i}" d="M1170 ${255+i*146} C1260 ${255+i*146} 1270 520 ${PX1+8} 520" fill="none" stroke="${TG}" stroke-width="2.5" stroke-dasharray="6 7" opacity="0"/>`).join('')}</svg>`,r);
+  sc.dots=ENT.map(()=>el('div','abs',`left:0;top:0;width:14px;height:14px;border-radius:50%;background:${TG};border:3px solid #fff;opacity:0`,null,r));
+  sc.ti=ENT.map(([a,b,,k],i)=>el('div','card',`left:540px;top:${190+i*146}px;width:630px;height:130px;padding:0 22px;display:flex;align-items:center;gap:22px`,`<div style="width:120px;display:flex;justify-content:center;flex:none">${ENTV[k]}</div><div><div style="font-size:22px;font-weight:700">${a}</div><div style="font-size:16.5px;color:#8E948F;margin-top:4px">${b}</div></div>`,r));
+  const n=sc.P.bg;sc.c=[
+   {e:waB(n,'out','Hi PL Capital! I\'m at the Investor Meet 👋','11:02 am',0,{w:330}),a:2.5},
+   {e:waB(n,'in',`Welcome to PL Capital 🙏 Thanks for visiting us at the Investor Meet. Let's get you to the right team.${BTN('Fill a quick form',G_.doc)}${BTN('Not your main number? Switch')}`,'11:02 am',0,{w:340}),a:4.2}];
+  sc.toast=el('div','card',`left:540px;top:784px;width:630px;height:108px;padding:0 24px;display:flex;align-items:center;gap:16px`,`${iconBox(ic(G_.user,24,TG,1.9),'#E3F1EC')}<div style="flex:1"><div style="font-size:20px;font-weight:700">Soft lead created in Zoho</div><div style="font-size:16px;color:#8E948F;margin-top:3px">Source: Event QR · Campaign: Investor Meet</div></div><span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">${ic(G_.sync,15,TG,2.2)} Synced</span>`,r);
+},(sc,t)=>{setTracker(sc.tr,1,t);ap(sc.P.f,t,.2,.7,60,.97);ap(sc.vl,t,.3,.5,10,1);
+  sc.ti.forEach((c,i)=>{ap(c,t,ENT[i][2],.5,24,.96);const k=p(t,ENT[i][2]+.3,.9);const path=$('ep'+i);path.setAttribute('opacity',(eo(p(t,ENT[i][2]+.2,.3))*.8).toFixed(2));
+    const d=sc.dots[i];if(k>0&&k<1){const L=path.getTotalLength(),pt=path.getPointAtLength(L*eio(k));d.style.opacity=1;d.style.transform=`translate(${pt.x-7}px,${pt.y-7}px)`}else d.style.opacity=0});
+  flow(sc.c,t);ap(sc.toast,t,8.4,.55,20,.96)});
+
+// ===== 2 · Quick WhatsApp form (WhatsApp Flow) =====
+const INT=[['Broking',3.4],['PMS',3.9],['Wealth'],['NBFC'],['INSTI'],['Become a partner']];
+const LANG=[['English'],['Hindi'],['ગુજરાતી',4.7]];
+const typed=(s,t,a,d)=>s.slice(0,Math.floor(s.length*clamp((t-a)/d)));
+scene(2,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:'PL Capital',logo:DP});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','WhatsApp Flow');
+  const n=sc.P.n,bg=sc.P.bg;
+  sc.c=[{e:waB(bg,'in',`Welcome, Riya 🙏 Tell us what you're interested in, it takes 30 seconds.${BTN('Fill a quick form',G_.doc)}`,'11:03 am',0,{w:340}),a:.3},
+        {e:waB(bg,'out','✅ Form submitted','11:04 am',0,{w:240}),a:8.0},
+        {e:waB(bg,'in','Thanks Riya! Our Broking and PMS teams will reach out shortly.','11:04 am',0,{w:340}),a:8.6}];
+  sc.dim=el('div','abs','left:3px;top:3px;width:491px;height:932px;border-radius:24px;background:rgba(0,0,0,.4);opacity:0',null,n);
+  const sh=el('div','abs','left:3px;top:150px;width:491px;height:785px;background:#fff;border-radius:20px 20px 24px 24px;overflow:hidden;font-size:16px;color:#111B21',null,n);sc.sh=sh;
+  el('div','abs','left:0;right:0;top:0;height:62px;border-bottom:1px solid #E9EDEF;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600',`<span style="position:absolute;left:20px">${ic('<path d="M6 6l12 12M18 6L6 18"/>',22,'#54656F',2)}</span>PL Capital<span style="position:absolute;right:20px">${I.kebab(22,'#54656F')}</span>`,sh);
+  const lab=s=>`<div style="font-size:14px;font-weight:600;color:#54656F;margin:18px 0 8px">${s}</div>`;
+  sc.p1=el('div','abs','left:22px;right:22px;top:66px',`<div style="font-size:22px;font-weight:700;margin-top:6px">Quick form</div><div style="font-size:14px;color:#667781;margin-top:3px">Step 1 of 2</div>
+    ${lab('Full name')}<div style="height:46px;border:1.5px solid #D1D7DB;border-radius:8px;display:flex;align-items:center;padding:0 14px"><span id="fnm"></span></div>
+    ${lab('Email (optional)')}<div style="height:46px;border:1.5px solid #D1D7DB;border-radius:8px;display:flex;align-items:center;padding:0 14px"><span id="fem"></span></div>
+    ${lab('I\'m interested in')}<div id="fint" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    ${lab('Preferred language')}<div id="flang" style="display:flex;flex-wrap:wrap;gap:8px"></div>`,sh);
+  sc.p2=el('div','abs','left:22px;right:22px;top:66px;opacity:0',`<div style="font-size:22px;font-weight:700;margin-top:6px">A few quick questions</div><div style="font-size:14px;color:#667781;margin-top:3px">Step 2 of 2</div>
+    ${lab('Broking · How often do you trade?')}<div id="q1" style="display:flex;flex-direction:column;gap:8px"></div>
+    ${lab('PMS · Investable amount')}<div id="q2" style="display:flex;flex-direction:column;gap:8px"></div>`,sh);
+  sc.btn=el('div','abs',`left:22px;right:22px;bottom:22px;height:50px;border-radius:25px;background:${WAG};color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center`,'Continue',sh);
+  // lead record on the right
+  sc.rec=el('div','card','left:1110px;top:150px;width:730px;height:566px;overflow:hidden',
+   `${cardHd(iconBox(ic(G_.user,24,NAVY,1.8),'#ECECFA'),'Lead record','Riya Shah · +91 98250 4••••',`<span class="pill" style="margin-left:auto;background:#F3F1EC;color:#6F756F;font-size:14px;padding:6px 12px">Zoho CRM</span>`)}
+    <div style="display:flex;gap:10px;padding:20px 26px 6px">${['Soft lead','Lead','Qualified'].map((s,i)=>`<span class="stg" style="flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;background:#F3F1EC;color:#A8A49B">${s}</span>`).join('')}</div>
+    <div style="padding:6px 26px">${[['Name','Riya Shah',2.9],['Email','riya.shah@gmail.com',3.3],['Interests','Broking · PMS',4.0],['Language','Gujarati',4.8],['Broking','Trades weekly',6.5],['PMS','Investable ₹50L – 1Cr',7.1]].map(([a,b])=>`<div class="fr" style="display:flex;align-items:center;height:62px;border-bottom:1px solid #F1EFEA;font-size:19px"><span style="width:150px;color:#8E948F">${a}</span><span class="fv" style="font-weight:600">${b}</span><span class="ok" style="margin-left:auto;opacity:0">${tick(24,TG)}</span></div>`).join('')}</div>`,r);
+  sc.q=el('div','abs',`left:1110px;top:740px;width:730px;display:flex;gap:10px`,`<span class="pill" style="background:${TG};color:#fff;font-size:17px;padding:10px 18px">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,'#fff',3)} Qualified for Broking</span><span class="pill" style="background:${TG};color:#fff;font-size:17px;padding:10px 18px">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,'#fff',3)} Qualified for PMS</span>`,r);
+},(sc,t)=>{setTracker(sc.tr,2,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.rec,t,.5,.6,40,.96);
+  flow(sc.c,t);
+  const up=eo5(p(t,1.9,.6)),down=eio(p(t,7.6,.45));const k=up*(1-down);sc.sh.style.transform=`translateY(${(1-k)*800}px)`;sc.dim.style.opacity=k;
+  $('fnm').textContent=typed('Riya Shah',t,2.6,.5);$('fem').textContent=typed('riya.shah@gmail.com',t,3.0,.6);
+  $('fint').innerHTML=INT.map(([s,a])=>chip(s,a!=null&&t>a)).join('');$('flang').innerHTML=LANG.map(([s,a])=>chip(s,a!=null&&t>a)).join('');
+  const pg2=t>5.5;sc.p1.style.opacity=1-eo(p(t,5.5,.3));sc.p2.style.opacity=eo(p(t,5.6,.3));sc.p1.style.transform=`translateX(${-eo(p(t,5.5,.4))*40}px)`;sc.p2.style.transform=`translateX(${(1-eo(p(t,5.6,.4)))*40}px)`;
+  const rad=(s,on)=>`<div style="height:46px;border:1.5px solid ${on?WAG:'#D1D7DB'};border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 14px;background:${on?'#F2FBF6':'#fff'}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid ${on?WAG:'#8696A0'};display:flex;align-items:center;justify-content:center">${on?`<i style="display:block;width:10px;height:10px;border-radius:50%;background:${WAG}"></i>`:''}</span>${s}</div>`;
+  $('q1').innerHTML=['Daily','Weekly','Occasionally'].map((s,i)=>rad(s,i==1&&t>6.3)).join('');$('q2').innerHTML=['Under ₹50L','₹50L – 1Cr','Above ₹1Cr'].map((s,i)=>rad(s,i==1&&t>6.9)).join('');
+  sc.btn.textContent=pg2?'Submit':'Continue';const press=(t>5.2&&t<5.45)||(t>7.3&&t<7.55);sc.btn.style.transform=`scale(${press?.96:1})`;sc.btn.style.background=press?'#168A4E':WAG;
+  const stg=t<5.4?0:t<8.1?1:2;sc.rec.querySelectorAll('.stg').forEach((s,i)=>{const on=i===stg,done=i<stg;s.style.background=on?TG:done?'#E3F1EC':'#F3F1EC';s.style.color=on?'#fff':done?TG:'#A8A49B'});
+  const FT=[2.9,3.3,4.0,4.8,6.5,7.1];sc.rec.querySelectorAll('.fr').forEach((f,i)=>{const kk=eo(p(t,FT[i],.4));f.querySelector('.fv').style.opacity=kk;f.querySelector('.ok').style.opacity=eo(p(t,FT[i]+.2,.3))});
+  [...sc.q.children].forEach((c,i)=>pop(c,t,8.2+i*.3,.5))});
+
+// ===== 3 · Routed to the right team, two-way Zoho sync =====
+const DEST=[['Broking','Zoho CRM',1,1.1],['PMS','AMC team CRM',1,1.5],['Wealth','Wealth CRM',0],['NBFC','Google Sheet',0],['INSTI','Email to desk',0]];
+const STG=['Soft lead','Lead','Qualified','Appointment','Customer'];
+scene(3,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.lead=el('div','card','left:560px;top:260px;width:400px;height:270px;padding:26px 28px',`<div style="display:flex;align-items:center;gap:14px"><span style="width:58px;height:58px;border-radius:50%;background:#ECECFA;color:${NAVY};font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center">RS</span><div><div style="font-size:23px;font-weight:700">Riya Shah</div><div style="font-size:16px;color:#8E948F;margin-top:2px">Investor Meet · Gujarati</div></div></div>
+    <div style="margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.12em;color:#8E948F">INTERESTS</div><div style="display:flex;gap:10px;margin-top:10px"><span class="pill" style="background:#ECECFA;color:${NAVY};font-size:17px;padding:8px 16px">Broking</span><span class="pill" style="background:#ECECFA;color:${NAVY};font-size:17px;padding:8px 16px">PMS</span></div>
+    <div style="margin-top:20px"><span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:6px 12px">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,TG,3)} Qualified</span></div>`,r);
+  sc.svg=el('div','abs','left:0;top:0;width:1920px;height:1080px',`<svg width="1920" height="1080">${DEST.map((d,i)=>`<path id="rp${i}" d="M960 395 C1080 395 1100 ${193+i*104} 1230 ${193+i*104}" fill="none" stroke="${d[2]?TG:'#CFCBC2'}" stroke-width="${d[2]?3:2}" ${d[2]?'':'stroke-dasharray="5 7"'}/>`).join('')}</svg>`,r);
+  sc.dots=[0,1].map(()=>el('div','abs',`left:0;top:0;width:16px;height:16px;border-radius:50%;background:${TG};border:3px solid #fff;opacity:0`,null,r));
+  sc.d=DEST.map(([a,b,on],i)=>el('div','card',`left:1230px;top:${150+i*104}px;width:610px;height:88px;padding:0 22px;display:flex;align-items:center;gap:16px`,`${iconBox(ic(on&&i==0?G_.sync:on?G_.brief:i==3?G_.sheet:i==4?MAILP:G_.brief,22,on?TG:'#A8A49B',1.8),on?'#E3F1EC':'#F3F1EC')}<div><div style="font-size:20px;font-weight:700;color:${on?'#1C1F1D':'#A8A49B'}">${a} team</div><div style="font-size:15.5px;color:#8E948F;margin-top:2px">${b}</div></div><span class="ok" style="margin-left:auto;opacity:0">${on?`<span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:6px 12px">Record created</span>`:''}</span>`,r));
+  sc.sync=el('div','card','left:560px;top:704px;width:1280px;height:200px;padding:22px 34px',
+   `<div style="display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700"><span id="syi" style="display:flex">${ic(G_.sync,24,TG,2)}</span>Two-way Zoho sync<span style="font-size:16px;font-weight:500;color:#8E948F;margin-left:6px">updated at every stage, read back from Zoho</span><span class="pill" style="margin-left:auto;background:#F3F1EC;color:#6F756F;font-size:14px;padding:6px 12px">Mobile number = unique key</span></div>
+    <div style="position:relative;height:110px;margin-top:6px"><div style="position:absolute;left:40px;right:40px;top:38px;height:4px;border-radius:2px;background:#E6E2DA"></div><div id="syf" style="position:absolute;left:40px;top:38px;height:4px;border-radius:2px;background:${TG};width:0"></div>
+    ${STG.map((s,i)=>`<div class="sn" style="position:absolute;left:${40+i*(1212-80)/4}px;top:24px;transform:translateX(-50%);text-align:center;width:180px"><span class="sd" style="display:block;margin:0 auto;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #D6D2CA"></span><div style="font-size:17px;font-weight:600;margin-top:10px;color:#A8A49B">${s}</div></div>`).join('')}</div>`,r);
+},(sc,t)=>{setTracker(sc.tr,3,t);ap(sc.lead,t,.2,.6,30,.96);
+  DEST.forEach((d,i)=>{const c=sc.d[i];ap(c,t,.5+i*.12,.45,16,.97);if(!d[2]){c.style.opacity=Math.min(+c.style.opacity,.55);return}
+    const path=$('rp'+i);const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L*(1-eio(p(t,d[3],.7)));
+    const k=p(t,d[3]+.1,.8),dt=sc.dots[i];if(k>0&&k<1){const pt=path.getPointAtLength(L*eio(k));dt.style.opacity=1;dt.style.transform=`translate(${pt.x-8}px,${pt.y-8}px)`}else dt.style.opacity=0;
+    const ok=c.querySelector('.ok');ok.style.opacity=eo(p(t,d[3]+.85,.3));c.style.borderColor=t>d[3]+.85?'rgba(0,122,90,.45)':''});
+  DEST.forEach((d,i)=>{if(!d[2])$('rp'+i).style.opacity=eo(p(t,.6,.6))*.8});
+  ap(sc.sync,t,2.5,.6,30,.96);const fk=eio(p(t,3.1,2.4));$('syf').style.width=(fk*(1212-80))+'px';$('syi').style.transform=`rotate(${t*90}deg)`;
+  sc.sync.querySelectorAll('.sn').forEach((s,i)=>{const on=fk>=i/4-.001&&t>3.0;const d=s.querySelector('.sd');d.style.background=on?TG:'#fff';d.style.borderColor=on?TG:'#D6D2CA';s.lastElementChild.style.color=on?'#1C1F1D':'#A8A49B'})});
+
+// ===== 4 · PMS campaign journey =====
+const PMSR=[[G_.user,'Qualify','Investable amount: ₹50L – 1Cr',2.0],[G_.doc,'Brochure shared','PMS brochure · PDF',3.9],[G_.cal,'Expert call booked','Thu, 19 Dec · 11:00 am',6.2]];
+scene(4,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:'PL Capital',logo:DP});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','Click-to-WhatsApp ad');
+  const n=sc.P.bg;
+  sc.c=[{e:waB(n,'out',`<div style="background:#D6F0C4;border-radius:6px;overflow:hidden;margin:-4px -6px 7px;display:flex"><div style="width:72px;background:linear-gradient(135deg,${NAVY},#3B3BD6);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center">PMS</div><div style="padding:7px 9px;font-size:13.5px;line-height:18px"><b>Portfolio Management Services</b><br><span style="color:#55695A">Ad · plindia.com</span></div></div>I'd like to know more about PMS`,'11:20 am',0,{w:340}),a:.5},
+   {e:waB(n,'in',`Great choice, Riya! 👋 What's your investable amount?${BTN('Choose amount','<path d="M4 6h16M4 12h16M4 18h16"/>')}`,'11:20 am',0,{w:330}),a:1.5},
+   {e:waB(n,'out','₹50L – 1Cr','11:21 am',0,{w:200}),a:2.3},
+   {e:waB(n,'in',`${DOCB('PL_Capital_PMS_Brochure.pdf','8 pages · PDF · 2 MB')}Here's our PMS brochure 📘`,'11:21 am',0,{w:330}),a:3.6},
+   {e:waB(n,'in',`Would you like to speak with a PMS expert?${BTN('Book a call',G_.cal)}${BTN('Not yet')}`,'11:21 am',0,{w:330}),a:4.6},
+   {e:waB(n,'out','Book a call · Thu, 19 Dec, 11:00 am','11:22 am',0,{w:300}),a:5.6},
+   {e:waB(n,'in','✅ Booked! A PMS expert will call you on Thu, 19 Dec at 11:00 am.','11:22 am',0,{w:330}),a:6.6}];
+  sc.card=el('div','card','left:1110px;top:150px;width:730px;height:372px;overflow:hidden',`${cardHd(iconBox(ic(G_.brief,24,NAVY,1.8),'#ECECFA'),'PMS campaign journey','Interest known from the campaign')}${PMSR.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
+  sc.crm=el('div','card','left:1110px;top:546px;width:730px;height:150px;padding:22px 26px',`<div style="display:flex;align-items:center;gap:14px">${iconBox(ic(G_.sync,22,TG,1.9),'#E3F1EC')}<div><div style="font-size:20px;font-weight:700">Appointment pushed to CRM</div><div style="font-size:16px;color:#8E948F;margin-top:2px">Riya Shah · PMS desk · Thu 19 Dec, 11:00 am</div></div></div><div style="display:flex;gap:10px;margin-top:16px"><span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">Stage: Appointment</span><span class="pill" style="background:#ECECFA;color:${NAVY};font-size:15px;padding:7px 14px">Expert call triggered</span></div>`,r);
+  sc.note=el('div','abs','left:1110px;top:724px;font-size:19px;color:#6F756F;display:flex;align-items:center;gap:10px',`${ic('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/>',22,TG,2)}Same journey, reused for every product`,r);
+},(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.card,t,.4,.6,40,.96);
+  flow(sc.c,t);sc.card.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,PMSR[i][3]));ap(sc.crm,t,7.0,.55,24,.96);ap(sc.note,t,8.0,.5,12,1)});
+
+// ===== 5 · Nurture by interest and language =====
+const NUR=[['Day 1','Retail broking report','Broking',1.7],['Day 3','Sector view: Banking & IT','Broking',2.4],['Day 7','Weekly market outlook · ગુજરાતી','Broking',4.6],['Day 10','Ready to talk? Book a call','Re-offer',5.6]];
+const PX5=1360;
+scene(5,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,PX5,150,.84,{name:'PL Capital',logo:DP});sc.vl=vlabel(r,PX5+497*.84/2,104,'Customer view','WhatsApp');
+  const n=sc.P.bg;
+  sc.c=[{e:waB(n,'in',`${IMGH('Retail broking report','December · 6 min read')}Hi Riya, here's this month's retail broking report 📈`,'9:00 am',0,{w:340}),a:1.9},
+   {e:waB(n,'in',`${IMGH('સાપ્તાહિક બજાર અહેવાલ','આ અઠવાડિયાના મુખ્ય મુદ્દા')}નમસ્તે રિયા! 🙏 આ અઠવાડિયાનો બજાર અહેવાલ તમારા માટે તૈયાર છે.${BTN('અહેવાલ જુઓ',G_.doc)}`,'9:00 am',0,{w:340}),a:4.8},
+   {e:waB(n,'in',`Ready to talk to an expert?${BTN('Book a call',G_.cal)}`,'10:30 am',0,{w:300}),a:6.0}];
+  sc.card=el('div','card','left:540px;top:150px;width:760px;height:556px;overflow:hidden',
+   `${cardHd(iconBox(ic(G_.bell,24,NAVY,1.8),'#ECECFA'),'Nurture series','For leads not ready to book yet')}
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 26px 8px"><span style="font-size:16px;color:#8E948F;margin-right:6px">Language</span><span id="lg" style="display:flex;gap:8px"></span></div>
+    <div style="padding:4px 26px 0">${NUR.map(([d,a,b])=>`<div class="nr" style="display:flex;align-items:center;gap:16px;height:94px;border-bottom:1px solid #F1EFEA"><span style="width:76px;font-size:15px;font-weight:700;color:#8E948F;letter-spacing:.04em">${d.toUpperCase()}</span><div style="flex:1"><div style="font-size:20px;font-weight:700">${a}</div><div style="margin-top:6px"><span class="pill" style="background:${b=='Re-offer'?'#E3F1EC':'#ECECFA'};color:${b=='Re-offer'?TG:NAVY};font-size:14px">${b=='Re-offer'?'Appointment re-offered':'Matched to: '+b}</span></div></div><span class="ok" style="opacity:0">${tick(28,TG)}</span></div>`).join('')}</div>`,r);
+  sc.ft=el('div','abs','left:540px;top:730px;width:760px;display:flex;gap:10px',['Only relevant content','Capped frequency','Opt-out anytime'].map(s=>`<span class="pill" style="background:#fff;border:1px solid rgba(19,19,22,.14);color:#3C403D;font-size:16px;padding:9px 16px">${s}</span>`).join(''),r);
+},(sc,t)=>{setTracker(sc.tr,4,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.card,t,.3,.6,40,.96);
+  const gu=t>4.6;$('lg').innerHTML=[['English',!gu],['Hindi',0],['ગુજરાતી',gu]].map(([s,on])=>chip(s,on)).join('');
+  sc.card.querySelectorAll('.nr').forEach((x,i)=>{ap(x,t,NUR[i][3],.45,12,1);x.querySelector('.ok').style.opacity=eo(p(t,NUR[i][3]+.3,.3))});
+  flow(sc.c,t);[...sc.ft.children].forEach((c,i)=>ap(c,t,6.8+i*.3,.45,12,1))});
+
+// ===== 6 · Virtual RM (AI agent) =====
+const VRM=[[G_.zzz,'Reactivates dormant accounts','New accounts that never traded, lapsed traders',3.0],[G_.bell,'Answers service & market questions','Knowledge base + PL research library',4.8],[G_.shield,'Stays within compliance','Guardrails on investment advice',6.8],[G_.handoff,'Hands over to a human RM','With the full conversation and form data',7.8]];
+scene(6,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:'PL Capital',logo:DP});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','WhatsApp');
+  const n=sc.P.bg;
+  sc.c=[{e:waB(n,'in',`${AIHD}Hi Riya 👋 Your PL Capital account is ready, but you haven't placed a trade yet. Want a quick walkthrough?${BTN('Show me how')}`,'10:05 am',0,{w:340}),a:2.8},
+   {e:waB(n,'out','How do I check my available margin?','10:07 am',0,{w:300}),a:4.4},
+   {e:waB(n,'in',`${AIHD}Open the PL app → Funds. Your available margin is shown at the top.`,'10:07 am',0,{w:330}),a:5.0},
+   {e:waB(n,'out','Should I buy IT stocks now?','10:08 am',0,{w:300}),a:5.8},
+   {e:waB(n,'in',`${AIHD}I can't give personal investment advice. Here's our latest IT sector view 📄${DOCB('IT_Sector_View_Dec.pdf','PL Capital Research · 4 pages').replace('margin:-2px -4px 6px','margin:8px -4px 2px')}`,'10:08 am',0,{w:340}),a:6.6},
+   {e:waB(n,'in',`${AIHD}I'll connect you with your RM, Karan Mehta. He can see our full chat.`,'10:08 am',0,{w:330}),a:7.9},
+   {e:waB(n,'in',`<div style="font-size:13px;font-weight:600;color:#C77B12;margin-bottom:3px">Karan Mehta · Relationship Manager</div>Hi Riya, Karan here. Happy to help you plan your first trade.`,'10:09 am',0,{w:330}),a:9.3}];
+  sc.card=el('div','card','left:1110px;top:150px;width:730px;height:464px;overflow:hidden',`${cardHd(GAV(44),'Virtual RM · AI agent','On a PL Capital number, with its own persona')}${VRM.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
+  sc.rm=el('div','card','left:1110px;top:640px;width:730px;height:170px;padding:22px 26px',`<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#8E948F">RM INBOX · KARAN MEHTA</div><div style="display:flex;align-items:center;gap:14px;margin-top:14px"><span style="width:50px;height:50px;border-radius:50%;background:#ECECFA;color:${NAVY};font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center">RS</span><div style="flex:1"><div style="font-size:20px;font-weight:700">Riya Shah <span style="font-weight:500;color:#8E948F;font-size:16px">· Broking · Qualified</span></div><div style="font-size:16px;color:#6F756F;margin-top:3px">Context: margin query, interested in IT sector</div></div><span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">Handed over</span></div>`,r);
+},(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.card,t,.4,.6,40,.96);
+  flow(sc.c,t);sc.card.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,VRM[i][3]));ap(sc.rm,t,9.0,.55,24,.96)});
+
+// ===== 7 · Channel partners + funnel reporting =====
+const PTN=[['Chose "Become a partner"','From the master event journey',.5],['Shared PAN & documents','Uploaded on WhatsApp',1.0],['Signed partner agreement','Nudged at the drop-off point',2.2],['Onboarded','Separate partner bot for engagement',2.8]];
+const FUN=[['Soft leads',12480],['Leads',7310],['Qualified',3940],['Appointments',1620],['Customers',840]];
+const BRK={src:[['Event QR',38],['Website',24],['CTWA ads',27],['Links',11]],cmp:[['Investor Meet',31],['PMS Q4',26],['LinkedIn',18],['Newspaper',25]],biz:[['Broking',54],['PMS',21],['Wealth',15],['INSTI',10]]};
+scene(7,(r,sc)=>{el('div','stage','',null,r);header2(r);
+  sc.pc=el('div','card','left:80px;top:200px;width:700px;height:600px;overflow:hidden',`${cardHd(iconBox(ic(G_.handoff,24,NAVY,1.8),'#ECECFA'),'Channel partner onboarding','Franchisees and remisiers, on WhatsApp')}${PTN.map(([a,b])=>stepRow(G_.user,a,b)).join('')}
+    <div id="nudge" class="abs" style="left:26px;right:26px;top:478px;height:68px;border-radius:12px;background:#FDF4E6;border:1px solid rgba(232,163,61,.4);display:flex;align-items:center;gap:12px;padding:0 18px;font-size:17px;color:#8A5A10">${ic(G_.bell,22,'#C98A1E',1.9)}Reminder sent: "Just one step left, sign your agreement"</div>`,r);
+  sc.fc=el('div','card','left:820px;top:200px;width:1020px;height:600px;overflow:hidden',`${cardHd(iconBox(ic(G_.chart,24,TG,1.9),'#E3F1EC'),'Funnel reporting','Last 30 days · sample data',`<span id="flt" style="margin-left:auto;display:flex;gap:8px"></span>`)}
+    <div style="padding:22px 30px 0">${FUN.map(([a,v],i)=>`<div style="display:flex;align-items:center;height:66px"><span style="width:170px;font-size:19px;font-weight:600">${a}</span><div style="flex:1;height:40px;position:relative"><div class="fb" style="position:absolute;left:0;top:0;height:40px;border-radius:8px;background:${i==4?TG:`rgba(0,122,90,${.75-i*.13})`};width:0"></div></div><span class="fv" style="width:110px;text-align:right;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums">0</span></div>`).join('')}</div>
+    <div id="brk" style="display:flex;gap:14px;padding:22px 30px 0"></div>`,r);
+},(sc,t)=>{ap(sc.pc,t,.2,.6,40,.96);ap(sc.fc,t,2.9,.6,40,.96);
+  sc.pc.querySelectorAll('.rw').forEach((x,i)=>{lightRow(x,t,PTN[i][2]);if(i==2){const ib=x.querySelector('.ib');if(t>1.5&&t<2.2){ib.style.background='#FDF4E6';ib.querySelector('svg').setAttribute('stroke','#C98A1E');x.style.opacity=1}}});
+  const nk=p(t,1.5,.4);$('nudge').style.opacity=eo(nk);$('nudge').style.transform=`translateY(${(1-eo(nk))*12}px)`;
+  const mode=t<5.0?'src':t<5.7?'cmp':'biz';$('flt').innerHTML=[['src','By source'],['cmp','By campaign'],['biz','By business']].map(([k,s])=>`<span class="pill" style="font-size:15px;padding:7px 14px;${k===mode&&t>3.9?`background:${TG};color:#fff`:'background:#F3F1EC;color:#6F756F'}">${s}</span>`).join('');
+  const fb=sc.fc.querySelectorAll('.fb'),fv=sc.fc.querySelectorAll('.fv');FUN.forEach(([a,v],i)=>{const k=eio(p(t,3.2+i*.15,1.0));fb[i].style.width=(v/12480*100*k)+'%';fv[i].textContent=Math.round(v*k).toLocaleString('en-IN')});
+  const bk=eo(p(t,4.0,.4));$('brk').innerHTML=BRK[mode].map(([a,v])=>`<div style="flex:1;height:104px;border-radius:14px;background:#F7F5F0;padding:16px 18px;opacity:${bk}"><div style="font-size:16px;color:#6F756F">${a}</div><div style="font-size:30px;font-weight:800;margin-top:6px">${v}%</div></div>`).join('')});
+
+// ===== 8 · How we start + close =====
+const APP=[['01','Pick 4–5 priority use cases','With your team',1.2],['02','Review them as mockups','Refine the journeys together',3.5],['03','Run a pilot','On the chosen use cases',5.9],['04','Expand','More businesses and journeys',6.9]];
+scene(8,(r,sc)=>{el('div','stage','',null,r);sc.a=el('div','abs','inset:0',null,r);header2(sc.a);
+  sc.h=el('div','abs','left:0;right:0;top:250px;text-align:center',`<div class="lbl" style="color:${TG};font-size:19px">How we start</div><div style="font-size:64px;font-weight:800;letter-spacing:-.03em;margin-top:16px">Start focused. <span class="g">Then expand.</span></div>`,sc.a);
+  sc.ln=el('div','abs',`left:240px;top:557px;height:3px;width:0;background:${TG};border-radius:2px`,null,sc.a);
+  sc.st=APP.map(([n,a,b],i)=>el('div','card',`left:${140+i*420}px;top:480px;width:380px;height:240px;padding:30px 30px`,`<div style="width:56px;height:56px;border-radius:50%;background:${TG};color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center">${n}</div><div style="font-size:25px;font-weight:700;margin-top:24px;line-height:1.25">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:8px">${b}</div>`,sc.a));
+  sc.e=el('div','abs','inset:0',null,r);
+  sc.lk=el('div','abs','left:0;right:0;top:330px;display:flex;justify-content:center;align-items:center;gap:34px',`${LOGOC(64)}<span style="font-size:48px;color:#A8A49B;font-weight:300">×</span>${PLLOGO(96)}`,sc.e);
+  sc.tg=el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1.15',`Every lead <span class="w1">answered</span>, <span class="w2">routed</span><br>and <span class="w3">tracked</span>, on WhatsApp.`,sc.e);
+  sc.cta=el('div','abs','left:0;right:0;top:700px;text-align:center;font-size:26px;color:#6F756F',`Lead generation, nurture and a virtual RM · <span style="color:${TG};font-weight:700">doubletick.io</span>`,sc.e);
+},(sc,t)=>{const out=eio(p(t,7.6,.5));sc.a.style.opacity=1-out;sc.a.style.transform=`scale(${1-out*.03})`;ap(sc.h,t,.3,.6,24,.98);
+  sc.st.forEach((c,i)=>{ap(c,t,APP[i][3],.5,30,.96);c.firstElementChild.style.transform=`scale(${lerp(.6,1,back(p(t,APP[i][3]+.1,.5)))})`});sc.ln.style.width=(1260*eio(p(t,1.2,6.2)))+'px';
+  sc.e.style.opacity=eo(p(t,7.9,.5));ap(sc.lk,t,7.9,.7,20,.96);ap(sc.tg,t,8.3,.7,30,.98);
+  [['w1',8.3],['w2',9.1],['w3',9.6]].forEach(([c,a])=>{const k=eo(p(t,a,.35));const e=sc.tg.querySelector('.'+c);e.style.color=k>.5?TG:'#1C1F1D'});
+  ap(sc.cta,t,11.0,.6,14,1)});
+
+// ---------- master ----------
+const GCELLS=[...document.querySelectorAll('.gav i')];
+// subtitles: one line, ≤8 words, on a translucent black box
+const SUB=el('div','abs','left:50%;bottom:60px;z-index:100;white-space:nowrap;font-size:22px;font-weight:500;line-height:30px;color:#fff;background:rgba(0,0,0,.5);padding:5px 14px;border-radius:6px;transform:translateX(-50%)',null,root);
+// ===== Intro title card (plays before scene 0; everything else is offset by INTRO) =====
+const INTRO=window.__INTRO||0;
+const IN=el('div','scene','',null,root);
+el('div','abs','inset:0;background:radial-gradient(1200px 800px at 50% 45%,#FBFAF7 0%,#F2EFE9 60%,#ECE8E0 100%)',null,IN);
+const INk=el('div','abs','inset:0',null,IN);
+el('div','abs','left:0;right:0;top:320px;display:flex;justify-content:center;align-items:center;gap:30px',`${LOGOC(60)}<span style="font-size:44px;color:#A8A49B;font-weight:300">×</span>${PLLOGO(90)}`,INk);
+el('div','abs','left:0;right:0;top:500px;text-align:center;font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:84px;color:#1C1F1D',`From scattered leads<br>to one <span style="color:${IG}">WhatsApp journey</span>`,INk);
+// new voiceover timeline: scene i runs NB[i]..NB[i+1]; its animation clock is mapped piecewise onto the original authored timing
+const NB=window.__NB||B, SMAP=window.__SM||[];
+function smap(i,x){const a=SMAP[i];if(!a)return x;for(let k=1;k<a.length;k++){const [n0,o0]=a[k-1],[n1,o1]=a[k];if(x<=n1||k===a.length-1)return o0+(x-n0)*(o1-o0)/(n1-n0)}return x}
+window.render=async function(T0){
+  const T=T0-INTRO;
+  IN.style.display=T<0?'block':'none';
+  if(T<0){const lt=T0,o=eio(p(lt,INTRO-.45,.45));IN.style.opacity=1-o;IN.style.filter=o>0?`blur(${o*10}px)`:'none';INk.style.transform=`scale(${lerp(1,1.025,lt/INTRO)*(1+o*.04)})`;}
+  let jobs=[];
+  S.forEach((sc,i)=>{const st=NB[i],dur=NB[i+1]-st,lt=T-st;const vis=T>=0&&lt>=-.001&&lt<dur+.001;sc.root.style.display=vis?'block':'none';if(!vis)return;
+    const ti=(i===0&&!INTRO)?1:eo5(p(lt,0,.6)),to=i===S.length-1?0:eio(p(lt,dur-.45,.45));
+    sc.root.style.opacity=Math.min(ti,1-to);sc.root.style.transform=`scale(${lerp(1.035,1,ti)*(1+to*.04)})`;sc.root.style.filter=(ti<1||to>0)?`blur(${(1-ti)*10+to*10}px)`:'none';
+    jobs.push(sc.update(sc,smap(i,lt)))});
+  const cp=(window.__CAP||[]).find(c=>T>=c[0]&&T<c[1]);SUB.style.display=cp?'block':'none';if(cp&&SUB.textContent!==cp[2])SUB.textContent=cp[2];
+  // AI agent avatar: a blue grid that ripples diagonally
+  GCELLS.forEach(c=>{const g=+c.dataset.g,x=g%4,y=(g/4)|0;c.style.opacity=(.22+.7*Math.pow(.5+.5*Math.sin(T*5-(x+y)*.95),2)).toFixed(3)});
+  await Promise.all(jobs);
+};
+window.__ready=Promise.all([document.fonts.load('600 20px Geist'),document.fonts.load('400 20px Geist'),document.fonts.ready,...[...document.images].map(im=>im.decode().catch(()=>{}))]).then(()=>window.render(0)).then(()=>true);
+</script></body></html>
