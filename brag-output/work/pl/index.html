@@ -272,7 +272,8 @@ function waA(parent,x,y,s,o){const f=el('div','abs',`left:${x}px;top:${y}px;widt
 const WTAIL=(side,fill)=>side==='in'?`<svg width="10.4" height="12" viewBox="9.6 139 10.4 12" style="position:absolute;left:-6.4px;top:0"><path d="M10.0485 141.049C9.29257 140.293 9.82797 139 10.8971 139H20V151L10.0485 141.049Z" fill="${fill}"/></svg>`:`<svg width="10.9" height="12" viewBox="477.98 383.36 10.9 12" style="position:absolute;right:-6.9px;top:0"><path d="M487.932 385.408C488.688 384.652 488.152 383.359 487.083 383.359H477.98V395.359L487.932 385.408Z" fill="${fill}"/></svg>`;
 function waB(parent,side,html,time,top,o={}){const fill=side==='in'?'#fff':'#E7FFD9';
   return el('div','abs',`${side==='in'?'left:13px':'right:12px'};top:${top}px;max-width:${o.w||350}px;background:${fill};border-radius:8px;${side==='in'?'border-top-left-radius:0':'border-top-right-radius:0'};padding:8px 10px 6px;font-size:16px;line-height:21.5px;color:#000;filter:drop-shadow(.67px .67px .67px rgba(0,0,0,.15));${o.style||''}`,
-   `${html}<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>${WTAIL(side,fill)}`,parent)}
+   (()=>{const tm=`<div style="font-size:12px;color:rgba(0,0,0,.4);text-align:right;margin-top:2px;line-height:15px">${time}</div>`,ix=html.indexOf('<div style="border-top:1px solid rgba(0,0,0,.12);height:40px');
+     return (ix<0?html+tm:html.slice(0,ix)+tm.replace('margin-top:2px','margin-top:2px;margin-bottom:6px')+html.slice(ix))+WTAIL(side,fill)})(),parent)}
 const viewTag=(parent,cx,top,icon,txt)=>el('div','abs',`left:${cx}px;top:${top}px;transform:translateX(-50%);font-size:20px;font-weight:600;color:#1C1F1D;white-space:nowrap`,txt,parent);
 const glowBg=(r,cols)=>cols.map(([x,y,d,c])=>el('div','abs',`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle,${c} 0%,transparent 68%)`,null,r));
 const glowUp=(g,t)=>g.forEach((e,i)=>{e.style.transform=`translate(${Math.sin(t*.35+i*2.1)*60}px,${Math.cos(t*.3+i*1.3)*40}px) scale(${1+.08*Math.sin(t*.5+i)})`});
@@ -498,7 +499,7 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
   sc.P=waA(r,560,140,.86,{name:'Aarav · PL Capital',logo:DP});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','Virtual RM number');
   const n=sc.P.bg;
   sc.c=[{e:waB(n,'in',`${AIHD}Hi Riya 👋 Your PL Capital account is ready, but you haven't placed a trade yet. Want a quick walkthrough?${BTN('Show me how')}`,'10:05 am',0,{w:340}),a:2.8},
-   {e:waB(n,'out','How do I check my available margin?','10:07 am',0,{w:300}),a:4.4},
+   {e:waB(n,'out','How do I check my available margin?','10:07 am',0,{w:400,style:'white-space:nowrap'}),a:4.4},
    {e:waB(n,'in',`${AIHD}Open the PL app → Funds. Your available margin is shown at the top.`,'10:07 am',0,{w:330}),a:5.0},
    {e:waB(n,'out','Should I buy IT stocks now?','10:08 am',0,{w:300}),a:5.8},
    {e:waB(n,'in',`${AIHD}I can't give personal investment advice. Here's our latest IT sector view 📄${DOCB('IT_Sector_View_Dec.pdf','PL Capital Research · 4 pages').replace('margin:-2px -4px 6px','margin:8px -4px 2px')}`,'10:08 am',0,{w:340}),a:6.6},
@@ -512,7 +513,7 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
 // ===== 8 · RM's own number: personal follow-up =====
 const RMS=[[G_.cal,'Intro & call confirmation','Call confirmed for tomorrow, 11:00 am',4.4],[G_.doc,'Account opened after the call','Link shared right after the call',5.8],[G_.walk,'First-trade help from the RM','Step by step on the PL app',7.1],[G_.chart,'Portfolio review & PMS','Offered when it fits',8.5],[G_.shield,'Virtual RM picks up','When the RM is busy',12.7]];
 scene(8,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
-  sc.P=waA(r,560,140,.86,{name:'Aman - PL Capital',logo:'assets/aman_dp.png'});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','RM\u2019s own number');
+  sc.P=waA(r,560,140,.86,{name:'Aman - PL Capital',logo:'assets/aman_dp.jpg'});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','RM\u2019s own number');
   const n=sc.P.bg;
   sc.c=[{e:waB(n,'in',`Hi Kunal, I'm Aman, your relationship manager at PL Capital 👋 Confirming our call tomorrow at 11:00 am.${BTN('Confirm',G_.cal)}`,'4:10 pm',0,{w:340}),a:.6},
    {e:waB(n,'out','Confirmed 👍','4:12 pm',0,{w:200}),a:4.5},
@@ -547,7 +548,7 @@ scene(9,(r,sc)=>{el('div','stage','',null,r);header2(r);
 const NEED=[[G_.brief,'Qualifying questions for each business','And the products to offer at events',3.3],[G_.sync,'Zoho API access','Plus each business\'s destination: CRM, sheet or email',5.7],[G_.zzz,'Rule for dormant accounts','And where the account data comes from',7.5],[G_.doc,'Research content and languages','Segmented, so each person gets what fits',9.3],[G_.handoff,'Channel partner process','Onboarding and engagement steps',11.6],[G_.phone,'WhatsApp numbers and display names','And whether to use a separate AI persona',12.9],[G_.shield,'Message copy approval','From your content team',13.9]];
 const LATER=[[G_.user,'RM governance','Appointment turn-up and RM SLAs',15.6],[G_.bell,'Post-sales journeys','Agent connectivity and CSAT',16.9],[G_.chart,'Mutual fund launch','More businesses and journeys',18.4]];
 scene(10,(r,sc)=>{el('div','stage','',null,r);header2(r);
-  sc.n=el('div','card','left:140px;top:150px;width:1000px;height:730px;overflow:hidden',`${cardHd(iconBox(ic(G_.brief,24,NAVY,1.8),'#ECECFA'),'What we need from your team','Inputs to start building',`<span class="pill" style="margin-left:auto;background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">Before mockups</span>`)}${NEED.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
+  sc.n=el('div','card','left:140px;top:150px;width:1000px;height:730px;overflow:hidden',`${cardHd(iconBox(ic(G_.brief,24,NAVY,1.8),'#ECECFA'),'What we need from your team','Inputs to start building',`<span class="pill" style="margin-left:auto;background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">To get started</span>`)}${NEED.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
   sc.l=el('div','card','left:1180px;top:150px;width:600px;height:362px;overflow:hidden',`${cardHd(iconBox(ic(G_.chart,24,'#8E948F',1.8),'#F3F1EC'),'Later, after the pilot','Not in the baseline scope')}${LATER.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);sc.l.querySelectorAll('.ok').forEach(o=>o.remove());
   sc.ef=el('div','card','left:1180px;top:536px;width:600px;height:344px;padding:30px 30px',`<div class="lbl" style="font-size:15px;color:#8E948F">Baseline build effort</div><div style="display:flex;align-items:baseline;gap:12px;margin-top:12px"><span style="font-size:72px;font-weight:800;letter-spacing:-.03em;color:${TG}">44</span><span style="font-size:26px;font-weight:700">hours</span></div><div style="font-size:17px;color:#8E948F;margin-top:2px">Estimated across the five journeys</div><div style="display:flex;gap:8px;margin-top:26px">${[['J1',12],['J2',8],['J3',8],['J4',8],['J5',8]].map(([j,h])=>`<div style="flex:${h};height:64px;border-radius:12px;background:#F3F1EC;padding:10px 12px"><div style="font-size:14px;font-weight:800;color:${NAVY}">${j}</div><div style="font-size:17px;font-weight:700;margin-top:4px">${h} hrs</div></div>`).join('')}</div>`,r);
 },(sc,t)=>{ap(sc.n,t,.3,.6,40,.96);sc.n.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,NEED[i][3]));

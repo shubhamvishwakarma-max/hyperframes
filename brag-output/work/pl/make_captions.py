@@ -1,6 +1,6 @@
 # Captions from the script text, timed by the whisper words of each scene (≤8 words, ≤44 chars, one line)
 import json,re
-W=json.load(open('vo/words.json'));B=json.load(open('timing.json'))['B']
+W=json.load(open('vo11/words_tl.json'));B=json.load(open('timing.json'))['NB']
 lines=open('vo/lines.txt').read().strip().split('\n')
 CL=open('vo/cap_lines.txt').read().strip().split('\n')
 caps=[]
