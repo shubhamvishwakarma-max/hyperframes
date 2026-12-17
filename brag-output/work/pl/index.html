@@ -509,11 +509,28 @@ scene(7,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
 },(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.card,t,.4,.6,40,.96);
   flow(sc.c,t);sc.card.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,VRM[i][3]));ap(sc.rm,t,9.0,.55,24,.96)});
 
-// ===== 8 · Channel partners + funnel reporting =====
-const PTN=[['Chose "Become a partner"','From the master event journey',.5],['Shared PAN & documents','Uploaded on WhatsApp',1.0],['Signed partner agreement','Nudged at the drop-off point',2.2],['Onboarded','Separate partner bot for engagement',2.8]];
+// ===== 8 · RM's own number: personal follow-up =====
+const RMS=[[G_.cal,'Intro & call confirmation','Call confirmed for tomorrow, 11:00 am',4.4],[G_.doc,'Account opened after the call','Link shared right after the call',5.8],[G_.walk,'First-trade help from the RM','Step by step on the PL app',7.1],[G_.chart,'Portfolio review & PMS','Offered when it fits',8.5],[G_.shield,'Virtual RM picks up','When the RM is busy',12.7]];
+scene(8,(r,sc)=>{el('div','stage','',null,r);header2(r);sc.tr=tracker(r);
+  sc.P=waA(r,560,140,.86,{name:'Aman - PL Capital',logo:'assets/aman_dp.png'});sc.vl=vlabel(r,560+497*.86/2,96,'Customer view','RM\u2019s own number');
+  const n=sc.P.bg;
+  sc.c=[{e:waB(n,'in',`Hi Kunal, I'm Aman, your relationship manager at PL Capital 👋 Confirming our call tomorrow at 11:00 am.${BTN('Confirm',G_.cal)}`,'4:10 pm',0,{w:340}),a:.6},
+   {e:waB(n,'out','Confirmed 👍','4:12 pm',0,{w:200}),a:4.5},
+   {e:waB(n,'in',`Great speaking with you! Here's your account-opening link, it takes about 10 minutes.${BTN('Open account',G_.doc)}`,'11:40 am',0,{w:340}),a:5.7},
+   {e:waB(n,'out','Done, account opened ✅','12:05 pm',0,{w:240}),a:6.5},
+   {e:waB(n,'in','Ready for your first trade? Open the PL app, search the stock and tap Buy. I\'m here if you get stuck.','12:06 pm',0,{w:340}),a:7.2},
+   {e:waB(n,'in',`Your portfolio review is ready 📊 With ₹50L+ to invest, PMS could be a good fit. Shall we discuss?${BTN('Book a review',G_.cal)}`,'10:15 am',0,{w:340}),a:8.6},
+   {e:waB(n,'in',`${AIHD}Aman is in a meeting right now. I can help in the meantime, and Aman will reply by 4 pm.`,'2:20 pm',0,{w:340}),a:12.7}];
+  sc.card=el('div','card','left:1110px;top:150px;width:730px;height:546px;overflow:hidden',`${cardHd(iconBox(ic(G_.user,24,NAVY,1.8),'#ECECFA'),'RM\u2019s own number · Aman','Personal follow-up, one conversation per customer')}${RMS.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
+  sc.crm=el('div','card','left:1110px;top:720px;width:730px;height:120px;padding:0 26px;display:flex;align-items:center;gap:14px',`${iconBox(ic(G_.sync,22,TG,1.9),'#E3F1EC')}<div style="flex:1"><div style="font-size:20px;font-weight:700">Stage updated in Zoho</div><div style="font-size:16px;color:#8E948F;margin-top:2px">Kunal Desai · Broking</div></div><span class="pill" style="background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">Stage: Customer</span>`,r);
+},(sc,t)=>{setTracker(sc.tr,5,t);ap(sc.P.f,t,.15,.7,60,.97);ap(sc.vl,t,.2,.5,10,1);ap(sc.card,t,.4,.6,40,.96);
+  flow(sc.c,t);sc.card.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,RMS[i][3]));ap(sc.crm,t,6.7,.55,24,.96)});
+
+// ===== 9 · Channel partners + funnel reporting =====
+const PTN=[['Chose "Become a partner"','Franchise, remisier or not sure yet',.5],['Shared PAN & documents','Uploaded on WhatsApp',1.0],['Signed partner agreement','Nudged at the drop-off point',2.2],['Onboarded','Separate partner bot for engagement',2.8]];
 const FUN=[['Soft leads',12480],['Leads',7310],['Qualified',3940],['Appointments',1620],['Customers',840]];
 const BRK={src:[['Event QR',38],['Website',24],['CTWA ads',27],['Links',11]],cmp:[['Investor Meet',31],['PMS Q4',26],['LinkedIn',18],['Newspaper',25]],biz:[['Broking',54],['PMS',21],['Wealth',15],['INSTI',10]],jny:[['Event journey',41],['PMS campaign',23],['Nurture',22],['Virtual RM',14]]};
-scene(8,(r,sc)=>{el('div','stage','',null,r);header2(r);
+scene(9,(r,sc)=>{el('div','stage','',null,r);header2(r);
   sc.pc=el('div','card','left:80px;top:200px;width:700px;height:600px;overflow:hidden',`${cardHd(iconBox(ic(G_.handoff,24,NAVY,1.8),'#ECECFA'),'Channel partner onboarding','Franchisees and remisiers, on WhatsApp')}${PTN.map(([a,b])=>stepRow(G_.user,a,b)).join('')}
     <div id="nudge" class="abs" style="left:26px;right:26px;top:478px;height:68px;border-radius:12px;background:#FDF4E6;border:1px solid rgba(232,163,61,.4);display:flex;align-items:center;gap:12px;padding:0 18px;font-size:17px;color:#8A5A10">${ic(G_.bell,22,'#C98A1E',1.9)}Reminder sent: "Just one step left, sign your agreement"</div>`,r);
   sc.fc=el('div','card','left:820px;top:200px;width:1020px;height:600px;overflow:hidden',`${cardHd(iconBox(ic(G_.chart,24,TG,1.9),'#E3F1EC'),'Funnel reporting','Last 30 days · sample data',`<span id="flt" style="margin-left:auto;display:flex;gap:8px"></span>`)}
@@ -526,19 +543,19 @@ scene(8,(r,sc)=>{el('div','stage','',null,r);header2(r);
   const fb=sc.fc.querySelectorAll('.fb'),fv=sc.fc.querySelectorAll('.fv');FUN.forEach(([a,v],i)=>{const k=eio(p(t,3.2+i*.15,1.0));fb[i].style.width=(v/12480*100*k)+'%';fv[i].textContent=Math.round(v*k).toLocaleString('en-IN')});
   const bk=eo(p(t,4.0,.4));$('brk').innerHTML=BRK[mode].map(([a,v])=>`<div style="flex:1;height:104px;border-radius:14px;background:#F7F5F0;padding:16px 18px;opacity:${bk}"><div style="font-size:16px;color:#6F756F">${a}</div><div style="font-size:30px;font-weight:800;margin-top:6px">${v}%</div></div>`).join('')});
 
-// ===== 9 · What we need from your team + later =====
+// ===== 10 · What we need from your team + later =====
 const NEED=[[G_.brief,'Qualifying questions for each business','And the products to offer at events',3.3],[G_.sync,'Zoho API access','Plus each business\'s destination: CRM, sheet or email',5.7],[G_.zzz,'Rule for dormant accounts','And where the account data comes from',7.5],[G_.doc,'Research content and languages','Segmented, so each person gets what fits',9.3],[G_.handoff,'Channel partner process','Onboarding and engagement steps',11.6],[G_.phone,'WhatsApp numbers and display names','And whether to use a separate AI persona',12.9],[G_.shield,'Message copy approval','From your content team',13.9]];
 const LATER=[[G_.user,'RM governance','Appointment turn-up and RM SLAs',15.6],[G_.bell,'Post-sales journeys','Agent connectivity and CSAT',16.9],[G_.chart,'Mutual fund launch','More businesses and journeys',18.4]];
-scene(9,(r,sc)=>{el('div','stage','',null,r);header2(r);
+scene(10,(r,sc)=>{el('div','stage','',null,r);header2(r);
   sc.n=el('div','card','left:140px;top:150px;width:1000px;height:730px;overflow:hidden',`${cardHd(iconBox(ic(G_.brief,24,NAVY,1.8),'#ECECFA'),'What we need from your team','Inputs to start building',`<span class="pill" style="margin-left:auto;background:#E3F1EC;color:${TG};font-size:15px;padding:7px 14px">Before mockups</span>`)}${NEED.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);
   sc.l=el('div','card','left:1180px;top:150px;width:600px;height:362px;overflow:hidden',`${cardHd(iconBox(ic(G_.chart,24,'#8E948F',1.8),'#F3F1EC'),'Later, after the pilot','Not in the baseline scope')}${LATER.map(([d,a,b])=>stepRow(d,a,b)).join('')}`,r);sc.l.querySelectorAll('.ok').forEach(o=>o.remove());
   sc.ef=el('div','card','left:1180px;top:536px;width:600px;height:344px;padding:30px 30px',`<div class="lbl" style="font-size:15px;color:#8E948F">Baseline build effort</div><div style="display:flex;align-items:baseline;gap:12px;margin-top:12px"><span style="font-size:72px;font-weight:800;letter-spacing:-.03em;color:${TG}">44</span><span style="font-size:26px;font-weight:700">hours</span></div><div style="font-size:17px;color:#8E948F;margin-top:2px">Estimated across the five journeys</div><div style="display:flex;gap:8px;margin-top:26px">${[['J1',12],['J2',8],['J3',8],['J4',8],['J5',8]].map(([j,h])=>`<div style="flex:${h};height:64px;border-radius:12px;background:#F3F1EC;padding:10px 12px"><div style="font-size:14px;font-weight:800;color:${NAVY}">${j}</div><div style="font-size:17px;font-weight:700;margin-top:4px">${h} hrs</div></div>`).join('')}</div>`,r);
 },(sc,t)=>{ap(sc.n,t,.3,.6,40,.96);sc.n.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,NEED[i][3]));
   ap(sc.l,t,14.3,.6,40,.96);ap(sc.ef,t,19.6,.6,30,.96);sc.l.querySelectorAll('.rw').forEach((x,i)=>lightRow(x,t,LATER[i][3]))});
 
-// ===== 10 · How we start + close =====
+// ===== 11 · How we start + close =====
 const APP=[['01','Pick 4–5 priority use cases','With your team',1.2],['02','Review them as mockups','Refine the journeys together',3.5],['03','Run a pilot','On the chosen use cases',5.9],['04','Expand','More businesses and journeys',6.9]];
-scene(10,(r,sc)=>{el('div','stage','',null,r);sc.a=el('div','abs','inset:0',null,r);header2(sc.a);
+scene(11,(r,sc)=>{el('div','stage','',null,r);sc.a=el('div','abs','inset:0',null,r);header2(sc.a);
   sc.h=el('div','abs','left:0;right:0;top:250px;text-align:center',`<div class="lbl" style="color:${TG};font-size:19px">How we start</div><div style="font-size:64px;font-weight:800;letter-spacing:-.03em;margin-top:16px">Start focused. <span class="g">Then expand.</span></div>`,sc.a);
   sc.ln=el('div','abs',`left:240px;top:557px;height:3px;width:0;background:${TG};border-radius:2px`,null,sc.a);
   sc.st=APP.map(([n,a,b],i)=>el('div','card',`left:${140+i*420}px;top:480px;width:380px;height:240px;padding:30px 30px`,`<div style="width:56px;height:56px;border-radius:50%;background:${TG};color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center">${n}</div><div style="font-size:25px;font-weight:700;margin-top:24px;line-height:1.25">${a}</div><div style="font-size:18px;color:#8E948F;margin-top:8px">${b}</div>`,sc.a));
