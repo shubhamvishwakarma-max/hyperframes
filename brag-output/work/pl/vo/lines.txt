@@ -1,4 +1,5 @@
 Today, PL Capital's leads come from events, the website, franchisees and the field. Most still land on visiting cards and Excel sheets. Hand-offs are manual, and thirty to forty percent of new accounts never place a trade.
+Here's the plan. Five WhatsApp journeys, on PL Capital's own numbers: an event journey, product campaigns, appointments and nurture, a virtual RM, and channel partners. Every lead moves from soft lead to customer, and Zoho stays the source of truth.
 DoubleTick brings every lead source onto WhatsApp: event QR codes, the website button, Click-to-WhatsApp ads, and campaign links.
 Here is what we deliver. A quick WhatsApp form captures interests and preferred language, with qualifying questions for each business.
 Each interest is routed to the right team, with two-way Zoho sync, from the first scan to the customer.
@@ -6,4 +7,5 @@ A PMS campaign journey qualifies the lead, shares the brochure, and books a call
 Leads who aren't ready yet get nurture content matched to their interest and language, including Gujarati.
 A virtual RM, an AI agent, reactivates dormant accounts, answers service and market questions within compliance, and hands over to a human RM.
 Channel partners onboard right on WhatsApp, and funnel reporting shows every source, campaign and business.
+To begin, we need a few inputs from your team: qualifying questions for each business, Zoho API access, the rule for dormant accounts, your research content and languages, the partner process, and the WhatsApp numbers to use. Later, we can add RM governance, post-sales journeys, and your mutual fund launch.
 We'll start with four or five priority use cases, review them as mockups with your team, run a pilot, then expand. Every lead answered, routed and tracked, on WhatsApp.
