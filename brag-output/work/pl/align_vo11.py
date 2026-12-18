@@ -10,7 +10,8 @@ ot=[norm(w[0]) for w in OW]; nt=[norm(w[0]) for w in NW]
 pairs=[]
 for a,b,n in difflib.SequenceMatcher(None,ot,nt,autojunk=False).get_matching_blocks():
     for k in range(n): pairs.append((OW[a+k],NW[b+k]))
-pairs=[(o,n) for o,n in pairs if not 73.40<=n[1]<76.37]  # spliced replacement line has no Piper counterpart
+SP=json.load(open('vo11/splice.json'))
+pairs=[(o,n) for o,n in pairs if not SP['then']<=n[1]<SP['fu_end']]  # spliced replacement line has no Piper counterpart
 NS=len(OB)-1
 sc_of=lambda t:max(i for i in range(NS) if OB[i]<=t+.3)
 # new-voice word ranges per scene (from the matched words)
@@ -19,9 +20,9 @@ for o,n in pairs:
     i=sc_of(o[1])
     if first[i] is None or n[1]<first[i]: first[i]=n[1]
     if last[i] is None or n[2]>last[i]: last[i]=n[2]
-first[8]=73.40; last[7]=73.04  # spliced line 'Then the RM takes over the same chat' starts here
+first[8]=SP['then']; last[7]=SP['prev_end']  # spliced line 'Then the RM takes over the same chat' starts here
 SR=44100
-raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo11/vo_rm.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo11/vo_fix.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,'<i2').astype(float)/32768
 cuts=[0.0]+[(last[i]+first[i+1])/2 for i in range(NS-1)]+[len(x)/SR]
 EXTRA=[.4,.8,3.5,1.6,1.8,2.2,2.0,1.2,1.2,1.8,2.2,3.4]
