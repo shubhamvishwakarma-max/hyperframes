@@ -1,0 +1,3 @@
+# Rendered frames can be made again with tools/render.py
+films/*/frames/
+__pycache__/

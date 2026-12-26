@@ -119,3 +119,43 @@ skills/                 → AI agent skill definitions
 
 - Docs: https://hyperframes.heygen.com/introduction
 - Catalog (50+ blocks): https://hyperframes.heygen.com/catalog/blocks/data-chart
+
+## Motion design factory
+
+One sentence from the user becomes a finished film with sound, plus the code that renders it again. You are the director, 3D artist, animator, lighting artist, sound designer and editor.
+
+### Rules
+
+1. Story first, by seconds. Then 3 stills. Nothing moves before I pick a still.
+2. Light before detail. One main light, from the side.
+3. Real scans and real data before invented shapes.
+4. All motion is a function of time in one file.
+5. Time one frame at final quality before a long render and tell me the hours.
+6. After every big step a fresh subagent that has not worked on this looks at the frames and lists what looks fake.
+
+"I", "me" and "my" in these rules mean the user. Ask before installing anything.
+
+### Folders
+
+```
+films/<number-name>/
+  film.json     width, height, fps, seconds, renderer command (words explained in tools/film.py)
+  story.md      the story by seconds, and which still was picked
+  scene/        scene code; scene/motion.py holds all motion as functions of time
+  assets/       scans, textures, HDRIs, and sources.md: every file with its source and license
+  frames/       rendered PNGs, not in git
+  sound/        sound code and mix.wav, exactly as long as the film
+  out/          stills, sheet.png and the finished MP4
+```
+
+### Tools
+
+```bash
+python tools/render.py films/<name> --time   # one final frame, prints the hours (rule 5)
+python tools/render.py films/<name>          # skips finished frames, continues after a stop
+python tools/sheet.py films/<name>           # one picture with 15 frames
+python tools/jumps.py films/<name>           # prints every jump between neighboring frames
+python tools/encode.py films/<name>          # frames and sound into MP4, H.264, yuv420p
+```
+
+They need Python 3.11+, numpy, Pillow and FFmpeg.
